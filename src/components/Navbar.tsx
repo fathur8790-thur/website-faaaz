@@ -37,14 +37,14 @@ export default function Navbar() {
           : "bg-cream/95 backdrop-blur-md border-b border-hairline py-3"
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between gap-4">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Wordmark */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus-editorial rounded-full pr-2"
+            className="flex items-center gap-2 sm:gap-3 shrink-0 group focus-editorial rounded-full pr-1 sm:pr-2"
           >
-            <div className="relative h-10 w-10 rounded-full bg-cream p-1 ring-1 ring-ink/10 transition-transform duration-200 group-hover:scale-105">
+            <div className="relative h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-cream p-1 ring-1 ring-ink/10 transition-transform duration-200 group-hover:scale-105">
               <Image
                 src="/images/logo.png"
                 alt={`Logo ${SITE_CONFIG.name}`}
@@ -55,7 +55,7 @@ export default function Navbar() {
               />
             </div>
             <span
-              className={`font-editorial text-xl sm:text-2xl tracking-[-0.02em] leading-none transition-colors ${
+              className={`font-editorial text-lg sm:text-2xl tracking-[-0.02em] leading-none whitespace-nowrap transition-colors ${
                 isOverHero
                   ? "text-cream drop-shadow-[0_2px_16px_rgba(15,28,26,0.45)]"
                   : "text-ink"
@@ -95,13 +95,13 @@ export default function Navbar() {
           </nav>
 
           {/* Right Tools: Mobile Menu Trigger + Primary Pill */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setIsOpen((prev) => !prev)}
               aria-label={isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
               aria-expanded={isOpen}
-              className={`lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer focus-editorial ${
+              className={`lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full transition-colors cursor-pointer focus-editorial ${
                 isOverHero
                   ? "bg-cream/20 text-cream border border-cream/40 backdrop-blur-md hover:bg-cream/30"
                   : "bg-paper text-ink border border-hairline hover:bg-brand-50"
@@ -136,7 +136,7 @@ export default function Navbar() {
 
             <Link
               href="/daftar"
-              className={`inline-flex items-center gap-2 h-10 sm:h-11 px-4 sm:px-5 rounded-full text-xs sm:text-[15px] font-semibold transition-all duration-200 hover:-translate-y-px focus-editorial ${
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 h-9 sm:h-11 px-3.5 sm:px-5 rounded-full text-xs sm:text-[15px] font-semibold whitespace-nowrap transition-all duration-200 hover:-translate-y-px focus-editorial ${
                 isOverHero
                   ? "bg-cream text-ink hover:bg-white shadow-[0_12px_30px_rgba(15,28,26,0.22)]"
                   : "bg-ink text-cream hover:bg-ink-strong"

@@ -39,7 +39,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     name: "Private Trip",
     badge: "Bebas & Eksklusif",
     audience: "Keluarga, sahabat, rombongan kecil",
-    minParticipants: "Mulai 2 – 15+ orang",
+    minParticipants: "2 – 15+ orang",
     durationRange: "Fleksibel (Custom)",
     shortDescription:
       "Perjalanan khusus untuk rombongan Anda sendiri tanpa digabung peserta lain. Bebas pilih tanggal, armada, dan tempo liburan.",
@@ -64,7 +64,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     shortDescription:
       "Solusi lengkap untuk employee gathering, outing kantor, rapat kerja (MICE), hingga reward trip yang terorganisir profesional.",
     description:
-      "Dirancang khusus untuk kebutuhan perusahaan dan instansi pemerintah. Mulai dari transportasi bus pariwisata pariwisata terbaru, ballroom/meeting room, gala dinner, MC & hiburan, hingga spanduk dan dokumentasi profesional.",
+      "Dirancang khusus untuk kebutuhan perusahaan dan instansi pemerintah. Mulai dari transportasi bus pariwisata terbaru, ballroom/meeting room, gala dinner, MC & hiburan, hingga spanduk dan dokumentasi profesional.",
     highlights: [
       "Manajemen acara rapi dengan crew & EO lapangan",
       "Dukungan Gala Dinner, panggung hiburan & MC",
@@ -79,7 +79,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     name: "Study Tour",
     badge: "Edukasi & Aman",
     audience: "Sekolah (SD/SMP/SMA), kampus",
-    minParticipants: "30 – 300+ siswa/mahasiswa",
+    minParticipants: "30 – 300+ peserta",
     durationRange: "2 – 5 Hari",
     shortDescription:
       "Program kunjungan edukatif dan wisata sejarah bagi siswa maupun mahasiswa dengan prioritas keselamatan dan kenyamanan guru pendamping.",
@@ -159,7 +159,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     name: "Honeymoon",
     badge: "Romantis & Privat",
     audience: "Pasangan pengantin baru",
-    minParticipants: "2 orang (Private Couple)",
+    minParticipants: "2 orang (Privat)",
     durationRange: "3 – 5 Hari",
     shortDescription:
       "Momen bulan madu romantis nan privat di Bali, Yogyakarta, atau Bandung lengkap dengan resort pilihan dan makan malam spesial.",

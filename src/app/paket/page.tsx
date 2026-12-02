@@ -80,20 +80,20 @@ export default function PaketPage() {
                 {/* Body */}
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="grid grid-cols-2 gap-3 mb-4">
-                      <div className="rounded-2xl bg-paper/75 border border-hairline px-3.5 py-2.5">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 mb-4">
+                      <div className="min-w-0 rounded-2xl bg-paper/75 border border-hairline px-3.5 py-2.5">
                         <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                           Peserta
                         </p>
-                        <p className="mt-0.5 text-sm font-semibold text-ink tabular-nums-editorial">
+                        <p className="mt-0.5 text-sm font-bold text-ink break-words tabular-nums-editorial">
                           {pkg.minParticipants}
                         </p>
                       </div>
-                      <div className="rounded-2xl bg-paper/75 border border-hairline px-3.5 py-2.5">
+                      <div className="min-w-0 rounded-2xl bg-paper/75 border border-hairline px-3.5 py-2.5">
                         <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                           Durasi
                         </p>
-                        <p className="mt-0.5 text-sm font-semibold text-ink tabular-nums-editorial">
+                        <p className="mt-0.5 text-sm font-bold text-ink break-words tabular-nums-editorial">
                           {pkg.durationRange}
                         </p>
                       </div>
@@ -107,9 +107,9 @@ export default function PaketPage() {
                       {pkg.highlights.map((item) => (
                         <li
                           key={item}
-                          className="flex items-center gap-2.5 text-sm text-ink"
+                          className="flex items-start gap-2.5 text-sm text-ink leading-snug"
                         >
-                          <CheckLine className="w-4 h-4 text-terracotta shrink-0" />
+                          <CheckLine className="w-4 h-4 text-terracotta shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}

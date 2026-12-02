@@ -172,20 +172,20 @@ export default function PackageExplorer() {
               </h3>
 
               {/* Soft Spec Pills */}
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-paper/75 px-4 py-3.5 border border-hairline">
+              <div className="mt-6 grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
+                <div className="min-w-0 rounded-2xl bg-paper/75 px-4 py-3.5 border border-hairline">
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                     Kapasitas
                   </p>
-                  <p className="mt-1 font-editorial text-xl sm:text-2xl text-ink tabular-nums-editorial">
+                  <p className="mt-1.5 text-base sm:text-lg font-bold text-ink leading-snug break-words tabular-nums-editorial">
                     {current.minParticipants}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-paper/75 px-4 py-3.5 border border-hairline">
+                <div className="min-w-0 rounded-2xl bg-paper/75 px-4 py-3.5 border border-hairline">
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                     Durasi Umum
                   </p>
-                  <p className="mt-1 font-editorial text-xl sm:text-2xl text-ink tabular-nums-editorial">
+                  <p className="mt-1.5 text-base sm:text-lg font-bold text-ink leading-snug break-words tabular-nums-editorial">
                     {current.durationRange}
                   </p>
                 </div>
@@ -200,9 +200,9 @@ export default function PackageExplorer() {
                 {current.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-3 text-[15px] text-ink"
+                    className="flex items-start gap-3 text-[15px] text-ink leading-snug"
                   >
-                    <CheckLine className="w-4 h-4 text-terracotta shrink-0" />
+                    <CheckLine className="w-4 h-4 text-terracotta shrink-0 mt-1" />
                     <span>{item}</span>
                   </li>
                 ))}

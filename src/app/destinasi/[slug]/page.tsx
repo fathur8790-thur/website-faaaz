@@ -103,35 +103,35 @@ export default async function DestinationDetailPage({ params }: PageProps) {
 
           {/* Fact Row at foot of Hero */}
           <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 bg-[#140c06]/45 backdrop-blur-md border-t border-cream/20 text-cream">
-            <div className="p-4 sm:px-6 border-b lg:border-b-0 border-cream/20">
+            <div className="min-w-0 p-4 sm:px-6 border-b lg:border-b-0 border-cream/20">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-cream/70">
                 Provinsi
               </p>
-              <p className="mt-1 font-editorial text-xl sm:text-2xl">
+              <p className="mt-1 text-base sm:text-xl font-bold leading-snug break-words">
                 {destination.province}
               </p>
             </div>
-            <div className="p-4 sm:px-6 border-l border-b lg:border-b-0 border-cream/20">
+            <div className="min-w-0 p-4 sm:px-6 border-l border-b lg:border-b-0 border-cream/20">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-cream/70">
                 Durasi Ideal
               </p>
-              <p className="mt-1 font-editorial text-xl sm:text-2xl tabular-nums-editorial">
+              <p className="mt-1 text-base sm:text-xl font-bold leading-snug tabular-nums-editorial">
                 {destination.duration}
               </p>
             </div>
-            <div className="p-4 sm:px-6 lg:border-l border-cream/20">
+            <div className="min-w-0 p-4 sm:px-6 lg:border-l border-cream/20">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-cream/70">
                 Waktu Terbaik
               </p>
-              <p className="mt-1 font-editorial text-xl sm:text-2xl">
+              <p className="mt-1 text-base sm:text-xl font-bold leading-snug break-words">
                 {destination.bestTime}
               </p>
             </div>
-            <div className="p-4 sm:px-6 border-l border-cream/20">
+            <div className="min-w-0 p-4 sm:px-6 border-l border-cream/20">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-cream/70">
                 Penilaian
               </p>
-              <p className="mt-1 font-editorial text-xl sm:text-2xl text-terracotta-lit tabular-nums-editorial">
+              <p className="mt-1 text-base sm:text-xl font-bold leading-snug text-terracotta-lit tabular-nums-editorial">
                 {destination.rating.toFixed(1)} / 5.0
               </p>
             </div>
