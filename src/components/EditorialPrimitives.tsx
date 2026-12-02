@@ -71,25 +71,6 @@ export function CheckLine({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-/**
- * 4-column hairline grid backdrop anchored inside max-w-[1440px] container.
- * Collapses to 2 columns below lg (1024px) for balanced mobile/tablet rhythm.
- */
-export function HairlineGridBackdrop({ dark = false }: { dark?: boolean }) {
-  const borderClass = dark ? "border-hairline-dark" : "border-hairline";
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 inset-x-5 sm:inset-x-8 lg:inset-x-12 grid grid-cols-2 lg:grid-cols-4"
-    >
-      <div className={`border-l ${borderClass}`} />
-      <div className={`border-l border-r lg:border-r-0 ${borderClass}`} />
-      <div className={`hidden lg:block border-l ${borderClass}`} />
-      <div className={`hidden lg:block border-l border-r ${borderClass}`} />
-    </div>
-  );
-}
-
 interface SectionHeadProps {
   number: string;
   label: string;
@@ -102,10 +83,8 @@ interface SectionHeadProps {
 }
 
 /**
- * Adapted Editorial Section Head Pattern:
- * Col 1: Star + Number + Label
- * Col 2-3: Gloock Headline
- * Col 4: Soft-ink side note + Arrow link (or custom filter slot)
+ * Clean Editorial Section Header without boxy grid lines:
+ * Numbered star label + Gloock headline + side description & arrow link.
  */
 export function SectionHead({
   number,
@@ -118,26 +97,19 @@ export function SectionHead({
   rightSlot,
 }: SectionHeadProps) {
   return (
-    <div
-      className={`grid grid-cols-1 lg:grid-cols-4 border-b ${
-        dark ? "border-hairline-dark" : "border-hairline"
-      }`}
-    >
-      {/* Col 1: Numbered Label */}
-      <div className="py-5 lg:py-8 lg:px-6 flex items-start">
-        <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em]">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end mb-10 sm:mb-12">
+      {/* Left: Label + Headline */}
+      <div className="lg:col-span-8">
+        <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] mb-4">
           <StarOrnament size={13} variant={dark ? "dark" : "light"} />
           <span className={dark ? "text-terracotta-lit" : "text-terracotta"}>
             {number}
           </span>
-          <span className={dark ? "text-cream" : "text-ink"}>{label}</span>
+          <span className={dark ? "text-cream/90" : "text-ink/85"}>{label}</span>
         </div>
-      </div>
 
-      {/* Col 2-3: Editorial Headline */}
-      <div className="pb-5 lg:py-8 lg:px-6 lg:col-span-2">
         <h2
-          className={`font-editorial text-3xl sm:text-5xl lg:text-[54px] leading-[0.98] tracking-[-0.02em] ${
+          className={`font-editorial text-3xl sm:text-5xl lg:text-[54px] leading-[1.0] tracking-[-0.02em] max-w-[20ch] ${
             dark ? "text-cream" : "text-ink"
           }`}
         >
@@ -145,11 +117,11 @@ export function SectionHead({
         </h2>
       </div>
 
-      {/* Col 4: Side note + Arrow Link or Custom Slot */}
-      <div className="pb-8 lg:py-8 lg:px-6 flex flex-col justify-end items-start gap-4">
+      {/* Right: Side Note + Arrow Link or Custom Slot */}
+      <div className="lg:col-span-4 flex flex-col items-start lg:items-end lg:text-right gap-4">
         {description && (
           <p
-            className={`text-sm sm:text-[15px] leading-relaxed max-w-[36ch] ${
+            className={`text-sm sm:text-[15px] leading-relaxed max-w-[38ch] ${
               dark ? "text-night-muted" : "text-muted"
             }`}
           >

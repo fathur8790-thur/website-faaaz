@@ -3,8 +3,8 @@ import { ArrowRightLine, StarOrnament } from "@/components/EditorialPrimitives";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[75vh] bg-paper flex items-center justify-center px-5 pt-28 pb-16">
-      <div className="max-w-md w-full text-center rounded-[22px] bg-cream border border-hairline p-8 sm:p-10">
+    <div className="surface-gradient-warm min-h-[75vh] flex items-center justify-center px-5 pt-28 pb-16">
+      <div className="relative z-10 max-w-md w-full text-center rounded-[24px] bg-cream/85 backdrop-blur-sm border border-hairline p-8 sm:p-10 shadow-[0_14px_40px_rgba(15,41,39,0.06)]">
         <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta">
           <StarOrnament size={10} variant="light" />
           <span>Error 404</span>

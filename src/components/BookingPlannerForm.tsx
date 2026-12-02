@@ -132,7 +132,7 @@ export default function BookingPlannerForm() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-[22px] bg-cream border border-hairline p-6 sm:p-8 space-y-8"
+            className="rounded-[24px] bg-cream/85 backdrop-blur-sm border border-hairline p-6 sm:p-8 space-y-8 shadow-[0_14px_40px_rgba(15,41,39,0.05)]"
           >
             {errorMsg && (
               <div
@@ -358,9 +358,10 @@ export default function BookingPlannerForm() {
         )}
       </div>
 
-      {/* Right 2 Columns: Sticky Editorial Booking Panel (Hairline Table Summary) */}
+      {/* Right 2 Columns: Sticky Editorial Booking Panel */}
       <aside className="lg:col-span-2 lg:sticky lg:top-24">
-        <div className="rounded-[22px] bg-night text-cream p-6 sm:p-8 border border-hairline-dark">
+        <div className="surface-gradient-night rounded-[24px] text-cream p-6 sm:p-8 border border-hairline-dark overflow-hidden shadow-[0_18px_48px_rgba(15,28,26,0.14)]">
+          <div className="relative z-10">
           <div className="flex items-start justify-between gap-4 pb-5 border-b border-hairline-dark">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta-lit">
@@ -412,6 +413,7 @@ export default function BookingPlannerForm() {
             <strong className="text-cream font-semibold">gratis</strong> tanpa
             komitmen pembayaran di awal.
           </p>
+          </div>
         </div>
       </aside>
     </div>

@@ -42,7 +42,7 @@ export default function DestinationCatalog() {
   return (
     <div>
       {/* Search & Filter Panel */}
-      <div className="rounded-[22px] bg-cream border border-hairline p-5 sm:p-6 mb-10 space-y-5">
+      <div className="rounded-[24px] bg-cream/85 backdrop-blur-sm border border-hairline p-5 sm:p-6 mb-10 space-y-5 shadow-[0_14px_40px_rgba(15,41,39,0.05)]">
         <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
           {/* Pill Search Input */}
           <div className="relative flex-1 max-w-xl">

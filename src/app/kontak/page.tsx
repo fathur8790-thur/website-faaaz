@@ -3,7 +3,6 @@ import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/site";
 import ContactFeedbackForm from "@/components/ContactFeedbackForm";
 import {
   ArrowUpRightLine,
-  HairlineGridBackdrop,
   SectionHead,
 } from "@/components/EditorialPrimitives";
 
@@ -15,22 +14,20 @@ export const metadata: Metadata = {
 
 export default function KontakPage() {
   return (
-    <div className="relative bg-paper pt-24 pb-20 sm:pt-28 sm:pb-24">
-      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <HairlineGridBackdrop />
+    <div className="surface-gradient-sand pt-28 pb-20 sm:pt-32 sm:pb-24">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <SectionHead
+          number="01"
+          label="Hubungi Kami"
+          title="Siap membantu rencana perjalanan Anda."
+          description="Tanyakan jadwal keberangkatan, penawaran rombongan, atau sampaikan kritik dan saran untuk layanan kami."
+        />
 
-        <div className="relative z-10">
-          <SectionHead
-            number="01"
-            label="Hubungi Kami"
-            title="Siap membantu rencana perjalanan Anda."
-            description="Tanyakan jadwal keberangkatan, penawaran rombongan, atau sampaikan kritik dan saran untuk layanan kami."
-          />
-
-          <div className="pt-8 grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
-            {/* Night Contact Card */}
-            <div className="lg:col-span-2">
-              <div className="rounded-[22px] bg-night text-cream p-7 sm:p-8 border border-hairline-dark">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Night Contact Card */}
+          <div className="lg:col-span-5">
+            <div className="surface-gradient-night rounded-[24px] text-cream p-7 sm:p-8 border border-hairline-dark overflow-hidden shadow-[0_18px_48px_rgba(15,28,26,0.14)]">
+              <div className="relative z-10">
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta-lit">
                   Kontak Resmi
                 </p>
@@ -112,11 +109,11 @@ export default function KontakPage() {
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Feedback Form */}
-            <div className="lg:col-span-2">
-              <ContactFeedbackForm />
-            </div>
+          {/* Feedback Form */}
+          <div className="lg:col-span-7">
+            <ContactFeedbackForm />
           </div>
         </div>
       </div>

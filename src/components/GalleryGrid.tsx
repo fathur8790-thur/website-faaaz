@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { GALLERY_ITEMS } from "@/data/gallery";
-import { HairlineGridBackdrop, SectionHead } from "./EditorialPrimitives";
+import { SectionHead } from "./EditorialPrimitives";
 
 export default function GalleryGrid() {
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
@@ -31,78 +31,72 @@ export default function GalleryGrid() {
   const activeItem = selectedIdx !== null ? GALLERY_ITEMS[selectedIdx] : null;
 
   return (
-    <section className="relative bg-paper border-b border-hairline">
-      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <HairlineGridBackdrop />
+    <section className="surface-gradient-warm">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <SectionHead
+          number="04"
+          label="Dokumentasi"
+          title="Momen nyata bersama rombongan kami."
+          description="Potret asli perjalanan peserta Faaz Wisata di Bali, Dieng, dan destinasi pantai Nusantara."
+        />
 
-        <div className="relative z-10 py-14 sm:py-20 lg:py-24">
-          <SectionHead
-            number="04"
-            label="Dokumentasi"
-            title="Momen nyata bersama rombongan kami."
-            description="Potret asli perjalanan peserta Faaz Wisata di Bali, Dieng, dan destinasi pantai Nusantara."
-          />
+        {/* Mobile: Horizontal Swipe Row | Desktop: Airy Bento Grid */}
+        <div className="flex lg:grid lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 lg:mx-0 lg:px-0">
+          {GALLERY_ITEMS.map((item, idx) => {
+            const spanClass =
+              idx === 0
+                ? "lg:col-span-2 lg:row-span-2"
+                : "lg:col-span-1";
 
-          {/* Mobile: Horizontal Swipe Row | Desktop: Asymmetric 4-col hairline cells */}
-          <div className="pt-8 lg:pt-0">
-            <div className="flex lg:grid lg:grid-cols-4 gap-3.5 lg:gap-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 lg:mx-0 lg:px-0">
-              {GALLERY_ITEMS.map((item, idx) => {
-                const spanClass =
-                  idx === 0
-                    ? "lg:col-span-2 lg:row-span-2"
-                    : "lg:col-span-1";
-
-                return (
+            return (
+              <div
+                key={item.id}
+                className={`w-[78vw] max-w-[320px] lg:w-auto lg:max-w-none shrink-0 snap-start ${spanClass}`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedIdx(idx)}
+                  className="group relative block w-full h-full min-h-[260px] lg:min-h-[240px] overflow-hidden rounded-[12px] bg-night-card text-left cursor-pointer focus-editorial shadow-[0_12px_34px_rgba(15,41,39,0.1)]"
+                >
                   <div
-                    key={item.id}
-                    className={`w-[78vw] max-w-[320px] lg:w-auto lg:max-w-none shrink-0 snap-start lg:p-4 lg:border-b lg:border-hairline ${spanClass}`}
+                    className={`relative w-full overflow-hidden ${
+                      idx === 0
+                        ? "aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[510px]"
+                        : "aspect-[4/5] lg:aspect-[4/3]"
+                    }`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setSelectedIdx(idx)}
-                      className="group relative block w-full h-full min-h-[260px] lg:min-h-[240px] overflow-hidden rounded-[6px] bg-night-card text-left cursor-pointer focus-editorial"
-                    >
-                      <div
-                        className={`relative w-full overflow-hidden ${
-                          idx === 0
-                            ? "aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[510px]"
-                            : "aspect-[4/5] lg:aspect-[4/3]"
-                        }`}
-                      >
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          sizes="(max-width: 1024px) 78vw, 35vw"
-                          className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-t from-[#140c06]/85 via-[#140c06]/15 to-transparent"
-                        />
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 1024px) 78vw, 35vw"
+                      className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#140c06]/85 via-[#140c06]/15 to-transparent"
+                    />
 
-                        <span className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-cream/15 backdrop-blur-md border border-cream/35 text-cream flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                          <Expand className="w-4 h-4" />
-                        </span>
+                    <span className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-cream/15 backdrop-blur-md border border-cream/35 text-cream flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Expand className="w-4 h-4" />
+                    </span>
 
-                        <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-cream">
-                          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta-lit mb-1">
-                            {item.packageType}
-                          </p>
-                          <h3 className="font-editorial text-lg sm:text-xl leading-snug">
-                            {item.title}
-                          </h3>
-                          <p className="mt-1 text-xs text-cream/80">
-                            {item.location}
-                          </p>
-                        </div>
-                      </div>
-                    </button>
+                    <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-cream">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta-lit mb-1">
+                        {item.packageType}
+                      </p>
+                      <h3 className="font-editorial text-lg sm:text-xl leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs text-cream/80">
+                        {item.location}
+                      </p>
+                    </div>
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                </button>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -128,7 +122,7 @@ export default function GalleryGrid() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="relative w-full aspect-[16/10] max-h-[75vh] rounded-[6px] overflow-hidden bg-night-card border border-hairline-dark">
+            <div className="relative w-full aspect-[16/10] max-h-[75vh] rounded-[12px] overflow-hidden bg-night-card border border-hairline-dark">
               <Image
                 src={activeItem.image}
                 alt={activeItem.title}

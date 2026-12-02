@@ -82,7 +82,7 @@ export default function ContactFeedbackForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[22px] bg-cream border border-hairline p-6 sm:p-8 space-y-5"
+      className="rounded-[24px] bg-cream/85 backdrop-blur-sm border border-hairline p-6 sm:p-8 space-y-5 shadow-[0_14px_40px_rgba(15,41,39,0.05)]"
     >
       <div>
         <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta mb-2">

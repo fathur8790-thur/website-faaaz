@@ -6,10 +6,10 @@
 
   /* Adapted Editorial Palette: Warm Paper + Deep Emerald Ink + Terracotta */
   --color-paper: #f6f1e8;
-  --color-cream: #fff8ee;
+  --color-cream: #fff9f0;
   --color-ink: #0f2927;
   --color-ink-strong: #081918;
-  --color-muted: #5a625e;
+  --color-muted: #55605b;
 
   --color-brand-50: #edf5f4;
   --color-brand-100: #d4e8e6;
@@ -21,12 +21,12 @@
   --color-terracotta: #b55228;
   --color-terracotta-lit: #e59f71;
 
-  --color-night: #111a19;
-  --color-night-card: #1b2625;
-  --color-night-muted: #b7c0bd;
+  --color-night: #101c1b;
+  --color-night-card: #182725;
+  --color-night-muted: #b7c2be;
 
-  --color-hairline: rgba(15, 41, 39, 0.12);
-  --color-hairline-dark: rgba(255, 248, 238, 0.16);
+  --color-hairline: rgba(15, 41, 39, 0.1);
+  --color-hairline-dark: rgba(255, 248, 238, 0.14);
 }
 
 html {
@@ -46,7 +46,86 @@ body {
   color: #0f2927;
 }
 
-/* Editorial utilities */
+/* ==========================================================================
+   Tactile Grain Texture + Editorial Multi-Stop Gradient Surfaces
+   ========================================================================== */
+
+.surface-gradient-warm,
+.surface-gradient-sand,
+.surface-gradient-sage,
+.surface-gradient-night {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Light Variant 1: Sunlit Warm Paper -> Apricot Sand -> Soft Sage Cream */
+.surface-gradient-warm {
+  background-color: #f6eee2;
+  background-image:
+    radial-gradient(at 12% 14%, rgba(235, 189, 146, 0.42) 0px, transparent 52%),
+    radial-gradient(at 88% 20%, rgba(190, 219, 209, 0.46) 0px, transparent 54%),
+    radial-gradient(at 52% 92%, rgba(242, 205, 170, 0.34) 0px, transparent 56%),
+    linear-gradient(135deg, #f9f3ea 0%, #f3e6d6 48%, #ebf1ec 100%);
+}
+
+/* Light Variant 2: Soft Sand -> Eucalyptus Mist -> Golden Cream */
+.surface-gradient-sand {
+  background-color: #f4ebde;
+  background-image:
+    radial-gradient(at 84% 12%, rgba(233, 184, 138, 0.44) 0px, transparent 50%),
+    radial-gradient(at 14% 78%, rgba(182, 214, 204, 0.48) 0px, transparent 54%),
+    radial-gradient(at 60% 50%, rgba(255, 248, 238, 0.55) 0px, transparent 60%),
+    linear-gradient(155deg, #f7f1e6 0%, #efe2d1 52%, #e8f0ec 100%);
+}
+
+/* Light Variant 3: Soft Tropical Sage -> Warm Ivory -> Terracotta Blush */
+.surface-gradient-sage {
+  background-color: #eef1ea;
+  background-image:
+    radial-gradient(at 18% 18%, rgba(176, 212, 202, 0.52) 0px, transparent 52%),
+    radial-gradient(at 86% 82%, rgba(236, 188, 147, 0.46) 0px, transparent 52%),
+    linear-gradient(125deg, #eaf1ed 0%, #f7f0e4 55%, #f4e3d2 100%);
+}
+
+/* Dark Variant: Deep Emerald Obsidian -> Warm Dusk Espresso */
+.surface-gradient-night {
+  background-color: #101c1b;
+  background-image:
+    radial-gradient(at 14% 18%, rgba(34, 96, 89, 0.42) 0px, transparent 54%),
+    radial-gradient(at 88% 82%, rgba(181, 82, 40, 0.28) 0px, transparent 54%),
+    linear-gradient(145deg, #0b1918 0%, #132725 48%, #1d1814 100%);
+}
+
+/* Fine rough tactile paper/film grain overlay (inline monochrome SVG noise) */
+.surface-gradient-warm::before,
+.surface-gradient-sand::before,
+.surface-gradient-sage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+}
+
+.surface-gradient-night::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='gd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gd)' opacity='0.65'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+}
+
+/* Editorial typography utilities */
 .font-editorial {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -75,7 +154,7 @@ body {
 /* Warm focus ring readable on paper, cream, and dark/photo surfaces */
 .focus-editorial:focus-visible {
   outline: 2px solid transparent;
-  box-shadow: 0 0 0 2px #fff8ee, 0 0 0 4px #0f2927;
+  box-shadow: 0 0 0 2px #fff9f0, 0 0 0 4px #0f2927;
 }
 
 /* Hide scrollbars cleanly for mobile horizontal swipe rows */

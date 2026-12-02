@@ -6,7 +6,6 @@ import GalleryGrid from "@/components/GalleryGrid";
 import {
   ArrowRightLine,
   ArrowUpRightLine,
-  HairlineGridBackdrop,
   SectionHead,
   StarOrnament,
 } from "@/components/EditorialPrimitives";
@@ -54,11 +53,9 @@ export default function TentangPage() {
   );
 
   return (
-    <div className="bg-paper pt-24 sm:pt-28">
-      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <HairlineGridBackdrop />
-
-        <div className="relative z-10 pb-14 sm:pb-20">
+    <div>
+      <section className="surface-gradient-sand pt-28 pb-16 sm:pt-32 sm:pb-24">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <SectionHead
             number="01"
             label="Tentang Kami"
@@ -67,9 +64,9 @@ export default function TentangPage() {
           />
 
           {/* Story + Photo */}
-          <div className="grid grid-cols-1 lg:grid-cols-4 border-b border-hairline">
-            <div className="lg:col-span-2 py-8 lg:py-12 lg:pr-8 space-y-5 flex flex-col justify-between">
-              <div className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="rounded-[24px] bg-cream/82 backdrop-blur-sm border border-hairline p-6 sm:p-8 space-y-4">
                 <p className="text-base sm:text-lg text-ink leading-relaxed">
                   <strong className="font-semibold">
                     {SITE_CONFIG.legalName}
@@ -84,30 +81,30 @@ export default function TentangPage() {
                   individu, liburan keluarga besar, study tour sekolah, maupun
                   gathering perusahaan.
                 </p>
-              </div>
 
-              <div className="pt-4 flex flex-wrap items-center gap-5">
-                <Link
-                  href="/daftar"
-                  className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] transition-colors focus-editorial"
-                >
-                  <span>Rencanakan Trip</span>
-                  <ArrowRightLine className="w-4 h-4" />
-                </Link>
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 text-[15px] font-semibold text-ink pb-0.5 border-b border-ink/70 hover:border-ink focus-editorial"
-                >
-                  <span>Hubungi WhatsApp</span>
-                  <ArrowUpRightLine className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
+                <div className="pt-4 flex flex-wrap items-center gap-5">
+                  <Link
+                    href="/daftar"
+                    className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] transition-colors focus-editorial"
+                  >
+                    <span>Rencanakan Trip</span>
+                    <ArrowRightLine className="w-4 h-4" />
+                  </Link>
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 text-[15px] font-semibold text-ink pb-0.5 border-b border-ink/70 hover:border-ink focus-editorial"
+                  >
+                    <span>Hubungi WhatsApp</span>
+                    <ArrowUpRightLine className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-2 py-8 lg:py-12 lg:pl-8 lg:border-l border-hairline">
-              <div className="relative rounded-[6px] overflow-hidden bg-night-card aspect-[4/3]">
+            <div className="lg:col-span-6">
+              <div className="relative rounded-[16px] overflow-hidden bg-night-card aspect-[4/3] shadow-[0_18px_50px_rgba(15,41,39,0.14)]">
                 <Image
                   src="/images/gallery/bali-melasti.webp"
                   alt="Dokumentasi perjalanan rombongan Faaz Wisata di Pantai Melasti Bali"
@@ -120,7 +117,7 @@ export default function TentangPage() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#140c06]/80 via-transparent to-transparent"
                 />
-                <div className="absolute bottom-4 left-4 right-4 rounded-[22px] bg-cream p-4 border border-hairline flex items-center gap-3.5 shadow-[0_22px_60px_rgba(15,28,26,0.22)]">
+                <div className="absolute bottom-4 left-4 right-4 rounded-[20px] bg-cream/95 backdrop-blur-md p-4 border border-hairline flex items-center gap-3.5 shadow-[0_22px_60px_rgba(15,28,26,0.22)]">
                   <div className="relative w-11 h-11 rounded-full bg-paper p-1 shrink-0 border border-hairline">
                     <Image
                       src="/images/logo.png"
@@ -143,18 +140,12 @@ export default function TentangPage() {
             </div>
           </div>
 
-          {/* Stats Band */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-hairline bg-cream">
-            {STATS.map((stat, idx) => (
+          {/* Stats Cards */}
+          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className={`p-5 sm:p-7 ${
-                  idx % 2 === 1 ? "border-l border-hairline" : ""
-                } ${
-                  idx >= 2
-                    ? "border-t lg:border-t-0 lg:border-l border-hairline"
-                    : ""
-                }`}
+                className="rounded-[20px] bg-cream/80 backdrop-blur-sm border border-hairline p-5 sm:p-6"
               >
                 <p className="font-editorial text-4xl sm:text-5xl text-ink tabular-nums-editorial">
                   {stat.value}
@@ -167,18 +158,18 @@ export default function TentangPage() {
           </div>
 
           {/* Values */}
-          <div className="pt-14 sm:pt-20">
+          <div className="mt-16 sm:mt-20">
             <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] mb-6">
               <StarOrnament size={13} variant="light" />
               <span className="text-terracotta">02</span>
               <span className="text-ink">Komitmen Kami</span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {VALUES.map((val) => (
                 <article
                   key={val.title}
-                  className="rounded-[22px] bg-cream border border-hairline p-6 flex flex-col justify-between min-h-[220px]"
+                  className="rounded-[22px] bg-cream/82 backdrop-blur-sm border border-hairline p-6 flex flex-col justify-between min-h-[225px]"
                 >
                   <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em]">
                     <span className="text-muted">{val.tag}</span>
@@ -199,12 +190,10 @@ export default function TentangPage() {
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Gallery */}
-      <div className="border-t border-hairline">
-        <GalleryGrid />
-      </div>
+      <GalleryGrid />
     </div>
   );
 }

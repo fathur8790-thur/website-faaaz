@@ -9,19 +9,22 @@ export default function Footer() {
   const popularDestinations = DESTINATIONS.slice(0, 6);
 
   return (
-    <footer id="top-footer" className="bg-night text-cream relative overflow-hidden">
+    <footer
+      id="top-footer"
+      className="surface-gradient-night text-cream overflow-hidden"
+    >
       {/* Dusk Photographic Horizon Opening */}
-      <div className="relative h-56 sm:h-72 lg:h-80 w-full overflow-hidden">
+      <div className="relative z-10 h-56 sm:h-72 lg:h-80 w-full overflow-hidden">
         <Image
           src="/images/hero/hero-bromo.webp"
           alt="Senja di Pegunungan Nusantara — Faaz Wisata"
           fill
           sizes="100vw"
-          className="object-cover object-center opacity-55"
+          className="object-cover object-center opacity-50"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-night/35 via-night/55 to-night"
+          className="absolute inset-0 bg-gradient-to-b from-[#0b1918]/35 via-[#101c1b]/55 to-[#101c1b]"
         />
         <div className="relative z-10 max-w-[1440px] mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-end pb-6 sm:pb-8">
           <p
@@ -34,7 +37,7 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Grid */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-10 border-t border-hairline-dark">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-10 border-t border-hairline-dark">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-hairline-dark">
           {/* Brand Mission */}
           <div className="lg:col-span-4 space-y-4">
