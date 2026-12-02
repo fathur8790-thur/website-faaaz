@@ -1,27 +1,32 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-gloock), Georgia, serif;
 
-  --color-brand-50: #eff8f7;
-  --color-brand-100: #d6eeec;
-  --color-brand-200: #b0ddda;
-  --color-brand-500: #1b7a74;
-  --color-brand-600: #13615c;
-  --color-brand-700: #0e4d4a;
-  --color-brand-800: #0b3c3a;
-  --color-brand-900: #082b2a;
+  /* Adapted Editorial Palette: Warm Paper + Deep Emerald Ink + Terracotta */
+  --color-paper: #f6f1e8;
+  --color-cream: #fff8ee;
+  --color-ink: #0f2927;
+  --color-ink-strong: #081918;
+  --color-muted: #5a625e;
 
-  --color-gold-50: #fdf8ef;
-  --color-gold-100: #f9ecd4;
-  --color-gold-400: #e0a04b;
-  --color-gold-500: #c9822b;
-  --color-gold-600: #ab681e;
+  --color-brand-50: #edf5f4;
+  --color-brand-100: #d4e8e6;
+  --color-brand-600: #1a5c57;
+  --color-brand-700: #154a46;
+  --color-brand-800: #0f2927;
+  --color-brand-900: #111a19;
 
-  --color-surface: #fafaf7;
-  --color-ink: #0f1f1e;
-  --color-muted: #526462;
+  --color-terracotta: #b55228;
+  --color-terracotta-lit: #e59f71;
+
+  --color-night: #111a19;
+  --color-night-card: #1b2625;
+  --color-night-muted: #b7c0bd;
+
+  --color-hairline: rgba(15, 41, 39, 0.12);
+  --color-hairline-dark: rgba(255, 248, 238, 0.16);
 }
 
 html {
@@ -29,7 +34,7 @@ html {
 }
 
 body {
-  background-color: var(--color-surface);
+  background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -37,6 +42,72 @@ body {
 }
 
 ::selection {
-  background-color: #d6eeec;
-  color: #082b2a;
+  background-color: #d4e8e6;
+  color: #0f2927;
+}
+
+/* Editorial utilities */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: normal;
+  text-wrap: balance;
+}
+
+.tabular-nums-editorial {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Four-point star clip-path ornament */
+.star-four-point {
+  clip-path: polygon(
+    50% 0,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0 50%,
+    39% 39%
+  );
+}
+
+/* Warm focus ring readable on paper, cream, and dark/photo surfaces */
+.focus-editorial:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px #fff8ee, 0 0 0 4px #0f2927;
+}
+
+/* Hide scrollbars cleanly for mobile horizontal swipe rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
 }

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { Compass } from "lucide-react";
 import DestinationCatalog from "@/components/DestinationCatalog";
+import {
+  HairlineGridBackdrop,
+  SectionHead,
+} from "@/components/EditorialPrimitives";
 
 export const metadata: Metadata = {
   title: "Destinasi Wisata",
@@ -10,25 +13,22 @@ export const metadata: Metadata = {
 
 export default function DestinasiPage() {
   return (
-    <div className="pt-28 pb-20 sm:pt-32 sm:pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Page Header */}
-        <div className="max-w-3xl mb-10">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-3">
-            <Compass className="w-4 h-4" />
-            Katalog Destinasi Nusantara
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-brand-900">
-            Destinasi Wisata Pilihan Indonesia
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-muted leading-relaxed">
-            Temukan inspirasi perjalanan terbaik untuk liburan keluarga, study
-            tour, open trip, maupun corporate gathering. Setiap destinasi
-            memiliki detail highlight dan rekomendasi paket khusus.
-          </p>
-        </div>
+    <div className="relative bg-paper pt-24 pb-20 sm:pt-28 sm:pb-24">
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <HairlineGridBackdrop />
 
-        <DestinationCatalog />
+        <div className="relative z-10">
+          <SectionHead
+            number="01"
+            label="Katalog Destinasi"
+            title="Destinasi wisata pilihan Indonesia."
+            description="Temukan inspirasi perjalanan untuk liburan keluarga, study tour, open trip, maupun corporate gathering."
+          />
+
+          <div className="pt-8">
+            <DestinationCatalog />
+          </div>
+        </div>
       </div>
     </div>
   );

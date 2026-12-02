@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ShieldCheck,
-  HeartHandshake,
-  Compass,
-  Award,
-  ArrowUpRight,
-  MessageCircle,
-} from "lucide-react";
 import { SITE_CONFIG, STATS, buildWhatsAppUrl } from "@/data/site";
 import GalleryGrid from "@/components/GalleryGrid";
+import {
+  ArrowRightLine,
+  ArrowUpRightLine,
+  HairlineGridBackdrop,
+  SectionHead,
+  StarOrnament,
+} from "@/components/EditorialPrimitives";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
@@ -20,28 +19,32 @@ export const metadata: Metadata = {
 
 const VALUES = [
   {
-    icon: ShieldCheck,
+    number: "01",
+    tag: "Keamanan",
     title: "Aman & Terorganisir",
     description:
       "Armada terawat, jadwal realistis, serta pendampingan tour leader agar perjalanan berjalan tenang sejak penjemputan hingga pulang.",
   },
   {
-    icon: HeartHandshake,
-    title: "Pelayanan Hangat & Transparan",
+    number: "02",
+    tag: "Komunikasi",
+    title: "Hangat & Transparan",
     description:
-      "Komunikasi terbuka mengenai rincian fasilitas dan biaya tanpa biaya tersembunyi, serta respons ramah dari tim kami.",
+      "Rincian fasilitas dan biaya disampaikan terbuka tanpa biaya tersembunyi, dengan respon cepat dan ramah dari tim kami.",
   },
   {
-    icon: Compass,
+    number: "03",
+    tag: "Fleksibilitas",
     title: "Itinerary Fleksibel",
     description:
       "Setiap rombongan punya karakter berbeda. Kami siap menyesuaikan destinasi, durasi, hingga tempo perjalanan sesuai kebutuhan Anda.",
   },
   {
-    icon: Award,
-    title: "Berpengalaman di Ragam Grup",
+    number: "04",
+    tag: "Pengalaman",
+    title: "Beragam Format Grup",
     description:
-      "Dipercaya menangani perjalanan rombongan sekolah, gathering kantor, keluarga besar, hingga open trip lintas daerah di Jawa & Bali.",
+      "Berpengalaman menangani perjalanan sekolah, gathering perusahaan, keluarga besar, hingga open trip lintas daerah di Jawa & Bali.",
   },
 ];
 
@@ -51,140 +54,155 @@ export default function TentangPage() {
   );
 
   return (
-    <div className="pt-28 pb-16 sm:pt-32">
-      {/* Intro Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-600">
-              <Compass className="w-4 h-4" />
-              Tentang {SITE_CONFIG.name}
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-brand-900 leading-tight">
-              Teman Perjalanan Terpercaya Menjelajahi Keindahan Indonesia
-            </h1>
-            <p className="text-base sm:text-lg text-muted leading-relaxed">
-              <strong className="text-brand-900">{SITE_CONFIG.legalName}</strong>{" "}
-              adalah penyedia layanan tur dan travel di Indonesia yang
-              menghadirkan paket wisata lengkap mencakup transportasi,
-              akomodasi, konsumsi, serta panduan perjalanan.
-            </p>
-            <p className="text-base text-muted leading-relaxed">
-              Kami berkomitmen menghadirkan pengalaman wisata yang nyaman,
-              aman, dan berkesan bagi setiap wisatawan — baik yang bepergian
-              secara individu dalam Open Trip, bersama keluarga, maupun
-              rombongan besar sekolah dan perusahaan.
-            </p>
+    <div className="bg-paper pt-24 sm:pt-28">
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <HairlineGridBackdrop />
 
-            <div className="pt-2 flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/daftar"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm px-7 py-3.5 shadow-md shadow-brand-900/15 transition-colors"
-              >
-                <span>Rencanakan Trip Bersama Kami</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-sm px-7 py-3.5 transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Hubungi WhatsApp</span>
-              </a>
-            </div>
-          </div>
+        <div className="relative z-10 pb-14 sm:pb-20">
+          <SectionHead
+            number="01"
+            label="Tentang Kami"
+            title="Teman perjalanan terpercaya menjelajahi Indonesia."
+            description="Kenyamanan peserta, ketepatan jadwal, dan kehangatan pelayanan menjadi fondasi setiap perjalanan Faaz Wisata."
+          />
 
-          {/* Visual Side */}
-          <div className="lg:col-span-6">
-            <div className="relative rounded-[2rem] overflow-hidden bg-brand-900 aspect-[4/3] shadow-2xl shadow-brand-900/15">
-              <Image
-                src="/images/gallery/bali-melasti.webp"
-                alt="Dokumentasi perjalanan rombongan Faaz Wisata di Pantai Melasti Bali"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-900/75 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex items-center gap-4 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg">
-                <div className="relative w-12 h-12 rounded-full bg-brand-50 p-1.5 shrink-0">
-                  <Image
-                    src="/images/logo.png"
-                    alt={`Logo ${SITE_CONFIG.name}`}
-                    fill
-                    sizes="48px"
-                    className="object-contain p-1"
-                  />
-                </div>
-                <div>
-                  <p className="text-sm font-extrabold text-brand-900">
+          {/* Story + Photo */}
+          <div className="grid grid-cols-1 lg:grid-cols-4 border-b border-hairline">
+            <div className="lg:col-span-2 py-8 lg:py-12 lg:pr-8 space-y-5 flex flex-col justify-between">
+              <div className="space-y-4">
+                <p className="text-base sm:text-lg text-ink leading-relaxed">
+                  <strong className="font-semibold">
                     {SITE_CONFIG.legalName}
-                  </p>
-                  <p className="text-xs text-muted">
-                    Kenyamanan &amp; kepuasan peserta adalah prioritas utama kami.
-                  </p>
+                  </strong>{" "}
+                  adalah penyedia tur dan travel di Indonesia yang menghadirkan
+                  paket wisata lengkap mencakup transportasi, akomodasi,
+                  konsumsi, serta panduan perjalanan.
+                </p>
+                <p className="text-[15px] text-muted leading-relaxed">
+                  Kami berkomitmen menghadirkan pengalaman perjalanan yang
+                  nyaman, terencana, dan berkesan — baik untuk peserta Open Trip
+                  individu, liburan keluarga besar, study tour sekolah, maupun
+                  gathering perusahaan.
+                </p>
+              </div>
+
+              <div className="pt-4 flex flex-wrap items-center gap-5">
+                <Link
+                  href="/daftar"
+                  className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] transition-colors focus-editorial"
+                >
+                  <span>Rencanakan Trip</span>
+                  <ArrowRightLine className="w-4 h-4" />
+                </Link>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 text-[15px] font-semibold text-ink pb-0.5 border-b border-ink/70 hover:border-ink focus-editorial"
+                >
+                  <span>Hubungi WhatsApp</span>
+                  <ArrowUpRightLine className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-2 py-8 lg:py-12 lg:pl-8 lg:border-l border-hairline">
+              <div className="relative rounded-[6px] overflow-hidden bg-night-card aspect-[4/3]">
+                <Image
+                  src="/images/gallery/bali-melasti.webp"
+                  alt="Dokumentasi perjalanan rombongan Faaz Wisata di Pantai Melasti Bali"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#140c06]/80 via-transparent to-transparent"
+                />
+                <div className="absolute bottom-4 left-4 right-4 rounded-[22px] bg-cream p-4 border border-hairline flex items-center gap-3.5 shadow-[0_22px_60px_rgba(15,28,26,0.22)]">
+                  <div className="relative w-11 h-11 rounded-full bg-paper p-1 shrink-0 border border-hairline">
+                    <Image
+                      src="/images/logo.png"
+                      alt={`Logo ${SITE_CONFIG.name}`}
+                      fill
+                      sizes="44px"
+                      className="object-contain p-0.5"
+                    />
+                  </div>
+                  <div>
+                    <p className="font-editorial text-lg text-ink leading-tight">
+                      {SITE_CONFIG.legalName}
+                    </p>
+                    <p className="text-xs text-muted mt-0.5">
+                      Layanan Wisata {SITE_CONFIG.baseLocation}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Stats */}
-        <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-3xl bg-white border border-brand-900/8 p-6 text-center shadow-[0_8px_30px_rgba(14,77,74,0.04)]"
-            >
-              <p className="text-3xl sm:text-4xl font-extrabold text-brand-700">
-                {stat.value}
-              </p>
-              <p className="mt-2 text-xs sm:text-sm text-muted font-medium">
-                {stat.label}
-              </p>
+          {/* Stats Band */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-hairline bg-cream">
+            {STATS.map((stat, idx) => (
+              <div
+                key={stat.label}
+                className={`p-5 sm:p-7 ${
+                  idx % 2 === 1 ? "border-l border-hairline" : ""
+                } ${
+                  idx >= 2
+                    ? "border-t lg:border-t-0 lg:border-l border-hairline"
+                    : ""
+                }`}
+              >
+                <p className="font-editorial text-4xl sm:text-5xl text-ink tabular-nums-editorial">
+                  {stat.value}
+                </p>
+                <p className="mt-2 text-xs sm:text-sm text-muted font-medium">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Values */}
+          <div className="pt-14 sm:pt-20">
+            <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] mb-6">
+              <StarOrnament size={13} variant="light" />
+              <span className="text-terracotta">02</span>
+              <span className="text-ink">Komitmen Kami</span>
             </div>
-          ))}
-        </div>
 
-        {/* Values */}
-        <div className="mt-20">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">
-              Mengapa Memilih Kami
-            </span>
-            <h2 className="mt-2.5 text-3xl sm:text-4xl font-extrabold text-brand-900">
-              Komitmen Layanan Faaz Wisata
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {VALUES.map((val) => {
-              const Icon = val.icon;
-              return (
-                <div
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+              {VALUES.map((val) => (
+                <article
                   key={val.title}
-                  className="rounded-3xl bg-white border border-brand-900/8 p-7 shadow-[0_8px_30px_rgba(14,77,74,0.04)]"
+                  className="rounded-[22px] bg-cream border border-hairline p-6 flex flex-col justify-between min-h-[220px]"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center mb-5">
-                    <Icon className="w-6 h-6" />
+                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em]">
+                    <span className="text-muted">{val.tag}</span>
+                    <span className="text-terracotta tabular-nums-editorial">
+                      {val.number}
+                    </span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-brand-900">
-                    {val.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted leading-relaxed">
-                    {val.description}
-                  </p>
-                </div>
-              );
-            })}
+                  <div className="mt-8">
+                    <h3 className="font-editorial text-2xl text-ink">
+                      {val.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted leading-relaxed">
+                      {val.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Gallery */}
-      <div className="mt-10">
+      <div className="border-t border-hairline">
         <GalleryGrid />
       </div>
     </div>

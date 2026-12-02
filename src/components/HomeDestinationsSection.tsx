@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Compass } from "lucide-react";
 import {
   DESTINATIONS,
   DESTINATION_REGIONS,
   type DestinationRegion,
 } from "@/data/destinations";
 import DestinationCard from "./DestinationCard";
+import { HairlineGridBackdrop, SectionHead } from "./EditorialPrimitives";
 
 export default function HomeDestinationsSection() {
   const [selectedRegion, setSelectedRegion] = useState<"Semua" | DestinationRegion>(
@@ -21,43 +20,33 @@ export default function HomeDestinationsSection() {
       : DESTINATIONS.filter((d) => d.region === selectedRegion);
 
   return (
-    <section id="destinasi" className="py-20 sm:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading + Filter */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-3">
-              <Compass className="w-4 h-4" />
-              Destinasi Pilihan Nusantara
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-900">
-              Jelajahi Destinasi Favorit Bersama Faaz Wisata
-            </h2>
-            <p className="mt-3 text-base text-muted leading-relaxed">
-              Dari kemegahan candi bersejarah, lautan pasir Bromo, kesejukan
-              Dieng, hingga eksotisme pantai Bali &amp; selatan Jawa.
-            </p>
-          </div>
+    <section id="destinasi" className="relative bg-paper border-b border-hairline">
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <HairlineGridBackdrop />
 
-          {/* Region Chips */}
-          <div
-            role="tablist"
-            aria-label="Filter wilayah destinasi"
-            className="flex flex-wrap gap-2"
-          >
+        <div className="relative z-10 py-14 sm:py-20 lg:py-24">
+          <SectionHead
+            number="02"
+            label="Destinasi"
+            title="Dua belas destinasi pilihan dari Jawa hingga Bali."
+            description="Dari matahari terbit Gunung Bromo, candi bersejarah Jawa Tengah, hingga ketenangan pantai Bali."
+            actionLabel="Lihat semua 12 destinasi"
+            actionHref="/destinasi"
+          />
+
+          {/* Filter Pills Row aligned on grid */}
+          <div className="py-6 border-b border-hairline flex items-center gap-2 overflow-x-auto no-scrollbar">
             {DESTINATION_REGIONS.map((region) => {
               const active = selectedRegion === region;
               return (
                 <button
                   key={region}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
                   onClick={() => setSelectedRegion(region)}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                  className={`shrink-0 h-10 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer focus-editorial ${
                     active
-                      ? "bg-brand-700 text-white shadow-sm shadow-brand-900/15"
-                      : "bg-white text-muted border border-brand-900/10 hover:border-brand-600/40 hover:text-brand-700"
+                      ? "bg-ink text-cream"
+                      : "bg-transparent text-ink border border-hairline hover:border-ink/40"
                   }`}
                 >
                   {region}
@@ -65,24 +54,20 @@ export default function HomeDestinationsSection() {
               );
             })}
           </div>
-        </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filtered.map((dest) => (
-            <DestinationCard key={dest.slug} destination={dest} />
-          ))}
-        </div>
-
-        {/* Footer CTA */}
-        <div className="mt-12 text-center">
-          <Link
-            href="/destinasi"
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white border border-brand-700/20 text-brand-800 font-semibold text-sm hover:bg-brand-700 hover:text-white hover:border-brand-700 shadow-sm transition-all duration-200 group"
-          >
-            <span>Lihat Semua {DESTINATIONS.length} Destinasi</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+          {/* Mobile: Horizontal Swipe Row | Desktop/Tablet: 4-Column Grid Cells */}
+          <div className="pt-8 lg:pt-0">
+            <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-0 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 md:mx-0 md:px-0">
+              {filtered.map((dest, idx) => (
+                <div
+                  key={dest.slug}
+                  className="w-[78vw] max-w-[310px] md:w-auto md:max-w-none shrink-0 snap-start md:p-4 lg:p-5 md:border-b md:border-hairline"
+                >
+                  <DestinationCard destination={dest} index={idx} />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

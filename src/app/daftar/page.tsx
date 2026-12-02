@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Compass } from "lucide-react";
 import BookingPlannerForm from "@/components/BookingPlannerForm";
+import {
+  HairlineGridBackdrop,
+  SectionHead,
+} from "@/components/EditorialPrimitives";
 
 export const metadata: Metadata = {
   title: "Rencanakan Trip",
@@ -11,32 +14,30 @@ export const metadata: Metadata = {
 
 export default function DaftarPage() {
   return (
-    <div className="pt-28 pb-20 sm:pt-32 sm:pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-10">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-3">
-            <Compass className="w-4 h-4" />
-            Trip Planner &amp; Pendaftaran
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-brand-900">
-            Rencanakan Perjalanan Anda
-          </h1>
-          <p className="mt-3 text-base sm:text-lg text-muted leading-relaxed">
-            Pilih destinasi impian, kategori paket tour, serta perkiraan jumlah
-            peserta. Ringkasan rencana Anda otomatis disiapkan untuk konsultasi
-            langsung dengan tim Faaz Wisata.
-          </p>
-        </div>
+    <div className="relative bg-paper pt-24 pb-20 sm:pt-28 sm:pb-24">
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <HairlineGridBackdrop />
 
-        <Suspense
-          fallback={
-            <div className="rounded-3xl bg-white border border-brand-900/10 p-10 text-center text-sm text-muted">
-              Memuat perencana perjalanan...
-            </div>
-          }
-        >
-          <BookingPlannerForm />
-        </Suspense>
+        <div className="relative z-10">
+          <SectionHead
+            number="01"
+            label="Trip Planner"
+            title="Rencanakan perjalanan Anda."
+            description="Pilih destinasi impian, format paket tour, dan jumlah peserta. Ringkasan rencana disiapkan otomatis untuk konsultasi admin."
+          />
+
+          <div className="pt-8">
+            <Suspense
+              fallback={
+                <div className="rounded-[22px] bg-cream border border-hairline p-10 text-center text-sm text-muted">
+                  Memuat perencana perjalanan...
+                </div>
+              }
+            >
+              <BookingPlannerForm />
+            </Suspense>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, Compass, ArrowUpRight } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/data/site";
+import { ArrowUpRightLine } from "./EditorialPrimitives";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -16,7 +16,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 36);
+      setScrolled(window.scrollY > 40);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -27,53 +27,46 @@ export default function Navbar() {
     setIsOpen(false);
   }, [pathname]);
 
-  const isTransparent = isHome && !scrolled && !isOpen;
+  const isOverHero = isHome && !scrolled && !isOpen;
 
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        isTransparent
-          ? "bg-gradient-to-b from-black/55 via-black/25 to-transparent py-4"
-          : "bg-white/92 backdrop-blur-md border-b border-brand-900/10 shadow-[0_4px_24px_rgba(14,77,74,0.06)] py-3"
+        isOverHero
+          ? "bg-gradient-to-b from-[#0f2927]/70 via-[#0f2927]/30 to-transparent py-5"
+          : "bg-cream/95 backdrop-blur-md border-b border-hairline py-3"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex items-center justify-between gap-4">
-          {/* Brand Logo */}
+          {/* Brand Wordmark */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus:outline-none"
+            className="flex items-center gap-3 group focus-editorial rounded-full pr-2"
           >
-            <div className="relative h-11 w-11 rounded-full bg-white/95 p-1 shadow-sm ring-1 ring-black/5 transition-transform duration-300 group-hover:scale-105">
+            <div className="relative h-10 w-10 rounded-full bg-cream p-1 ring-1 ring-ink/10 transition-transform duration-200 group-hover:scale-105">
               <Image
                 src="/images/logo.png"
                 alt={`Logo ${SITE_CONFIG.name}`}
                 fill
-                sizes="44px"
+                sizes="40px"
                 className="object-contain p-0.5"
                 priority
               />
             </div>
-            <div className="flex flex-col">
-              <span
-                className={`text-lg font-extrabold tracking-tight leading-none transition-colors ${
-                  isTransparent ? "text-white" : "text-brand-800"
-                }`}
-              >
-                {SITE_CONFIG.name}
-              </span>
-              <span
-                className={`text-[11px] font-medium tracking-wider uppercase mt-0.5 transition-colors ${
-                  isTransparent ? "text-white/80" : "text-muted"
-                }`}
-              >
-                Tour &amp; Travel
-              </span>
-            </div>
+            <span
+              className={`font-editorial text-xl sm:text-2xl tracking-[-0.02em] leading-none transition-colors ${
+                isOverHero
+                  ? "text-cream drop-shadow-[0_2px_16px_rgba(15,28,26,0.45)]"
+                  : "text-ink"
+              }`}
+            >
+              {SITE_CONFIG.name}
+            </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav aria-label="Navigasi Utama" className="hidden md:flex items-center gap-1">
+          {/* Desktop Center Navigation */}
+          <nav aria-label="Navigasi Utama" className="hidden lg:flex items-center gap-7">
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"
@@ -84,14 +77,15 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
-                    isActive
-                      ? isTransparent
-                        ? "bg-white/20 text-white backdrop-blur-sm"
-                        : "bg-brand-50 text-brand-700"
-                      : isTransparent
-                      ? "text-white/90 hover:text-white hover:bg-white/15"
-                      : "text-ink/80 hover:text-brand-700 hover:bg-brand-50/70"
+                  aria-current={isActive ? "page" : undefined}
+                  className={`text-[15px] font-medium transition-colors duration-200 underline-offset-[6px] decoration-[1.5px] focus-editorial ${
+                    isOverHero
+                      ? isActive
+                        ? "text-cream underline drop-shadow-[0_2px_12px_rgba(15,28,26,0.45)]"
+                        : "text-cream/88 hover:text-cream hover:underline drop-shadow-[0_2px_12px_rgba(15,28,26,0.45)]"
+                      : isActive
+                      ? "text-ink underline decoration-terracotta"
+                      : "text-ink/75 hover:text-ink hover:underline"
                   }`}
                 >
                   {link.label}
@@ -100,41 +94,63 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link
-              href="/daftar"
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 shadow-sm ${
-                isTransparent
-                  ? "bg-gold-500 text-white hover:bg-gold-400 shadow-black/20"
-                  : "bg-brand-700 text-white hover:bg-brand-800 shadow-brand-900/15"
+          {/* Right Tools: Mobile Menu Trigger + Primary Pill */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-label={isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              aria-expanded={isOpen}
+              className={`lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer focus-editorial ${
+                isOverHero
+                  ? "bg-cream/20 text-cream border border-cream/40 backdrop-blur-md hover:bg-cream/30"
+                  : "bg-paper text-ink border border-hairline hover:bg-brand-50"
               }`}
             >
-              <Compass className="w-4 h-4" />
-              Rencanakan Trip
-              <ArrowUpRight className="w-4 h-4" />
+              {isOpen ? (
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                  strokeLinecap="round"
+                  className="w-5 h-5"
+                  aria-hidden="true"
+                >
+                  <path d="M5 5l10 10M15 5L5 15" />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                  strokeLinecap="round"
+                  className="w-5 h-5"
+                  aria-hidden="true"
+                >
+                  <path d="M3 7h14M3 13h14" />
+                </svg>
+              )}
+            </button>
+
+            <Link
+              href="/daftar"
+              className={`inline-flex items-center gap-2 h-10 sm:h-11 px-4 sm:px-5 rounded-full text-xs sm:text-[15px] font-semibold transition-all duration-200 hover:-translate-y-px focus-editorial ${
+                isOverHero
+                  ? "bg-cream text-ink hover:bg-white shadow-[0_12px_30px_rgba(15,28,26,0.22)]"
+                  : "bg-ink text-cream hover:bg-ink-strong"
+              }`}
+            >
+              <span>Rencanakan Trip</span>
+              <ArrowUpRightLine className="w-4 h-4 hidden sm:block" />
             </Link>
           </div>
-
-          {/* Mobile Hamburger */}
-          <button
-            type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
-            aria-label={isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-            aria-expanded={isOpen}
-            className={`md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors ${
-              isTransparent
-                ? "text-white bg-white/15 hover:bg-white/25"
-                : "text-brand-800 bg-brand-50 hover:bg-brand-100"
-            }`}
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
 
-        {/* Mobile Menu Panel */}
+        {/* Mobile Cream Menu Panel (Wayfarer spec: cream 22px radius, 12px link rows) */}
         {isOpen && (
-          <div className="md:hidden mt-3 pb-4 pt-3 border-t border-brand-900/10 animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="lg:hidden mt-3 ml-auto w-full sm:w-[280px] rounded-[22px] bg-cream border border-hairline p-2.5 shadow-[0_22px_60px_rgba(15,28,26,0.22)]">
             <nav aria-label="Navigasi Mobile" className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => {
                 const isActive =
@@ -146,27 +162,21 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+                    aria-current={isActive ? "page" : undefined}
+                    className={`px-4 py-3 rounded-[12px] text-[17px] font-medium transition-colors flex items-center justify-between ${
                       isActive
-                        ? "bg-brand-50 text-brand-700"
-                        : "text-ink/85 hover:bg-brand-50/60 hover:text-brand-700"
+                        ? "bg-ink/[0.06] text-ink font-semibold"
+                        : "text-ink/85 hover:bg-ink/[0.05] hover:text-ink"
                     }`}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span className="w-2 h-2 star-four-point bg-terracotta inline-block" />
+                    )}
                   </Link>
                 );
               })}
             </nav>
-
-            <div className="mt-4 pt-3 border-t border-brand-900/10 flex flex-col gap-2.5">
-              <Link
-                href="/daftar"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-700 text-white font-semibold text-sm hover:bg-brand-800 transition-colors"
-              >
-                <Compass className="w-4 h-4" />
-                Rencanakan Trip Sekarang
-              </Link>
-            </div>
           </div>
         )}
       </div>

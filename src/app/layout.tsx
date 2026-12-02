@@ -1,23 +1,22 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Figtree, Gloock } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { SITE_CONFIG } from "@/data/site";
 
-const jakarta = Plus_Jakarta_Sans({
+const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-figtree",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const gloock = Gloock({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
+  weight: ["400"],
+  variable: "--font-gloock",
   display: "swap",
 });
 
@@ -26,6 +25,10 @@ const siteOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
   : process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
   : SITE_CONFIG.url;
+
+export const viewport: Viewport = {
+  themeColor: "#F6F1E8",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
@@ -71,8 +74,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${jakarta.variable} ${playfair.variable}`}>
-      <body className="min-h-screen flex flex-col bg-surface text-ink overflow-x-hidden">
+    <html lang="id" className={`${figtree.variable} ${gloock.variable}`}>
+      <body className="min-h-screen flex flex-col bg-paper text-ink overflow-x-hidden">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

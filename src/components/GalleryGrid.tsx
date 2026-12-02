@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Camera, MapPin, X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { GALLERY_ITEMS } from "@/data/gallery";
+import { HairlineGridBackdrop, SectionHead } from "./EditorialPrimitives";
 
 export default function GalleryGrid() {
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
@@ -30,70 +31,78 @@ export default function GalleryGrid() {
   const activeItem = selectedIdx !== null ? GALLERY_ITEMS[selectedIdx] : null;
 
   return (
-    <section className="py-20 sm:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
-        <div className="max-w-2xl mb-10">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-3">
-            <Camera className="w-4 h-4" />
-            Dokumentasi Nyata
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-900">
-            Momen Kebersamaan Bersama Rombongan Kami
-          </h2>
-          <p className="mt-3 text-base text-muted leading-relaxed">
-            Potret asli keseruan peserta Faaz Wisata di berbagai destinasi
-            Nusantara — mulai dari Bali, Dieng, hingga wisata pantai keluarga.
-          </p>
-        </div>
+    <section className="relative bg-paper border-b border-hairline">
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <HairlineGridBackdrop />
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-          {GALLERY_ITEMS.map((item, idx) => {
-            const colSpan =
-              idx === 0
-                ? "md:col-span-7 md:row-span-2 min-h-[280px] md:min-h-[460px]"
-                : idx === 1
-                ? "md:col-span-5 min-h-[220px]"
-                : idx === 2
-                ? "md:col-span-5 min-h-[220px]"
-                : "md:col-span-6 min-h-[240px]";
+        <div className="relative z-10 py-14 sm:py-20 lg:py-24">
+          <SectionHead
+            number="04"
+            label="Dokumentasi"
+            title="Momen nyata bersama rombongan kami."
+            description="Potret asli perjalanan peserta Faaz Wisata di Bali, Dieng, dan destinasi pantai Nusantara."
+          />
 
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSelectedIdx(idx)}
-                className={`group relative overflow-hidden rounded-3xl bg-brand-900 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500 ${colSpan}`}
-              >
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity" />
+          {/* Mobile: Horizontal Swipe Row | Desktop: Asymmetric 4-col hairline cells */}
+          <div className="pt-8 lg:pt-0">
+            <div className="flex lg:grid lg:grid-cols-4 gap-3.5 lg:gap-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 lg:mx-0 lg:px-0">
+              {GALLERY_ITEMS.map((item, idx) => {
+                const spanClass =
+                  idx === 0
+                    ? "lg:col-span-2 lg:row-span-2"
+                    : "lg:col-span-1";
 
-                <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Expand className="w-4 h-4" />
-                </div>
+                return (
+                  <div
+                    key={item.id}
+                    className={`w-[78vw] max-w-[320px] lg:w-auto lg:max-w-none shrink-0 snap-start lg:p-4 lg:border-b lg:border-hairline ${spanClass}`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSelectedIdx(idx)}
+                      className="group relative block w-full h-full min-h-[260px] lg:min-h-[240px] overflow-hidden rounded-[6px] bg-night-card text-left cursor-pointer focus-editorial"
+                    >
+                      <div
+                        className={`relative w-full overflow-hidden ${
+                          idx === 0
+                            ? "aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[510px]"
+                            : "aspect-[4/5] lg:aspect-[4/3]"
+                        }`}
+                      >
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          sizes="(max-width: 1024px) 78vw, 35vw"
+                          className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-[#140c06]/85 via-[#140c06]/15 to-transparent"
+                        />
 
-                <div className="absolute bottom-0 inset-x-0 p-5 text-white">
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 mb-1">
-                    {item.packageType}
-                  </span>
-                  <h3 className="text-base sm:text-lg font-bold leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 inline-flex items-center gap-1 text-xs text-white/80">
-                    <MapPin className="w-3.5 h-3.5 text-gold-400" />
-                    {item.location}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
+                        <span className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-cream/15 backdrop-blur-md border border-cream/35 text-cream flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                          <Expand className="w-4 h-4" />
+                        </span>
+
+                        <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-cream">
+                          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta-lit mb-1">
+                            {item.packageType}
+                          </p>
+                          <h3 className="font-editorial text-lg sm:text-xl leading-snug">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1 text-xs text-cream/80">
+                            {item.location}
+                          </p>
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -104,7 +113,7 @@ export default function GalleryGrid() {
           aria-modal="true"
           aria-label={activeItem.title}
           onClick={() => setSelectedIdx(null)}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-night/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -114,12 +123,12 @@ export default function GalleryGrid() {
               type="button"
               onClick={() => setSelectedIdx(null)}
               aria-label="Tutup pratinjau foto"
-              className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+              className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-cream/15 hover:bg-cream/25 text-cream flex items-center justify-center cursor-pointer focus-editorial"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="relative w-full aspect-[16/10] max-h-[75vh] rounded-2xl overflow-hidden bg-black">
+            <div className="relative w-full aspect-[16/10] max-h-[75vh] rounded-[6px] overflow-hidden bg-night-card border border-hairline-dark">
               <Image
                 src={activeItem.image}
                 alt={activeItem.title}
@@ -129,12 +138,12 @@ export default function GalleryGrid() {
               />
             </div>
 
-            <div className="w-full mt-4 flex items-center justify-between gap-4 text-white">
+            <div className="w-full mt-4 flex items-center justify-between gap-4 text-cream">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-gold-400">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta-lit">
                   {activeItem.packageType} &bull; {activeItem.location}
                 </p>
-                <p className="text-base sm:text-lg font-bold mt-0.5">
+                <p className="font-editorial text-xl sm:text-2xl mt-0.5">
                   {activeItem.title}
                 </p>
               </div>
@@ -148,7 +157,7 @@ export default function GalleryGrid() {
                         GALLERY_ITEMS.length
                     )
                   }
-                  className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-cream/15 hover:bg-cream/25 flex items-center justify-center cursor-pointer focus-editorial"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -158,7 +167,7 @@ export default function GalleryGrid() {
                   onClick={() =>
                     setSelectedIdx((selectedIdx + 1) % GALLERY_ITEMS.length)
                   }
-                  className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-cream/15 hover:bg-cream/25 flex items-center justify-center cursor-pointer focus-editorial"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
