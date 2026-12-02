@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 export default function KontakPage() {
   return (
-    <div className="surface-gradient-sand pt-28 pb-20 sm:pt-32 sm:pb-24">
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <div className="pt-28 pb-20 sm:pt-32 sm:pb-24">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHead
           number="01"
           label="Hubungi Kami"

@@ -40,8 +40,8 @@ export default function PackageExplorer() {
   }
 
   return (
-    <section id="paket" className="surface-gradient-sage">
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+    <section id="paket" className="relative">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
         <SectionHead
           number="03"
           label="Paket Tour"

@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer
       id="top-footer"
-      className="surface-gradient-night text-cream overflow-hidden"
+      className="surface-gradient-night relative z-10 text-cream overflow-hidden"
     >
       {/* Dusk Photographic Horizon Opening */}
       <div className="relative z-10 h-56 sm:h-72 lg:h-80 w-full overflow-hidden">

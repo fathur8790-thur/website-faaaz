@@ -75,9 +75,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${figtree.variable} ${gloock.variable}`}>
-      <body className="min-h-screen flex flex-col bg-paper text-ink overflow-x-hidden">
+      <body className="min-h-screen flex flex-col text-ink overflow-x-clip relative">
+        {/* Seamless tactile grain overlay across the continuous page gradient */}
+        <div aria-hidden="true" className="grain-canvas-overlay" />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 relative z-10">{children}</main>
         <Footer />
         <FloatingWhatsApp />
       </body>

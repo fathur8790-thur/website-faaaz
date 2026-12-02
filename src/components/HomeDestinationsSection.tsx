@@ -20,8 +20,8 @@ export default function HomeDestinationsSection() {
       : DESTINATIONS.filter((d) => d.region === selectedRegion);
 
   return (
-    <section id="destinasi" className="surface-gradient-sand">
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+    <section id="destinasi" className="relative">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
         <SectionHead
           number="02"
           label="Destinasi"

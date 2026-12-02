@@ -39,7 +39,7 @@ export default function HomePage() {
   return (
     <>
       {/* HERO SECTION */}
-      <section className="relative min-h-[94svh] flex flex-col justify-end pt-28 pb-8 sm:pb-12 overflow-hidden bg-night">
+      <section className="relative min-h-[94svh] flex flex-col justify-end pt-28 pb-10 sm:pb-14 overflow-hidden bg-night">
         <Image
           src="/images/hero/hero-bromo.webp"
           alt="Panorama Matahari Terbit Gunung Bromo Indonesia — Faaz Wisata"
@@ -103,14 +103,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* STATS BAND (Grain Gradient, No Boxy Grid) */}
-      <section className="surface-gradient-sage">
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-12">
+      {/* STATS BAND (Seamless on continuous grain gradient canvas) */}
+      <section className="relative">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-6 sm:pt-16 sm:pb-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-[20px] bg-cream/70 backdrop-blur-sm border border-hairline px-5 py-5 sm:px-6 sm:py-6"
+                className="rounded-[20px] bg-cream/72 backdrop-blur-sm border border-hairline px-5 py-5 sm:px-6 sm:py-6"
               >
                 <p className="font-editorial text-4xl sm:text-5xl text-ink tabular-nums-editorial leading-[0.9]">
                   {stat.value}
@@ -125,8 +125,8 @@ export default function HomePage() {
       </section>
 
       {/* 01 / LAYANAN SECTION */}
-      <section className="surface-gradient-warm">
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+      <section className="relative">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-22">
           <SectionHead
             number="01"
             label="Layanan"
@@ -143,7 +143,7 @@ export default function HomePage() {
                 key={service.id}
                 className="w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start"
               >
-                <article className="h-full min-h-[245px] rounded-[22px] bg-cream/82 backdrop-blur-sm p-6 sm:p-7 flex flex-col justify-between border border-hairline shadow-[0_10px_30px_rgba(15,41,39,0.04)]">
+                <article className="h-full min-h-[245px] rounded-[22px] bg-cream/80 backdrop-blur-sm p-6 sm:p-7 flex flex-col justify-between border border-hairline shadow-[0_10px_30px_rgba(15,41,39,0.04)]">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                       {service.subtitle}
@@ -174,17 +174,17 @@ export default function HomePage() {
       {/* 03 / PAKET TOUR */}
       <PackageExplorer />
 
-      {/* MARQUEE BAND */}
+      {/* MARQUEE BAND (Seamless transparent over continuous grain canvas) */}
       <div
         aria-hidden="true"
-        className="surface-gradient-sand py-6 sm:py-8 overflow-hidden select-none border-y border-hairline"
+        className="py-6 sm:py-9 overflow-hidden select-none"
       >
-        <div className="relative z-10 animate-marquee items-center">
+        <div className="animate-marquee items-center opacity-90">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center">
               {MARQUEE_WORDS.map((word) => (
                 <span key={`${dup}-${word}`} className="inline-flex items-center">
-                  <span className="font-editorial text-4xl sm:text-6xl lg:text-7xl text-ink tracking-[-0.02em] whitespace-nowrap">
+                  <span className="font-editorial text-4xl sm:text-6xl lg:text-7xl text-ink/90 tracking-[-0.02em] whitespace-nowrap">
                     {word}
                   </span>
                   <StarOrnament
@@ -202,43 +202,47 @@ export default function HomePage() {
       {/* 04 / DOKUMENTASI NYATA */}
       <GalleryGrid />
 
-      {/* NIGHT SECTION: 3 LANGKAH PEMESANAN */}
-      <section className="surface-gradient-night text-cream">
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
-          <SectionHead
-            number="05"
-            label="Cara Pesan"
-            title="Tiga langkah berangkat tanpa ribet."
-            description="Alur pemesanan transparan, fleksibel, dan didampingi langsung oleh tim konsultan perjalanan kami."
-            actionLabel="Rencanakan trip sekarang"
-            actionHref="/daftar"
-            dark
-          />
+      {/* 05 / CARA PESAN — Floating Rounded Dark Editorial Showcase Card */}
+      <section className="relative">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12">
+          <div className="surface-gradient-night rounded-[28px] sm:rounded-[34px] text-cream overflow-hidden border border-hairline-dark px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20 shadow-[0_24px_70px_rgba(15,28,26,0.16)]">
+            <div className="relative z-10">
+              <SectionHead
+                number="05"
+                label="Cara Pesan"
+                title="Tiga langkah berangkat tanpa ribet."
+                description="Alur pemesanan transparan, fleksibel, dan didampingi langsung oleh tim konsultan perjalanan kami."
+                actionLabel="Rencanakan trip sekarang"
+                actionHref="/daftar"
+                dark
+              />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            {BOOKING_STEPS.map((step) => (
-              <div
-                key={step.number}
-                className="rounded-[22px] bg-cream/[0.06] backdrop-blur-sm border border-hairline-dark p-7 sm:p-8"
-              >
-                <p className="font-editorial text-5xl sm:text-6xl text-terracotta-lit leading-[0.9] tabular-nums-editorial">
-                  {step.number}
-                </p>
-                <h3 className="mt-6 font-editorial text-2xl sm:text-3xl text-cream">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-[15px] text-night-muted leading-relaxed max-w-[36ch]">
-                  {step.description}
-                </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                {BOOKING_STEPS.map((step) => (
+                  <div
+                    key={step.number}
+                    className="rounded-[22px] bg-cream/[0.06] backdrop-blur-sm border border-hairline-dark p-7 sm:p-8"
+                  >
+                    <p className="font-editorial text-5xl sm:text-6xl text-terracotta-lit leading-[0.9] tabular-nums-editorial">
+                      {step.number}
+                    </p>
+                    <h3 className="mt-6 font-editorial text-2xl sm:text-3xl text-cream">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] text-night-muted leading-relaxed max-w-[36ch]">
+                      {step.description}
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* TESTIMONIALS & FAQ */}
-      <section className="surface-gradient-sand">
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 space-y-20 sm:space-y-24">
+      {/* 06 / TESTIMONIALS & 07 / FAQ */}
+      <section className="relative">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 space-y-20 sm:space-y-24">
           {/* Testimonials */}
           <div>
             <SectionHead
@@ -254,7 +258,7 @@ export default function HomePage() {
                   key={item.id}
                   className="w-[82vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start"
                 >
-                  <article className="h-full rounded-[22px] bg-cream/82 backdrop-blur-sm border border-hairline p-6 sm:p-7 flex flex-col justify-between shadow-[0_10px_30px_rgba(15,41,39,0.04)]">
+                  <article className="h-full rounded-[22px] bg-cream/80 backdrop-blur-sm border border-hairline p-6 sm:p-7 flex flex-col justify-between shadow-[0_10px_30px_rgba(15,41,39,0.04)]">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-5">
                         <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta">
@@ -312,9 +316,9 @@ export default function HomePage() {
       </section>
 
       {/* FINAL EDITORIAL CTA */}
-      <section className="surface-gradient-sage">
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end rounded-[26px] bg-cream/85 backdrop-blur-md border border-hairline p-7 sm:p-12 shadow-[0_18px_50px_rgba(15,41,39,0.06)]">
+      <section className="relative">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-20 sm:pb-24 pt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end rounded-[28px] bg-cream/82 backdrop-blur-md border border-hairline p-7 sm:p-12 shadow-[0_18px_50px_rgba(15,41,39,0.06)]">
             <div className="lg:col-span-8">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-terracotta mb-3">
                 <StarOrnament size={10} variant="light" />

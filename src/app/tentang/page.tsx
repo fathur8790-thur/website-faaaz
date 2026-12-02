@@ -54,8 +54,8 @@ export default function TentangPage() {
 
   return (
     <div>
-      <section className="surface-gradient-sand pt-28 pb-16 sm:pt-32 sm:pb-24">
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <section className="pt-28 pb-10 sm:pt-32 sm:pb-16">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <SectionHead
             number="01"
             label="Tentang Kami"
