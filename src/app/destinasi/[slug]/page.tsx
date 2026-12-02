@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `Wisata ${destination.name}, ${destination.province}`,
     description: destination.shortDescription,
     openGraph: {
-      title: `Wisata ${destination.name} — Faaz Wisata`,
+      title: `Wisata ${destination.name} | Faaz Wisata`,
       description: destination.shortDescription,
       images: [{ url: destination.image, alt: destination.name }],
     },

@@ -44,7 +44,7 @@ export default function QuickTripFinder() {
             <option value="">Semua Destinasi Nusantara</option>
             {DESTINATIONS.map((dest) => (
               <option key={dest.slug} value={dest.slug}>
-                {dest.name} — {dest.province}
+                {dest.name}, {dest.province}
               </option>
             ))}
           </select>

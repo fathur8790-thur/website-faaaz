@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: {
-    default: `${SITE_CONFIG.name} — Tour & Travel Nusantara Terpercaya`,
+    default: `${SITE_CONFIG.name} | Tour & Travel Nusantara Terpercaya`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     "corporate gathering",
   ],
   openGraph: {
-    title: `${SITE_CONFIG.name} — Tour & Travel Nusantara Terpercaya`,
+    title: `${SITE_CONFIG.name} | Tour & Travel Nusantara Terpercaya`,
     description: SITE_CONFIG.description,
     type: "website",
     locale: "id_ID",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
         url: "/images/hero/hero-bromo.webp",
         width: 1920,
         height: 1080,
-        alt: "Faaz Wisata — Jelajahi Keindahan Nusantara",
+        alt: "Faaz Wisata, Jelajahi Keindahan Nusantara",
       },
     ],
   },

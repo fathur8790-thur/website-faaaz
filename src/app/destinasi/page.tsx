@@ -5,7 +5,7 @@ import { SectionHead } from "@/components/EditorialPrimitives";
 export const metadata: Metadata = {
   title: "Destinasi Wisata",
   description:
-    "Jelajahi 12 destinasi wisata unggulan di Jawa dan Bali bersama Faaz Wisata — Yogyakarta, Gunung Bromo, Magelang, Bali, Bandung, Jakarta, Banyuwangi, Semarang, Wonosobo, Dieng, Pacitan, dan Pangandaran.",
+    "Jelajahi 12 destinasi wisata unggulan di Jawa dan Bali bersama Faaz Wisata, mulai dari Yogyakarta, Gunung Bromo, Magelang, Bali, Bandung, Jakarta, Banyuwangi, Semarang, Wonosobo, Dieng, Pacitan, hingga Pangandaran.",
 };
 
 export default function DestinasiPage() {

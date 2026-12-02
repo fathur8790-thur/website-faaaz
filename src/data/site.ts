@@ -5,8 +5,8 @@ export const SITE_CONFIG = {
   description:
     "Faaz Tour & Travel adalah penyedia layanan perjalanan wisata di Indonesia yang menghadirkan paket Open Trip, Private Trip, Corporate Trip, Study Tour, hingga Honeymoon dengan layanan transportasi, akomodasi, konsumsi, dan pemandu berpengalaman.",
   url: "https://faaz-wisata.vercel.app",
-  whatsappNumber: "6285159909203",
-  whatsappDisplay: "+62 851-5990-9203",
+  whatsappNumber: "6281510018096",
+  whatsappDisplay: "+6281510018096",
   email: "faaztour.travel23@gmail.com",
   instagramUrl: "https://www.instagram.com/faazwisata_",
   instagramHandle: "@faazwisata_",
@@ -47,7 +47,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Transportasi & Tiket",
     subtitle: "Keberangkatan & Penjemputan",
     description:
-      "Dukungan bus pariwisata, Hiace, shuttle penjemputan, hingga pengaturan tiket perjalanan agar mobilitas rombongan tetap lancar dan tepat waktu.",
+      "Dukungan bus pariwisata, Hiace, shuttle penjemputan, dan pengaturan tiket agar mobilitas rombongan tetap lancar.",
     icon: "bus",
   },
   {
@@ -55,7 +55,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Kuliner & Katering",
     subtitle: "Menu Lokal & Higienis",
     description:
-      "Rekomendasi restoran pilihan dan katering terjadwal dengan cita rasa khas daerah, menyesuaikan preferensi halal maupun kebutuhan rombongan.",
+      "Pilihan restoran lokal dan katering terjadwal dengan menu higienis serta halal sesuai kebutuhan rombongan.",
     icon: "utensils",
   },
   {
@@ -63,7 +63,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Hotel & Akomodasi",
     subtitle: "Check-in & Check-out Mudah",
     description:
-      "Kerja sama dengan hotel, resort, hingga villa nyaman dekat objek wisata utama — proses check-in rombongan sudah kami urus sebelum Anda tiba.",
+      "Kerja sama dengan hotel, resort, dan villa nyaman dekat objek wisata, dengan proses check-in yang sudah kami urus.",
     icon: "hotel",
   },
   {
@@ -71,7 +71,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Koordinasi Perjalanan",
     subtitle: "Penerbangan & Tour Leader",
     description:
-      "Didampingi tour leader berpengalaman dan dukungan koordinasi kedatangan/kepulangan dari bandara maupun stasiun hingga kembali pulang.",
+      "Didampingi tour leader berpengalaman untuk koordinasi kedatangan di bandara atau stasiun hingga kembali pulang.",
     icon: "plane",
   },
 ];
@@ -111,7 +111,7 @@ export const BOOKING_STEPS: BookingStep[] = [
     number: "03",
     title: "Berangkat Tanpa Repot",
     description:
-      "Semua armada, akomodasi, tiket masuk, konsumsi, dan dokumentasi kami tangani — Anda cukup menikmati setiap momen perjalanan.",
+      "Semua armada, akomodasi, tiket masuk, konsumsi, dan dokumentasi kami tangani, sehingga Anda cukup menikmati setiap momen perjalanan.",
   },
 ];
 

@@ -6,7 +6,7 @@ Dokumen ini menyimpan blueprint teknis siap-eksekusi untuk pengembangan **Faaz W
 
 ## 1. Kondisi Saat Ini (Produksi Aktif)
 
-Kedua formulir saat ini berjalan di sisi klien (*client-side*) dan mengarahkan ringkasan pesan ke WhatsApp resmi Faaz Wisata (`6285159909203`, didefinisikan di `src/data/site.ts`):
+Kedua formulir saat ini berjalan di sisi klien (*client-side*) dan mengarahkan ringkasan pesan ke WhatsApp resmi Faaz Wisata (`6281510018096`, didefinisikan di `src/data/site.ts`):
 
 - **`/kontak`** — `src/components/ContactFeedbackForm.tsx`
   - Field aktif: `name`, `email`, `subject`, `message`

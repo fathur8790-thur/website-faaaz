@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="relative z-10 h-56 sm:h-72 lg:h-80 w-full overflow-hidden">
         <Image
           src="/images/hero/hero-bromo.webp"
-          alt="Senja di Pegunungan Nusantara — Faaz Wisata"
+          alt="Senja di Pegunungan Nusantara, Faaz Wisata"
           fill
           sizes="100vw"
           className="object-cover object-center opacity-50"
@@ -37,7 +37,7 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Grid */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-10 border-t border-hairline-dark">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-24 sm:pb-14 border-t border-hairline-dark">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-hairline-dark">
           {/* Brand Mission */}
           <div className="lg:col-span-4 space-y-4">
@@ -62,8 +62,8 @@ export default function Footer() {
             </div>
 
             <p className="text-[15px] text-night-muted leading-relaxed max-w-[36ch]">
-              Perjalanan Nusantara yang terencana, hangat, dan tanpa repot — dari
-              transportasi, akomodasi, hingga pemandu berpengalaman.
+              Perjalanan Nusantara yang terencana, hangat, dan tanpa repot, mulai
+              dari transportasi, akomodasi, hingga pemandu berpengalaman.
             </p>
 
             <div className="flex items-center gap-2.5 pt-1">
@@ -185,7 +185,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal Row + Back to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-night-muted">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-night-muted sm:pr-48">
           <p>
             &copy; {year} {SITE_CONFIG.legalName}. Seluruh hak cipta dilindungi.
           </p>

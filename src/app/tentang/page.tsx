@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Tentang Kami",
   description:
-    "Kenali Faaz Tour & Travel (Faaz Wisata) — penyedia perjalanan wisata di Indonesia yang menawarkan layanan transportasi, akomodasi, konsumsi, dan pemandu berpengalaman.",
+    "Kenali Faaz Tour & Travel (Faaz Wisata), penyedia perjalanan wisata di Indonesia yang menawarkan layanan transportasi, akomodasi, konsumsi, dan pemandu berpengalaman.",
 };
 
 const VALUES = [
@@ -77,7 +77,7 @@ export default function TentangPage() {
                 </p>
                 <p className="text-[15px] text-muted leading-relaxed">
                   Kami berkomitmen menghadirkan pengalaman perjalanan yang
-                  nyaman, terencana, dan berkesan — baik untuk peserta Open Trip
+                  nyaman, terencana, dan berkesan, baik untuk peserta Open Trip
                   individu, liburan keluarga besar, study tour sekolah, maupun
                   gathering perusahaan.
                 </p>

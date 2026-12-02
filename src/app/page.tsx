@@ -42,7 +42,7 @@ export default function HomePage() {
       <section className="relative min-h-[94svh] flex flex-col justify-end pt-28 pb-10 sm:pb-14 overflow-hidden bg-night">
         <Image
           src="/images/hero/hero-bromo.webp"
-          alt="Panorama Matahari Terbit Gunung Bromo Indonesia — Faaz Wisata"
+          alt="Panorama Matahari Terbit Gunung Bromo Indonesia, Faaz Wisata"
           fill
           priority
           sizes="100vw"
@@ -131,7 +131,7 @@ export default function HomePage() {
             number="01"
             label="Layanan"
             title="Semua kebutuhan jalan diurus dalam satu pintu."
-            description="Dari armada darat, hotel nyaman, konsumsi halal, hingga tour leader berpengalaman — Anda tinggal menikmati perjalanan."
+            description="Dari armada darat, hotel nyaman, konsumsi halal, hingga tour leader berpengalaman, sehingga Anda tinggal menikmati perjalanan."
             actionLabel="Lihat semua paket"
             actionHref="/paket"
           />
@@ -143,21 +143,21 @@ export default function HomePage() {
                 key={service.id}
                 className="w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start"
               >
-                <article className="h-full min-h-[245px] rounded-[22px] bg-cream/80 backdrop-blur-sm p-6 sm:p-7 flex flex-col justify-between border border-hairline shadow-[0_10px_30px_rgba(15,41,39,0.04)]">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+                <article className="h-full rounded-[22px] bg-cream/80 backdrop-blur-sm p-6 sm:p-7 flex flex-col border border-hairline shadow-[0_10px_30px_rgba(15,41,39,0.04)]">
+                  <div className="flex items-start justify-between gap-3 min-h-[2.25rem]">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted leading-snug">
                       {service.subtitle}
                     </span>
-                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-terracotta tabular-nums-editorial">
+                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-terracotta tabular-nums-editorial shrink-0">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                   </div>
 
-                  <div className="mt-10">
-                    <h3 className="font-editorial text-2xl sm:text-[26px] text-ink leading-[1.05]">
+                  <div className="mt-5 pt-5 border-t border-hairline/70 flex-1 flex flex-col">
+                    <h3 className="font-editorial text-2xl sm:text-[26px] text-ink leading-[1.12] min-h-[3.5rem] flex items-start">
                       {service.title}
                     </h3>
-                    <p className="mt-2.5 text-[15px] text-muted leading-relaxed">
+                    <p className="mt-3 text-[15px] text-muted leading-relaxed">
                       {service.description}
                     </p>
                   </div>
@@ -202,7 +202,7 @@ export default function HomePage() {
       {/* 04 / DOKUMENTASI NYATA */}
       <GalleryGrid />
 
-      {/* 05 / CARA PESAN — Floating Rounded Dark Editorial Showcase Card */}
+      {/* 05 / CARA PESAN: Floating Rounded Dark Editorial Showcase Card */}
       <section className="relative">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12">
           <div className="surface-gradient-night rounded-[28px] sm:rounded-[34px] text-cream overflow-hidden border border-hairline-dark px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20 shadow-[0_24px_70px_rgba(15,28,26,0.16)]">

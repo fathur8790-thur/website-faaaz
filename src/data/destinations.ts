@@ -107,7 +107,7 @@ export const DESTINATIONS: Destination[] = [
     shortDescription:
       "Perpaduan sempurna antara ketenangan Ubud, Pura Ulun Danu Bratan, pantai eksotis Melasti, dan ragam wisata budaya kelas dunia.",
     description:
-      "Bali selalu menjadi primadona pariwisata Indonesia dengan keragaman daya tarik yang lengkap — mulai dari tebing dramatis Pantai Melasti, ketenangan sawah terasering dan desa seni Ubud, hingga kesejukan Danau Beratan dengan Pura Ulun Danu Bratan di Bedugul. Faaz Wisata siap merancang perjalanan Bali yang nyaman untuk rombongan kantor, study tour, liburan keluarga, hingga bulan madu eksklusif.",
+      "Bali selalu menjadi primadona pariwisata Indonesia dengan keragaman daya tarik yang lengkap, mulai dari tebing dramatis Pantai Melasti, ketenangan sawah terasering dan desa seni Ubud, hingga kesejukan Danau Beratan dengan Pura Ulun Danu Bratan di Bedugul. Faaz Wisata siap merancang perjalanan Bali yang nyaman untuk rombongan kantor, study tour, liburan keluarga, hingga bulan madu eksklusif.",
     highlights: [
       "Pura Ulun Danu Bratan, Bedugul",
       "Pantai Melasti Ungasan & Tanah Lot",

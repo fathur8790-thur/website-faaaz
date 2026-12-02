@@ -6,7 +6,7 @@ import { SectionHead } from "@/components/EditorialPrimitives";
 export const metadata: Metadata = {
   title: "Rencanakan Trip",
   description:
-    "Susun rencana perjalanan wisata Anda bersama Faaz Wisata — pilih destinasi Nusantara, kategori paket tour, tanggal, dan jumlah peserta untuk konsultasi cepat.",
+    "Susun rencana perjalanan wisata Anda bersama Faaz Wisata, pilih destinasi Nusantara, kategori paket tour, tanggal, dan jumlah peserta untuk konsultasi cepat.",
 };
 
 export default function DaftarPage() {

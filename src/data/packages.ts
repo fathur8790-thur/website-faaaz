@@ -84,7 +84,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     shortDescription:
       "Program kunjungan edukatif dan wisata sejarah bagi siswa maupun mahasiswa dengan prioritas keselamatan dan kenyamanan guru pendamping.",
     description:
-      "Kami memadukan destinasi edukasi — seperti Candi Borobudur, Prambanan, Museum, Lawang Sewu, hingga Bali — dengan armada bus pariwisata laik jalan, konsumsi bergizi tepat waktu, dan koordinasi guru pendamping di setiap bus.",
+      "Kami memadukan destinasi edukasi seperti Candi Borobudur, Prambanan, Museum, Lawang Sewu, hingga Bali dengan armada bus pariwisata laik jalan, konsumsi bergizi tepat waktu, dan koordinasi guru pendamping di setiap bus.",
     highlights: [
       "Armada bus pariwisata terawat & kru berpengalaman",
       "Rute wisata edukasi, budaya, dan kampus/industri",
