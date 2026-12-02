@@ -13,31 +13,8 @@ export default function Footer() {
       id="top-footer"
       className="surface-gradient-night relative z-10 text-cream overflow-hidden"
     >
-      {/* Dusk Photographic Horizon Opening */}
-      <div className="relative z-10 h-56 sm:h-72 lg:h-80 w-full overflow-hidden">
-        <Image
-          src="/images/hero/hero-bromo.webp"
-          alt="Senja di Pegunungan Nusantara, Faaz Wisata"
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-50"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#0b1918]/35 via-[#101c1b]/55 to-[#101c1b]"
-        />
-        <div className="relative z-10 max-w-[1440px] mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-end pb-6 sm:pb-8">
-          <p
-            aria-hidden="true"
-            className="font-editorial text-[clamp(3.2rem,11vw,9.5rem)] leading-[0.84] tracking-[-0.03em] text-cream/95 select-none"
-          >
-            Faaz Wisata
-          </p>
-        </div>
-      </div>
-
       {/* Main Footer Grid */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-24 sm:pb-14 border-t border-hairline-dark">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-16 pb-24 sm:pb-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-hairline-dark">
           {/* Brand Mission */}
           <div className="lg:col-span-4 space-y-4">
