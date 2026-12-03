@@ -1,16 +1,51 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { DESTINATIONS } from "@/data/destinations";
 import { TOUR_PACKAGES } from "@/data/packages";
+import { PARTICIPANT_OPTIONS } from "@/data/site";
 import { ArrowRightLine } from "./EditorialPrimitives";
+import EditorialSelect, { type SelectOption } from "./EditorialSelect";
 
 export default function QuickTripFinder() {
   const router = useRouter();
   const [destSlug, setDestSlug] = useState("");
   const [pkgSlug, setPkgSlug] = useState("");
   const [pax, setPax] = useState("2-5 Orang");
+
+  const destinationOptions = useMemo<SelectOption[]>(
+    () => [
+      {
+        value: "",
+        label: "Semua Destinasi Nusantara",
+        description: "Eksplorasi 12 pilihan kota & alam",
+      },
+      ...DESTINATIONS.map((dest) => ({
+        value: dest.slug,
+        label: dest.name,
+        description:
+          dest.province === dest.name ? "Pulau Dewata" : dest.province,
+      })),
+    ],
+    []
+  );
+
+  const packageOptions = useMemo<SelectOption[]>(
+    () => [
+      {
+        value: "",
+        label: "Pilih Paket Tour",
+        description: "Semua kategori perjalanan",
+      },
+      ...TOUR_PACKAGES.map((pkg) => ({
+        value: pkg.slug,
+        label: pkg.name,
+        description: pkg.badge,
+      })),
+    ],
+    []
+  );
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -30,71 +65,64 @@ export default function QuickTripFinder() {
         {/* Destination */}
         <div className="lg:col-span-4 lg:pr-4 lg:border-r lg:border-hairline">
           <label
+            id="finder-destination-label"
             htmlFor="finder-destination"
-            className="block text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta mb-1"
+            className="block text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta mb-1 cursor-pointer"
           >
             Destinasi Tujuan
           </label>
-          <select
+          <EditorialSelect
             id="finder-destination"
+            ariaLabelledBy="finder-destination-label"
+            variant="inline"
             value={destSlug}
-            onChange={(e) => setDestSlug(e.target.value)}
-            className="w-full bg-transparent text-[15px] font-medium text-ink focus:outline-none cursor-pointer py-1"
-          >
-            <option value="">Semua Destinasi Nusantara</option>
-            {DESTINATIONS.map((dest) => (
-              <option key={dest.slug} value={dest.slug}>
-                {dest.name}, {dest.province}
-              </option>
-            ))}
-          </select>
+            onChange={setDestSlug}
+            options={destinationOptions}
+            placeholder="Semua Destinasi Nusantara"
+            minPopoverWidth={290}
+          />
         </div>
 
         {/* Package */}
         <div className="lg:col-span-3 lg:px-5 lg:border-r lg:border-hairline">
           <label
+            id="finder-package-label"
             htmlFor="finder-package"
-            className="block text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta mb-1"
+            className="block text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta mb-1 cursor-pointer"
           >
             Jenis Paket
           </label>
-          <select
+          <EditorialSelect
             id="finder-package"
+            ariaLabelledBy="finder-package-label"
+            variant="inline"
             value={pkgSlug}
-            onChange={(e) => setPkgSlug(e.target.value)}
-            className="w-full bg-transparent text-[15px] font-medium text-ink focus:outline-none cursor-pointer py-1"
-          >
-            <option value="">Pilih Paket Tour</option>
-            {TOUR_PACKAGES.map((pkg) => (
-              <option key={pkg.slug} value={pkg.slug}>
-                {pkg.name}
-              </option>
-            ))}
-          </select>
+            onChange={setPkgSlug}
+            options={packageOptions}
+            placeholder="Pilih Paket Tour"
+            minPopoverWidth={250}
+          />
         </div>
 
         {/* Participants */}
         <div className="lg:col-span-3 lg:px-5">
           <label
+            id="finder-pax-label"
             htmlFor="finder-pax"
-            className="block text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta mb-1"
+            className="block text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta mb-1 cursor-pointer"
           >
             Estimasi Peserta
           </label>
-          <select
+          <EditorialSelect
             id="finder-pax"
+            ariaLabelledBy="finder-pax-label"
+            variant="inline"
             value={pax}
-            onChange={(e) => setPax(e.target.value)}
-            className="w-full bg-transparent text-[15px] font-medium text-ink focus:outline-none cursor-pointer py-1"
-          >
-            <option value="1 Orang (Solo)">1 Orang (Solo)</option>
-            <option value="2-5 Orang">2 – 5 Orang</option>
-            <option value="6-15 Orang">6 – 15 Orang</option>
-            <option value="16-40 Orang (Medium Bus)">16 – 40 Orang</option>
-            <option value="40+ Orang (Big Bus / Rombongan)">
-              40+ Orang (Rombongan)
-            </option>
-          </select>
+            onChange={setPax}
+            options={PARTICIPANT_OPTIONS}
+            placeholder="Pilih estimasi peserta"
+            minPopoverWidth={270}
+          />
         </div>
 
         {/* Submit */}

@@ -20,6 +20,40 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+export interface ParticipantOption {
+  value: string;
+  label: string;
+  description: string;
+}
+
+export const PARTICIPANT_OPTIONS: ParticipantOption[] = [
+  {
+    value: "1 Orang (Solo)",
+    label: "1 Orang (Solo)",
+    description: "Cocok untuk Open Trip",
+  },
+  {
+    value: "2-5 Orang",
+    label: "2 - 5 Orang",
+    description: "Pasangan, sahabat, atau keluarga inti",
+  },
+  {
+    value: "6-15 Orang",
+    label: "6 - 15 Orang",
+    description: "Armada Hiace / rombongan kecil",
+  },
+  {
+    value: "16-40 Orang (Medium Bus)",
+    label: "16 - 40 Orang",
+    description: "Armada Medium Bus",
+  },
+  {
+    value: "40+ Orang (Big Bus / Rombongan)",
+    label: "40+ Orang (Rombongan)",
+    description: "Armada Big Bus / instansi & sekolah",
+  },
+];
+
 export interface NavLinkItem {
   label: string;
   href: string;

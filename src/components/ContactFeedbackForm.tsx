@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { Loader2, RotateCcw } from "lucide-react";
 import { buildWhatsAppUrl } from "@/data/site";
 import {
   ArrowRightLine,
@@ -9,64 +9,173 @@ import {
   CheckLine,
   StarOrnament,
 } from "./EditorialPrimitives";
+import EditorialSelect, { type SelectOption } from "./EditorialSelect";
+
+const CONTACT_TOPIC_OPTIONS: SelectOption[] = [
+  {
+    value: "Konsultasi Paket Wisata",
+    label: "Konsultasi Paket Wisata",
+    description: "Tanya jadwal, rute, atau estimasi harga",
+  },
+  {
+    value: "Penawaran Rombongan / Corporate",
+    label: "Penawaran Rombongan / Corporate",
+    description: "Study tour, instansi, atau gathering perusahaan",
+  },
+  {
+    value: "Kritik & Saran Layanan",
+    label: "Kritik & Saran Layanan",
+    description: "Masukan untuk peningkatan kualitas perjalanan",
+  },
+  {
+    value: "Kerja Sama & Kemitraan",
+    label: "Kerja Sama & Kemitraan",
+    description: "Kolaborasi hotel, armada, atau event",
+  },
+];
+
+interface ContactSubmitResult {
+  waUrl: string;
+  deliveredToEmail: boolean;
+  notice?: string;
+}
 
 export default function ContactFeedbackForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("Konsultasi Paket Wisata");
   const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
-  const [sentWaUrl, setSentWaUrl] = useState<string | null>(null);
+  const [submitResult, setSubmitResult] = useState<ContactSubmitResult | null>(
+    null
+  );
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (isSubmitting) return;
     setErrorMsg("");
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
       setErrorMsg("Mohon lengkapi nama, email, dan pesan Anda.");
       return;
     }
 
-    const body = [
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)) {
+      setErrorMsg("Mohon masukkan alamat email yang valid.");
+      return;
+    }
+
+    if (trimmedMessage.length < 5) {
+      setErrorMsg("Pesan wajib diisi minimal 5 karakter.");
+      return;
+    }
+
+    const waBody = [
       "Halo *Faaz Wisata*, ada pesan baru dari halaman Kontak:",
       "",
-      `*Nama:* ${name.trim()}`,
-      `*Email:* ${email.trim()}`,
+      `*Nama:* ${trimmedName}`,
+      `*Email:* ${trimmedEmail}`,
       `*Topik:* ${subject}`,
-      `*Pesan:* ${message.trim()}`,
+      `*Pesan:* ${trimmedMessage}`,
     ].join("\n");
+    const waUrl = buildWhatsAppUrl(waBody);
 
-    setSentWaUrl(buildWhatsAppUrl(body));
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject,
+          message: trimmedMessage,
+          honeypot,
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
+
+      if (res.status === 400) {
+        setErrorMsg(data.error || "Mohon periksa kembali isian formulir Anda.");
+        return;
+      }
+
+      if (res.ok && data.ok) {
+        setSubmitResult({
+          waUrl,
+          deliveredToEmail: true,
+        });
+        return;
+      }
+
+      setSubmitResult({
+        waUrl,
+        deliveredToEmail: false,
+        notice:
+          data.error ||
+          "Layanan email sedang tidak tersedia saat ini. Silakan teruskan pesan Anda lewat WhatsApp.",
+      });
+    } catch {
+      setSubmitResult({
+        waUrl,
+        deliveredToEmail: false,
+        notice:
+          "Koneksi terputus saat mengirim email. Silakan teruskan pesan Anda lewat WhatsApp.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
-  if (sentWaUrl) {
+  if (submitResult) {
     return (
       <div className="rounded-[22px] bg-cream border border-hairline p-8 sm:p-10 text-center">
         <div className="w-14 h-14 rounded-full bg-ink text-cream flex items-center justify-center mx-auto mb-4">
           <CheckLine className="w-6 h-6" />
         </div>
-        <h2 className="font-editorial text-3xl text-ink">
-          Terima kasih atas pesan Anda.
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta">
+          {submitResult.deliveredToEmail ? "Terkirim ke Inbox" : "Siap Dikirim"}
+        </p>
+        <h2 className="mt-2 font-editorial text-3xl text-ink">
+          {submitResult.deliveredToEmail
+            ? "Pesan Anda telah masuk ke tim kami."
+            : "Terima kasih atas pesan Anda."}
         </h2>
         <p className="mt-2.5 text-[15px] text-muted max-w-md mx-auto leading-relaxed">
-          Kenyamanan pelanggan adalah yang utama bagi kami. Klik tombol di bawah
-          untuk meneruskan pesan Anda ke WhatsApp admin Faaz Wisata.
+          {submitResult.deliveredToEmail
+            ? "Pesan Anda sudah diteruskan ke email resmi Faaz Wisata. Bila ingin respons lebih cepat, Anda juga bisa langsung menyapa kami via WhatsApp."
+            : submitResult.notice}
         </p>
         <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
           <a
-            href={sentWaUrl}
+            href={submitResult.waUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 h-11 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-sm px-7 transition-colors focus-editorial"
           >
-            <span>Teruskan via WhatsApp</span>
+            <span>
+              {submitResult.deliveredToEmail
+                ? "Lanjutkan juga via WhatsApp"
+                : "Kirim via WhatsApp"}
+            </span>
             <ArrowUpRightLine className="w-4 h-4" />
           </a>
           <button
             type="button"
             onClick={() => {
-              setSentWaUrl(null);
+              setSubmitResult(null);
               setMessage("");
+              setErrorMsg("");
             }}
             className="inline-flex items-center justify-center gap-2 h-11 rounded-full border border-hairline bg-paper hover:bg-white text-ink font-semibold text-sm px-6 transition-colors cursor-pointer focus-editorial"
           >
@@ -84,6 +193,23 @@ export default function ContactFeedbackForm() {
       noValidate
       className="rounded-[24px] bg-cream/85 backdrop-blur-sm border border-hairline p-6 sm:p-8 space-y-5 shadow-[0_14px_40px_rgba(15,41,39,0.05)]"
     >
+      {/* Hidden anti-spam honeypot field */}
+      <div
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0 pointer-events-none"
+      >
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
       <div>
         <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta mb-2">
           <StarOrnament size={9} variant="light" />
@@ -146,24 +272,23 @@ export default function ContactFeedbackForm() {
 
       <div>
         <label
+          id="contact-subject-label"
           htmlFor="contact-subject"
-          className="block text-[11px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5"
+          className="block text-[11px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5 cursor-pointer"
         >
           Topik Pesan
         </label>
-        <select
+        <EditorialSelect
           id="contact-subject"
+          ariaLabelledBy="contact-subject-label"
+          variant="field"
           value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          className="w-full h-12 rounded-full border border-hairline bg-paper px-4 text-[15px] font-medium text-ink focus:outline-none focus-editorial"
-        >
-          <option value="Konsultasi Paket Wisata">Konsultasi Paket Wisata</option>
-          <option value="Penawaran Rombongan / Corporate">
-            Penawaran Rombongan / Corporate
-          </option>
-          <option value="Kritik & Saran Layanan">Kritik &amp; Saran Layanan</option>
-          <option value="Kerja Sama & Kemitraan">Kerja Sama &amp; Kemitraan</option>
-        </select>
+          onChange={setSubject}
+          options={CONTACT_TOPIC_OPTIONS}
+          placeholder="Pilih topik pesan"
+          disabled={isSubmitting}
+          minPopoverWidth={280}
+        />
       </div>
 
       <div>
@@ -186,10 +311,20 @@ export default function ContactFeedbackForm() {
 
       <button
         type="submit"
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-sm px-8 transition-colors cursor-pointer focus-editorial"
+        disabled={isSubmitting}
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 rounded-full bg-ink hover:bg-ink-strong disabled:opacity-60 disabled:cursor-not-allowed text-cream font-semibold text-sm px-8 transition-colors cursor-pointer focus-editorial"
       >
-        <span>Kirim Pesan</span>
-        <ArrowRightLine className="w-4 h-4" />
+        {isSubmitting ? (
+          <>
+            <Loader2 className="w-4 h-4 animate-spin" />
+            <span>Mengirim Pesan...</span>
+          </>
+        ) : (
+          <>
+            <span>Kirim Pesan</span>
+            <ArrowRightLine className="w-4 h-4" />
+          </>
+        )}
       </button>
     </form>
   );
