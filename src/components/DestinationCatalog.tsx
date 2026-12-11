@@ -91,7 +91,7 @@ export default function DestinationCatalog() {
             <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted shrink-0">
               Wilayah:
             </span>
-            <div className="overflow-x-auto no-scrollbar pb-0.5">
+            <div className="flex items-center overflow-x-auto no-scrollbar pb-0.5">
               <SlidingPillTabs
                 options={DESTINATION_REGIONS}
                 value={region}
@@ -109,7 +109,7 @@ export default function DestinationCatalog() {
             <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted shrink-0">
               Kategori:
             </span>
-            <div className="overflow-x-auto no-scrollbar pb-0.5">
+            <div className="flex items-center overflow-x-auto no-scrollbar pb-0.5">
               <SlidingPillTabs
                 options={DESTINATION_CATEGORIES}
                 value={category}

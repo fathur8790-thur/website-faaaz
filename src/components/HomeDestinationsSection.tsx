@@ -33,7 +33,7 @@ export default function HomeDestinationsSection() {
         />
 
         {/* Sliding Pill Filter Row */}
-        <div className="mb-8 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0">
+        <div className="mb-8 flex items-center overflow-x-auto no-scrollbar pb-1 -mx-5 pl-5 sm:mx-0 sm:pl-0 after:content-[''] after:w-5 after:shrink-0 sm:after:hidden">
           <SlidingPillTabs
             options={DESTINATION_REGIONS}
             value={selectedRegion}

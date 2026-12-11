@@ -258,7 +258,7 @@ export function SlidingPillTabs<T extends string>({
 
   const measure = useCallback(() => {
     const activeEl = tabRefs.current[value];
-    if (!activeEl) return;
+    if (!activeEl || activeEl.offsetWidth === 0) return;
     setIndicator({
       left: activeEl.offsetLeft,
       top: activeEl.offsetTop,
@@ -274,11 +274,40 @@ export function SlidingPillTabs<T extends string>({
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => measure());
-    ro.observe(container);
-    return () => ro.disconnect();
+    let cancelled = false;
+    let ro: ResizeObserver | null = null;
+
+    if (container && typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => measure());
+      ro.observe(container);
+    }
+
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) measure();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      ro?.disconnect();
+    };
   }, [measure]);
+
+  function selectTab(nextOption: T, focusTab = false) {
+    onChange(nextOption);
+    const el = tabRefs.current[nextOption];
+    if (!el) return;
+    if (focusTab) el.focus();
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({
+      behavior: prefersReduced ? "auto" : "smooth",
+      inline: "nearest",
+      block: "nearest",
+    });
+  }
 
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, idx: number) {
     let nextIdx: number | null = null;
@@ -290,9 +319,7 @@ export function SlidingPillTabs<T extends string>({
 
     if (nextIdx !== null) {
       e.preventDefault();
-      const nextOption = options[nextIdx];
-      onChange(nextOption);
-      tabRefs.current[nextOption]?.focus();
+      selectTab(options[nextIdx], true);
     }
   }
 
@@ -314,7 +341,7 @@ export function SlidingPillTabs<T extends string>({
       className={`relative border p-1 ${
         wrap
           ? "flex flex-wrap items-center gap-1 rounded-[20px]"
-          : "inline-flex items-center gap-1 rounded-full"
+          : "inline-flex w-max shrink-0 items-center gap-1 rounded-full"
       } ${railTone} ${className}`}
     >
       {/* Sliding active pill indicator behind transparent buttons */}
@@ -342,9 +369,9 @@ export function SlidingPillTabs<T extends string>({
             role="tab"
             aria-selected={isActive}
             tabIndex={isActive ? 0 : -1}
-            onClick={() => onChange(option)}
+            onClick={() => selectTab(option)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`btn-press relative z-[2] shrink-0 rounded-full font-semibold cursor-pointer focus-editorial transition-colors duration-200 ${sizeClasses} ${
+            className={`btn-press relative z-[2] shrink-0 whitespace-nowrap rounded-full font-semibold cursor-pointer focus-editorial transition-colors duration-200 ${sizeClasses} ${
               isActive
                 ? indicator.ready
                   ? "bg-transparent text-cream"
