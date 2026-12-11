@@ -9,6 +9,10 @@ import {
   SectionHead,
   StarOrnament,
 } from "@/components/EditorialPrimitives";
+import {
+  AnimatedCounter,
+  SpotlightCard,
+} from "@/components/MicroInteractions";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
@@ -85,7 +89,7 @@ export default function TentangPage() {
                 <div className="pt-4 flex flex-wrap items-center gap-5">
                   <Link
                     href="/daftar"
-                    className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] transition-colors focus-editorial"
+                    className="btn-press inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] transition-colors focus-editorial"
                   >
                     <span>Rencanakan Trip</span>
                     <ArrowRightLine className="w-4 h-4" />
@@ -148,7 +152,7 @@ export default function TentangPage() {
                 className="rounded-[20px] bg-cream/80 backdrop-blur-sm border border-hairline p-5 sm:p-6"
               >
                 <p className="font-editorial text-4xl sm:text-5xl text-ink tabular-nums-editorial">
-                  {stat.value}
+                  <AnimatedCounter value={stat.value} />
                 </p>
                 <p className="mt-2 text-xs sm:text-sm text-muted font-medium">
                   {stat.label}
@@ -167,9 +171,11 @@ export default function TentangPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {VALUES.map((val) => (
-                <article
+                <SpotlightCard
                   key={val.title}
-                  className="rounded-[22px] bg-cream/82 backdrop-blur-sm border border-hairline p-6 flex flex-col justify-between min-h-[225px]"
+                  tone="light"
+                  as="article"
+                  className="rounded-[22px] bg-cream/82 backdrop-blur-sm border border-hairline hover:border-terracotta/30 transition-colors p-6 min-h-[225px]"
                 >
                   <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em]">
                     <span className="text-muted">{val.tag}</span>
@@ -177,7 +183,7 @@ export default function TentangPage() {
                       {val.number}
                     </span>
                   </div>
-                  <div className="mt-8">
+                  <div className="mt-auto pt-8">
                     <h3 className="font-editorial text-2xl text-ink">
                       {val.title}
                     </h3>
@@ -185,7 +191,7 @@ export default function TentangPage() {
                       {val.description}
                     </p>
                   </div>
-                </article>
+                </SpotlightCard>
               ))}
             </div>
           </div>

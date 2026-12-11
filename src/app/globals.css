@@ -187,6 +187,94 @@ body {
   animation: dropdown-in-up 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Tactile button press feedback (#01 Button Press, interruptible #12) */
+.btn-press {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Directional slide transitions (#09 Slide Direction) */
+@keyframes slide-in-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-from-right {
+  animation: slide-in-from-right 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-slide-from-left {
+  animation: slide-in-from-left 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Subtle warm editorial mouse spotlight (#06 Mouse Spotlight, desktop mouse only) */
+.editorial-spotlight,
+.editorial-spotlight-dark {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.editorial-spotlight::before,
+.editorial-spotlight-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: inherit;
+}
+
+.editorial-spotlight::before {
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(181, 82, 40, 0.1) 0%,
+    rgba(229, 159, 113, 0.05) 38%,
+    transparent 72%
+  );
+}
+
+.editorial-spotlight-dark::before {
+  background: radial-gradient(
+    300px circle at var(--mx) var(--my),
+    rgba(229, 159, 113, 0.16) 0%,
+    rgba(255, 249, 240, 0.05) 40%,
+    transparent 74%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-spotlight:hover::before,
+  .editorial-spotlight-dark:hover::before {
+    opacity: 1;
+  }
+}
+
 /* Subtle warm scrollbar for long custom dropdown menus */
 .editorial-scrollbar {
   scrollbar-width: thin;
@@ -212,7 +300,16 @@ body {
   }
   .animate-marquee,
   .animate-dropdown-down,
-  .animate-dropdown-up {
+  .animate-dropdown-up,
+  .animate-slide-from-right,
+  .animate-slide-from-left {
     animation: none;
+  }
+  .btn-press:active:not(:disabled) {
+    transform: none;
+  }
+  .editorial-spotlight::before,
+  .editorial-spotlight-dark::before {
+    display: none;
   }
 }

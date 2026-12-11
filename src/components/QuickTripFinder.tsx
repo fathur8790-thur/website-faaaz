@@ -129,7 +129,7 @@ export default function QuickTripFinder() {
         <div className="sm:col-span-2 lg:col-span-2 lg:pl-2">
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2.5 h-12 lg:h-[52px] rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] px-5 transition-all duration-200 hover:-translate-y-px cursor-pointer focus-editorial"
+            className="btn-press w-full inline-flex items-center justify-center gap-2.5 h-12 lg:h-[52px] rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] px-5 transition-all duration-200 hover:-translate-y-px cursor-pointer focus-editorial"
           >
             <span>Rencanakan</span>
             <ArrowRightLine className="w-4 h-4" />

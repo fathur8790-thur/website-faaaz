@@ -5,6 +5,7 @@ import {
   ArrowUpRightLine,
   SectionHead,
 } from "@/components/EditorialPrimitives";
+import { CopyActionButton } from "@/components/MicroInteractions";
 
 export const metadata: Metadata = {
   title: "Kontak & Kritik Saran",
@@ -40,7 +41,7 @@ export default function KontakPage() {
                     <dt className="text-[11px] uppercase tracking-[0.14em] text-night-muted">
                       WhatsApp &amp; Telepon
                     </dt>
-                    <dd className="mt-1">
+                    <dd className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
                       <a
                         href={buildWhatsAppUrl(
                           "Halo Faaz Wisata, saya ingin bertanya tentang paket wisata."
@@ -51,6 +52,11 @@ export default function KontakPage() {
                       >
                         {SITE_CONFIG.whatsappDisplay}
                       </a>
+                      <CopyActionButton
+                        text={SITE_CONFIG.whatsappDisplay}
+                        label="nomor WhatsApp"
+                        variant="dark"
+                      />
                     </dd>
                   </div>
 
@@ -58,13 +64,18 @@ export default function KontakPage() {
                     <dt className="text-[11px] uppercase tracking-[0.14em] text-night-muted">
                       Email Resmi
                     </dt>
-                    <dd className="mt-1">
+                    <dd className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
                       <a
                         href={`mailto:${SITE_CONFIG.email}`}
                         className="text-base font-medium text-cream hover:text-terracotta-lit transition-colors break-all"
                       >
                         {SITE_CONFIG.email}
                       </a>
+                      <CopyActionButton
+                        text={SITE_CONFIG.email}
+                        label="alamat email"
+                        variant="dark"
+                      />
                     </dd>
                   </div>
 
@@ -92,7 +103,7 @@ export default function KontakPage() {
                     href={SITE_CONFIG.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink px-4 py-2 text-xs font-semibold border border-hairline-dark transition-colors"
+                    className="btn-press inline-flex items-center gap-1.5 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink px-4 py-2 text-xs font-semibold border border-hairline-dark transition-colors"
                   >
                     <span>Instagram {SITE_CONFIG.instagramHandle}</span>
                     <ArrowUpRightLine className="w-3.5 h-3.5" />
@@ -101,7 +112,7 @@ export default function KontakPage() {
                     href={SITE_CONFIG.tiktokUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink px-4 py-2 text-xs font-semibold border border-hairline-dark transition-colors"
+                    className="btn-press inline-flex items-center gap-1.5 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink px-4 py-2 text-xs font-semibold border border-hairline-dark transition-colors"
                   >
                     <span>TikTok Resmi</span>
                     <ArrowUpRightLine className="w-3.5 h-3.5" />

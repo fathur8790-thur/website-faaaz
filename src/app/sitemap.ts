@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/tentang`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/daftar`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/kontak`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/privasi`, changeFrequency: "yearly", priority: 0.4 },
   ];
 
   const destinationRoutes: MetadataRoute.Sitemap = DESTINATIONS.map((dest) => ({

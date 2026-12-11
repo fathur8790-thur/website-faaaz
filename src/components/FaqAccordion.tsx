@@ -30,20 +30,16 @@ export default function FaqAccordion() {
                       : "border-hairline text-ink group-hover:border-ink"
                   }`}
                 >
-                  <svg
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.8}
-                    strokeLinecap="round"
-                    className="w-4 h-4"
-                  >
-                    {isOpen ? (
-                      <path d="M4 10h12" />
-                    ) : (
-                      <path d="M10 4v12M4 10h12" />
-                    )}
-                  </svg>
+                  <span className="relative w-3.5 h-3.5 inline-block">
+                    <span className="absolute left-0 top-1/2 -mt-[0.9px] w-full h-[1.8px] rounded-full bg-current" />
+                    <span
+                      className={`absolute left-1/2 top-0 -ml-[0.9px] w-[1.8px] h-full rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                        isOpen
+                          ? "rotate-90 opacity-0 scale-y-50"
+                          : "rotate-0 opacity-100 scale-y-100"
+                      }`}
+                    />
+                  </span>
                 </span>
               </button>
             </h3>

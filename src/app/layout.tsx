@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Gloock } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -55,16 +56,29 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     images: [
       {
-        url: "/images/hero/hero-bromo.webp",
-        width: 1920,
-        height: 1080,
-        alt: "Faaz Wisata, Jelajahi Keindahan Nusantara",
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Faaz Wisata, Tour & Travel Nusantara Terpercaya",
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} | Tour & Travel Nusantara Terpercaya`,
+    description: SITE_CONFIG.description,
+    images: ["/og-image.png"],
+  },
   icons: {
-    icon: "/images/logo.png",
-    apple: "/images/logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/icon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 
@@ -82,6 +96,7 @@ export default function RootLayout({
         <main className="flex-1 relative z-10">{children}</main>
         <Footer />
         <FloatingWhatsApp />
+        <Analytics />
       </body>
     </html>
   );

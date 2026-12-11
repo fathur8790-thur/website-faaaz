@@ -11,6 +11,7 @@ import { SectionHead } from "./EditorialPrimitives";
 export default function GalleryGrid() {
   const pathname = usePathname();
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
+  const [slideDir, setSlideDir] = useState<-1 | 0 | 1>(0);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -20,7 +21,33 @@ export default function GalleryGrid() {
   // Auto-close lightbox if user navigates to another route
   useEffect(() => {
     setSelectedIdx(null);
+    setSlideDir(0);
   }, [pathname]);
+
+  function openLightbox(idx: number) {
+    setSlideDir(0);
+    setSelectedIdx(idx);
+  }
+
+  function closeLightbox() {
+    setSelectedIdx(null);
+    setSlideDir(0);
+  }
+
+  function stepPhoto(dir: -1 | 1) {
+    setSlideDir(dir);
+    setSelectedIdx((i) =>
+      i === null
+        ? null
+        : (i + dir + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
+    );
+  }
+
+  function jumpToPhoto(dotIdx: number) {
+    if (selectedIdx === null || dotIdx === selectedIdx) return;
+    setSlideDir(dotIdx > selectedIdx ? 1 : -1);
+    setSelectedIdx(dotIdx);
+  }
 
   // Lock body scroll & wire keyboard navigation while Lightbox is open
   useEffect(() => {
@@ -30,17 +57,24 @@ export default function GalleryGrid() {
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedIdx(null);
-      if (e.key === "ArrowRight")
+      if (e.key === "Escape") {
+        setSelectedIdx(null);
+        setSlideDir(0);
+      }
+      if (e.key === "ArrowRight") {
+        setSlideDir(1);
         setSelectedIdx((i) =>
           i === null ? null : (i + 1) % GALLERY_ITEMS.length
         );
-      if (e.key === "ArrowLeft")
+      }
+      if (e.key === "ArrowLeft") {
+        setSlideDir(-1);
         setSelectedIdx((i) =>
           i === null
             ? null
             : (i - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
         );
+      }
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -51,6 +85,12 @@ export default function GalleryGrid() {
   }, [selectedIdx]);
 
   const activeItem = selectedIdx !== null ? GALLERY_ITEMS[selectedIdx] : null;
+  const slideAnimClass =
+    slideDir === 1
+      ? "animate-slide-from-right"
+      : slideDir === -1
+      ? "animate-slide-from-left"
+      : "";
 
   const lightboxModal =
     mounted && activeItem && selectedIdx !== null
@@ -59,7 +99,7 @@ export default function GalleryGrid() {
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.title}
-            onClick={() => setSelectedIdx(null)}
+            onClick={closeLightbox}
             className="fixed inset-0 z-[100] bg-[#0b1514]/94 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 lg:p-8"
           >
             {/* Top Bar: Counter & Always-Visible Close Button */}
@@ -79,9 +119,9 @@ export default function GalleryGrid() {
 
               <button
                 type="button"
-                onClick={() => setSelectedIdx(null)}
+                onClick={closeLightbox}
                 aria-label="Tutup pratinjau foto"
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-cream/14 hover:bg-cream text-cream hover:text-ink border border-cream/25 text-xs font-semibold transition-colors cursor-pointer focus-editorial"
+                className="btn-press inline-flex items-center gap-2 h-10 px-4 rounded-full bg-cream/14 hover:bg-cream text-cream hover:text-ink border border-cream/25 text-xs font-semibold transition-colors cursor-pointer focus-editorial"
               >
                 <X className="w-4 h-4" />
                 <span>Tutup</span>
@@ -89,19 +129,16 @@ export default function GalleryGrid() {
             </div>
 
             {/* Center Photo Stage (Natural Aspect Ratio, Zero Ugly Letterbox Frame) */}
-            <div className="relative flex-1 min-h-0 w-full max-w-6xl mx-auto my-4 flex items-center justify-center">
+            <div className="relative flex-1 min-h-0 w-full max-w-6xl mx-auto my-4 flex items-center justify-center overflow-hidden">
               {/* Desktop Prev Button */}
               <button
                 type="button"
                 aria-label="Foto sebelumnya"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setSelectedIdx(
-                    (selectedIdx - 1 + GALLERY_ITEMS.length) %
-                      GALLERY_ITEMS.length
-                  );
+                  stepPhoto(-1);
                 }}
-                className="hidden md:flex absolute left-0 z-10 w-12 h-12 rounded-full bg-cream/14 hover:bg-cream text-cream hover:text-ink border border-cream/25 items-center justify-center transition-colors cursor-pointer focus-editorial"
+                className="btn-press hidden md:flex absolute left-0 z-10 w-12 h-12 rounded-full bg-cream/14 hover:bg-cream text-cream hover:text-ink border border-cream/25 items-center justify-center transition-colors cursor-pointer focus-editorial"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -113,10 +150,10 @@ export default function GalleryGrid() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  key={activeItem.image}
+                  key={`${activeItem.image}-${selectedIdx}`}
                   src={activeItem.image}
                   alt={activeItem.title}
-                  className="max-h-[68vh] sm:max-h-[72vh] max-w-full w-auto h-auto object-contain rounded-[14px] shadow-[0_24px_70px_rgba(0,0,0,0.55)] ring-1 ring-cream/15 select-none"
+                  className={`max-h-[68vh] sm:max-h-[72vh] max-w-full w-auto h-auto object-contain rounded-[14px] shadow-[0_24px_70px_rgba(0,0,0,0.55)] ring-1 ring-cream/15 select-none ${slideAnimClass}`}
                 />
               </div>
 
@@ -126,9 +163,9 @@ export default function GalleryGrid() {
                 aria-label="Foto berikutnya"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setSelectedIdx((selectedIdx + 1) % GALLERY_ITEMS.length);
+                  stepPhoto(1);
                 }}
-                className="hidden md:flex absolute right-0 z-10 w-12 h-12 rounded-full bg-cream/14 hover:bg-cream text-cream hover:text-ink border border-cream/25 items-center justify-center transition-colors cursor-pointer focus-editorial"
+                className="btn-press hidden md:flex absolute right-0 z-10 w-12 h-12 rounded-full bg-cream/14 hover:bg-cream text-cream hover:text-ink border border-cream/25 items-center justify-center transition-colors cursor-pointer focus-editorial"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -139,7 +176,7 @@ export default function GalleryGrid() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-t border-cream/15 pt-4 text-cream"
             >
-              <div>
+              <div key={activeItem.id} className={slideAnimClass}>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta-lit">
                   {activeItem.packageType} &bull; {activeItem.location}
                 </p>
@@ -156,7 +193,7 @@ export default function GalleryGrid() {
                       key={dotItem.id}
                       type="button"
                       aria-label={`Lihat foto ${dotIdx + 1}`}
-                      onClick={() => setSelectedIdx(dotIdx)}
+                      onClick={() => jumpToPhoto(dotIdx)}
                       className={`h-2 rounded-full transition-all cursor-pointer ${
                         dotIdx === selectedIdx
                           ? "w-6 bg-terracotta-lit"
@@ -170,23 +207,16 @@ export default function GalleryGrid() {
                   <button
                     type="button"
                     aria-label="Foto sebelumnya"
-                    onClick={() =>
-                      setSelectedIdx(
-                        (selectedIdx - 1 + GALLERY_ITEMS.length) %
-                          GALLERY_ITEMS.length
-                      )
-                    }
-                    className="w-10 h-10 rounded-full bg-cream/15 hover:bg-cream/25 flex items-center justify-center cursor-pointer focus-editorial"
+                    onClick={() => stepPhoto(-1)}
+                    className="btn-press w-10 h-10 rounded-full bg-cream/15 hover:bg-cream/25 flex items-center justify-center cursor-pointer focus-editorial"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
                   <button
                     type="button"
                     aria-label="Foto berikutnya"
-                    onClick={() =>
-                      setSelectedIdx((selectedIdx + 1) % GALLERY_ITEMS.length)
-                    }
-                    className="w-10 h-10 rounded-full bg-cream/15 hover:bg-cream/25 flex items-center justify-center cursor-pointer focus-editorial"
+                    onClick={() => stepPhoto(1)}
+                    className="btn-press w-10 h-10 rounded-full bg-cream/15 hover:bg-cream/25 flex items-center justify-center cursor-pointer focus-editorial"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -223,7 +253,7 @@ export default function GalleryGrid() {
               >
                 <button
                   type="button"
-                  onClick={() => setSelectedIdx(idx)}
+                  onClick={() => openLightbox(idx)}
                   className="group relative block w-full h-full overflow-hidden rounded-[14px] bg-night-card text-left cursor-pointer focus-editorial shadow-[0_12px_34px_rgba(15,41,39,0.1)]"
                 >
                   <Image

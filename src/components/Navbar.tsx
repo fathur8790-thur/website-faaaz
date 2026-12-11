@@ -101,42 +101,32 @@ export default function Navbar() {
               onClick={() => setIsOpen((prev) => !prev)}
               aria-label={isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
               aria-expanded={isOpen}
-              className={`lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full transition-colors cursor-pointer focus-editorial ${
+              className={`btn-press lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full transition-colors cursor-pointer focus-editorial ${
                 isOverHero
                   ? "bg-cream/20 text-cream border border-cream/40 backdrop-blur-md hover:bg-cream/30"
                   : "bg-paper text-ink border border-hairline hover:bg-brand-50"
               }`}
             >
-              {isOpen ? (
-                <svg
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                  strokeLinecap="round"
-                  className="w-5 h-5"
-                  aria-hidden="true"
-                >
-                  <path d="M5 5l10 10M15 5L5 15" />
-                </svg>
-              ) : (
-                <svg
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                  strokeLinecap="round"
-                  className="w-5 h-5"
-                  aria-hidden="true"
-                >
-                  <path d="M3 7h14M3 13h14" />
-                </svg>
-              )}
+              <span
+                aria-hidden="true"
+                className="relative w-[17px] h-[14px] inline-block"
+              >
+                <span
+                  className={`absolute left-0 top-1/2 -mt-[0.9px] w-full h-[1.8px] rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    isOpen ? "translate-y-0 rotate-45" : "-translate-y-[3.5px] rotate-0"
+                  }`}
+                />
+                <span
+                  className={`absolute left-0 top-1/2 -mt-[0.9px] w-full h-[1.8px] rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    isOpen ? "translate-y-0 -rotate-45" : "translate-y-[3.5px] rotate-0"
+                  }`}
+                />
+              </span>
             </button>
 
             <Link
               href="/daftar"
-              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 h-9 sm:h-11 px-3.5 sm:px-5 rounded-full text-xs sm:text-[15px] font-semibold whitespace-nowrap transition-all duration-200 hover:-translate-y-px focus-editorial ${
+              className={`btn-press inline-flex items-center justify-center gap-1.5 sm:gap-2 h-9 sm:h-11 px-3.5 sm:px-5 rounded-full text-xs sm:text-[15px] font-semibold whitespace-nowrap transition-all duration-200 hover:-translate-y-px focus-editorial ${
                 isOverHero
                   ? "bg-cream text-ink hover:bg-white shadow-[0_12px_30px_rgba(15,28,26,0.22)]"
                   : "bg-ink text-cream hover:bg-ink-strong"

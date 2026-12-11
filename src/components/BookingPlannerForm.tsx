@@ -188,7 +188,7 @@ export default function BookingPlannerForm() {
                 href={submitResult.waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-sm px-7 transition-colors focus-editorial"
+                className="btn-press w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-sm px-7 transition-colors focus-editorial"
               >
                 <span>
                   {submitResult.deliveredToEmail
@@ -447,7 +447,7 @@ export default function BookingPlannerForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-2.5 h-12 rounded-full bg-ink hover:bg-ink-strong disabled:opacity-60 disabled:cursor-not-allowed text-cream font-semibold text-[15px] px-8 transition-colors cursor-pointer focus-editorial"
+              className="btn-press w-full inline-flex items-center justify-center gap-2.5 h-12 rounded-full bg-ink hover:bg-ink-strong disabled:opacity-60 disabled:cursor-not-allowed text-cream font-semibold text-[15px] px-8 transition-colors cursor-pointer focus-editorial"
             >
               {isSubmitting ? (
                 <>

@@ -17,12 +17,19 @@ const PACKAGE_BAR_LEVELS = [75, 90, 95, 85, 70, 88, 82, 92];
 
 export default function PackageExplorer() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slideDir, setSlideDir] = useState<-1 | 0 | 1>(0);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const current = TOUR_PACKAGES[activeIndex];
 
   const waUrl = buildWhatsAppUrl(
     `Halo Faaz Wisata! Saya tertarik dengan paket *${current.name}*. Boleh minta informasi itinerary dan estimasi biayanya?`
   );
+
+  function selectPackage(nextIdx: number) {
+    if (nextIdx === activeIndex) return;
+    setSlideDir(nextIdx > activeIndex ? 1 : -1);
+    setActiveIndex(nextIdx);
+  }
 
   function handleTabKeyDown(e: React.KeyboardEvent, idx: number) {
     let nextIdx: number | null = null;
@@ -34,10 +41,17 @@ export default function PackageExplorer() {
 
     if (nextIdx !== null) {
       e.preventDefault();
-      setActiveIndex(nextIdx);
+      selectPackage(nextIdx);
       tabRefs.current[nextIdx]?.focus();
     }
   }
+
+  const slideAnimClass =
+    slideDir === 1
+      ? "animate-slide-from-right"
+      : slideDir === -1
+      ? "animate-slide-from-left"
+      : "";
 
   return (
     <section id="paket" className="relative">
@@ -72,9 +86,9 @@ export default function PackageExplorer() {
                 role="tab"
                 aria-selected={isActive}
                 tabIndex={isActive ? 0 : -1}
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => selectPackage(idx)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`min-w-[128px] lg:min-w-0 shrink-0 flex flex-col justify-between text-left px-4 py-4 rounded-[18px] border transition-all duration-200 cursor-pointer focus-editorial ${
+                className={`btn-press min-w-[128px] lg:min-w-0 shrink-0 flex flex-col justify-between text-left px-4 py-4 rounded-[18px] border transition-all duration-200 cursor-pointer focus-editorial ${
                   isActive
                     ? "bg-ink text-cream border-ink shadow-[0_14px_34px_rgba(15,41,39,0.18)] -translate-y-0.5"
                     : "bg-cream/78 backdrop-blur-sm text-ink border-hairline hover:bg-cream"
@@ -135,10 +149,12 @@ export default function PackageExplorer() {
           className="grid grid-cols-1 lg:grid-cols-12 rounded-[26px] bg-cream/85 backdrop-blur-md border border-hairline overflow-hidden shadow-[0_18px_50px_rgba(15,41,39,0.06)]"
         >
           {/* Left: Photo Frame */}
-          <div className="lg:col-span-6 p-4 sm:p-5">
-            <div className="relative aspect-[16/11] lg:aspect-auto lg:h-full min-h-[260px] w-full overflow-hidden rounded-[14px] bg-night-card">
+          <div className="lg:col-span-6 p-4 sm:p-5 overflow-hidden">
+            <div
+              key={`photo-${current.slug}`}
+              className={`relative aspect-[16/11] lg:aspect-auto lg:h-full min-h-[260px] w-full overflow-hidden rounded-[14px] bg-night-card ${slideAnimClass}`}
+            >
               <Image
-                key={current.image}
                 src={current.image}
                 alt={`Paket ${current.name} Faaz Wisata`}
                 fill
@@ -162,8 +178,8 @@ export default function PackageExplorer() {
           </div>
 
           {/* Right: Editorial Details */}
-          <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-            <div>
+          <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between overflow-hidden">
+            <div key={`detail-${current.slug}`} className={slideAnimClass}>
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta">
                 Cocok Untuk &bull; {current.audience}
               </p>
@@ -212,7 +228,7 @@ export default function PackageExplorer() {
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
                 href={`/daftar?paket=${current.slug}`}
-                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] transition-all duration-200 hover:-translate-y-px focus-editorial"
+                className="btn-press inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] transition-all duration-200 hover:-translate-y-px focus-editorial"
               >
                 <span>Pilih {current.name}</span>
                 <ArrowRightLine className="w-4 h-4" />

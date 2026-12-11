@@ -36,6 +36,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: destination.shortDescription,
       images: [{ url: destination.image, alt: destination.name }],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `Wisata ${destination.name} | Faaz Wisata`,
+      description: destination.shortDescription,
+      images: [destination.image],
+    },
   };
 }
 

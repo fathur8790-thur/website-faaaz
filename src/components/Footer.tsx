@@ -3,6 +3,7 @@ import Image from "next/image";
 import { NAV_LINKS, SITE_CONFIG, buildWhatsAppUrl } from "@/data/site";
 import { DESTINATIONS } from "@/data/destinations";
 import { ArrowRightLine, ArrowUpRightLine } from "./EditorialPrimitives";
+import { CopyActionButton } from "./MicroInteractions";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -50,7 +51,7 @@ export default function Footer() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink text-xs font-semibold border border-hairline-dark transition-colors focus-editorial"
+                className="btn-press inline-flex items-center gap-2 h-10 px-4 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink text-xs font-semibold border border-hairline-dark transition-colors focus-editorial"
               >
                 <span>WhatsApp</span>
                 <ArrowUpRightLine className="w-3.5 h-3.5" />
@@ -59,7 +60,7 @@ export default function Footer() {
                 href={SITE_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink text-xs font-semibold border border-hairline-dark transition-colors focus-editorial"
+                className="btn-press inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink text-xs font-semibold border border-hairline-dark transition-colors focus-editorial"
               >
                 <span>Instagram</span>
               </a>
@@ -67,7 +68,7 @@ export default function Footer() {
                 href={SITE_CONFIG.tiktokUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink text-xs font-semibold border border-hairline-dark transition-colors focus-editorial"
+                className="btn-press inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink text-xs font-semibold border border-hairline-dark transition-colors focus-editorial"
               >
                 <span>TikTok</span>
               </a>
@@ -126,32 +127,46 @@ export default function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-terracotta-lit mb-4">
               Hubungi Kami
             </h3>
-            <p className="text-night-muted">
+            <div className="text-night-muted">
               <span className="block text-[11px] uppercase tracking-[0.12em] text-night-muted/70">
                 WhatsApp
               </span>
-              <a
-                href={buildWhatsAppUrl(
-                  "Halo Faaz Wisata, saya ingin bertanya tentang paket wisata."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-cream hover:text-terracotta-lit transition-colors font-medium"
-              >
-                {SITE_CONFIG.whatsappDisplay}
-              </a>
-            </p>
-            <p className="text-night-muted">
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                <a
+                  href={buildWhatsAppUrl(
+                    "Halo Faaz Wisata, saya ingin bertanya tentang paket wisata."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream hover:text-terracotta-lit transition-colors font-medium"
+                >
+                  {SITE_CONFIG.whatsappDisplay}
+                </a>
+                <CopyActionButton
+                  text={SITE_CONFIG.whatsappDisplay}
+                  label="nomor WhatsApp"
+                  variant="dark"
+                />
+              </div>
+            </div>
+            <div className="text-night-muted">
               <span className="block text-[11px] uppercase tracking-[0.12em] text-night-muted/70">
                 Email
               </span>
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="text-cream hover:text-terracotta-lit transition-colors break-all"
-              >
-                {SITE_CONFIG.email}
-              </a>
-            </p>
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="text-cream hover:text-terracotta-lit transition-colors break-all"
+                >
+                  {SITE_CONFIG.email}
+                </a>
+                <CopyActionButton
+                  text={SITE_CONFIG.email}
+                  label="alamat email"
+                  variant="dark"
+                />
+              </div>
+            </div>
             <p className="text-night-muted">
               <span className="block text-[11px] uppercase tracking-[0.12em] text-night-muted/70">
                 Jam Layanan
@@ -163,9 +178,20 @@ export default function Footer() {
 
         {/* Bottom Legal Row + Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-night-muted sm:pr-48">
-          <p>
-            &copy; {year} {SITE_CONFIG.legalName}. Seluruh hak cipta dilindungi.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p>
+              &copy; {year} {SITE_CONFIG.legalName}. Seluruh hak cipta dilindungi.
+            </p>
+            <span aria-hidden="true" className="hidden sm:inline text-night-muted/40">
+              &bull;
+            </span>
+            <Link
+              href="/privasi"
+              className="text-night-muted hover:text-cream underline underline-offset-4 decoration-night-muted/40 hover:decoration-cream transition-colors focus-editorial"
+            >
+              Kebijakan Privasi
+            </Link>
+          </div>
           <a
             href="#"
             className="inline-flex items-center gap-2 text-cream hover:text-terracotta-lit font-semibold transition-colors focus-editorial"

@@ -19,6 +19,10 @@ import {
   SectionHead,
   StarOrnament,
 } from "@/components/EditorialPrimitives";
+import {
+  AnimatedCounter,
+  SpotlightCard,
+} from "@/components/MicroInteractions";
 
 const MARQUEE_WORDS = [
   "Open Trip",
@@ -78,7 +82,7 @@ export default function HomePage() {
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <Link
                 href="/destinasi"
-                className="inline-flex items-center gap-2.5 h-11 px-6 rounded-full bg-cream hover:bg-white text-ink font-semibold text-[15px] shadow-[0_12px_30px_rgba(15,28,26,0.22)] transition-all duration-200 hover:-translate-y-px focus-editorial"
+                className="btn-press inline-flex items-center gap-2.5 h-11 px-6 rounded-full bg-cream hover:bg-white text-ink font-semibold text-[15px] shadow-[0_12px_30px_rgba(15,28,26,0.22)] transition-all duration-200 hover:-translate-y-px focus-editorial"
               >
                 <span>Eksplor Destinasi</span>
                 <ArrowRightLine className="w-4 h-4" />
@@ -88,7 +92,7 @@ export default function HomePage() {
                 href={consultWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 h-11 px-4 rounded-full bg-night/45 backdrop-blur-md border border-cream/30 text-cream font-semibold text-[15px] hover:bg-night/65 transition-colors focus-editorial"
+                className="btn-press group inline-flex items-center gap-2 h-11 px-4 rounded-full bg-night/45 backdrop-blur-md border border-cream/30 text-cream font-semibold text-[15px] hover:bg-night/65 transition-colors focus-editorial"
               >
                 <span>Konsultasi WhatsApp</span>
                 <ArrowUpRightLine className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -113,7 +117,7 @@ export default function HomePage() {
                 className="rounded-[20px] bg-cream/72 backdrop-blur-sm border border-hairline px-5 py-5 sm:px-6 sm:py-6"
               >
                 <p className="font-editorial text-4xl sm:text-5xl text-ink tabular-nums-editorial leading-[0.9]">
-                  {stat.value}
+                  <AnimatedCounter value={stat.value} />
                 </p>
                 <p className="mt-2.5 text-xs sm:text-sm text-muted font-medium leading-snug max-w-[24ch]">
                   {stat.label}
@@ -143,7 +147,11 @@ export default function HomePage() {
                 key={service.id}
                 className="w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start"
               >
-                <article className="h-full rounded-[22px] bg-cream/80 backdrop-blur-sm p-6 sm:p-7 flex flex-col border border-hairline shadow-[0_10px_30px_rgba(15,41,39,0.04)]">
+                <SpotlightCard
+                  tone="light"
+                  as="article"
+                  className="h-full rounded-[22px] bg-cream/80 backdrop-blur-sm p-6 sm:p-7 border border-hairline hover:border-terracotta/30 transition-colors shadow-[0_10px_30px_rgba(15,41,39,0.04)]"
+                >
                   <div className="flex items-start justify-between gap-3 min-h-[2.25rem]">
                     <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted leading-snug">
                       {service.subtitle}
@@ -161,7 +169,7 @@ export default function HomePage() {
                       {service.description}
                     </p>
                   </div>
-                </article>
+                </SpotlightCard>
               </div>
             ))}
           </div>
@@ -219,9 +227,11 @@ export default function HomePage() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
                 {BOOKING_STEPS.map((step) => (
-                  <div
+                  <SpotlightCard
                     key={step.number}
-                    className="rounded-[22px] bg-cream/[0.06] backdrop-blur-sm border border-hairline-dark p-7 sm:p-8"
+                    tone="dark"
+                    as="div"
+                    className="rounded-[22px] bg-cream/[0.06] backdrop-blur-sm border border-hairline-dark hover:border-terracotta-lit/35 transition-colors p-7 sm:p-8"
                   >
                     <p className="font-editorial text-5xl sm:text-6xl text-terracotta-lit leading-[0.9] tabular-nums-editorial">
                       {step.number}
@@ -232,7 +242,7 @@ export default function HomePage() {
                     <p className="mt-3 text-[15px] text-night-muted leading-relaxed max-w-[36ch]">
                       {step.description}
                     </p>
-                  </div>
+                  </SpotlightCard>
                 ))}
               </div>
             </div>
@@ -336,7 +346,7 @@ export default function HomePage() {
             <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-4">
               <Link
                 href="/daftar"
-                className="inline-flex items-center justify-center gap-2.5 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] transition-all duration-200 hover:-translate-y-px focus-editorial"
+                className="btn-press inline-flex items-center justify-center gap-2.5 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] transition-all duration-200 hover:-translate-y-px focus-editorial"
               >
                 <span>Rencanakan Trip</span>
                 <ArrowRightLine className="w-4 h-4" />

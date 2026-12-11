@@ -10,6 +10,7 @@ import {
   type DestinationCategory,
 } from "@/data/destinations";
 import DestinationCard from "./DestinationCard";
+import { SlidingPillTabs } from "./MicroInteractions";
 
 export default function DestinationCatalog() {
   const [query, setQuery] = useState("");
@@ -84,48 +85,40 @@ export default function DestinationCatalog() {
           </div>
         </div>
 
-        {/* Filter Chips */}
-        <div className="flex flex-col lg:flex-row gap-4 pt-4 border-t border-hairline">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted mr-1">
+        {/* Filter Chips with Sliding Pill Indicators */}
+        <div className="flex flex-col lg:flex-row lg:items-center gap-4 pt-4 border-t border-hairline">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted shrink-0">
               Wilayah:
             </span>
-            {DESTINATION_REGIONS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setRegion(item)}
-                className={`h-9 px-3.5 rounded-full text-xs font-semibold transition-all cursor-pointer focus-editorial ${
-                  region === item
-                    ? "bg-ink text-cream"
-                    : "bg-paper text-ink border border-hairline hover:border-ink/40"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
+            <div className="overflow-x-auto no-scrollbar pb-0.5">
+              <SlidingPillTabs
+                options={DESTINATION_REGIONS}
+                value={region}
+                onChange={setRegion}
+                ariaLabel="Filter katalog berdasarkan wilayah"
+                size="sm"
+                surface="paper"
+              />
+            </div>
           </div>
 
-          <div className="hidden lg:block w-px bg-hairline" />
+          <div className="hidden lg:block w-px h-7 bg-hairline shrink-0" />
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted mr-1">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted shrink-0">
               Kategori:
             </span>
-            {DESTINATION_CATEGORIES.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setCategory(item)}
-                className={`h-9 px-3.5 rounded-full text-xs font-semibold transition-all cursor-pointer focus-editorial ${
-                  category === item
-                    ? "bg-ink text-cream"
-                    : "bg-paper text-ink border border-hairline hover:border-ink/40"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
+            <div className="overflow-x-auto no-scrollbar pb-0.5">
+              <SlidingPillTabs
+                options={DESTINATION_CATEGORIES}
+                value={category}
+                onChange={setCategory}
+                ariaLabel="Filter katalog berdasarkan kategori"
+                size="sm"
+                surface="paper"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -153,7 +146,7 @@ export default function DestinationCatalog() {
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-6 inline-flex items-center gap-2 h-11 rounded-full bg-ink text-cream text-sm font-semibold px-6 hover:bg-ink-strong cursor-pointer focus-editorial"
+            className="btn-press mt-6 inline-flex items-center gap-2 h-11 rounded-full bg-ink text-cream text-sm font-semibold px-6 hover:bg-ink-strong cursor-pointer focus-editorial"
           >
             Tampilkan Semua Destinasi
           </button>

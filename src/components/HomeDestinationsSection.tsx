@@ -8,6 +8,7 @@ import {
 } from "@/data/destinations";
 import DestinationCard from "./DestinationCard";
 import { SectionHead } from "./EditorialPrimitives";
+import { SlidingPillTabs } from "./MicroInteractions";
 
 export default function HomeDestinationsSection() {
   const [selectedRegion, setSelectedRegion] = useState<"Semua" | DestinationRegion>(
@@ -31,25 +32,14 @@ export default function HomeDestinationsSection() {
           actionHref="/destinasi"
         />
 
-        {/* Filter Pills Row */}
-        <div className="mb-8 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
-          {DESTINATION_REGIONS.map((region) => {
-            const active = selectedRegion === region;
-            return (
-              <button
-                key={region}
-                type="button"
-                onClick={() => setSelectedRegion(region)}
-                className={`shrink-0 h-10 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer focus-editorial ${
-                  active
-                    ? "bg-ink text-cream shadow-sm"
-                    : "bg-cream/75 backdrop-blur-sm text-ink border border-hairline hover:bg-cream"
-                }`}
-              >
-                {region}
-              </button>
-            );
-          })}
+        {/* Sliding Pill Filter Row */}
+        <div className="mb-8 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0">
+          <SlidingPillTabs
+            options={DESTINATION_REGIONS}
+            value={selectedRegion}
+            onChange={setSelectedRegion}
+            ariaLabel="Filter destinasi berdasarkan wilayah"
+          />
         </div>
 
         {/* Mobile: Horizontal Swipe Row | Desktop/Tablet: Clean Open Grid */}
