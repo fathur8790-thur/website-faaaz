@@ -13,6 +13,9 @@ import {
   StarOrnament,
 } from "./EditorialPrimitives";
 import EditorialSelect from "./EditorialSelect";
+import EditorialDatePicker, {
+  formatEditorialDate,
+} from "./EditorialDatePicker";
 
 interface BookingSubmitResult {
   waUrl: string;
@@ -53,6 +56,13 @@ export default function BookingPlannerForm() {
     setSelectedDestinations((prev) =>
       prev.includes(name) ? prev.filter((item) => item !== name) : [...prev, name]
     );
+  }
+
+  function handleDepartureChange(nextDate: string) {
+    setDepartureDate(nextDate);
+    if (nextDate && returnDate && returnDate < nextDate) {
+      setReturnDate("");
+    }
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -96,8 +106,12 @@ export default function BookingPlannerForm() {
       `*Jenis Paket:* ${selectedPackage}`,
       `*Destinasi Pilihan:* ${selectedDestinations.join(", ")}`,
       `*Estimasi Peserta:* ${participants}`,
-      departureDate ? `*Rencana Berangkat:* ${departureDate}` : null,
-      returnDate ? `*Rencana Pulang:* ${returnDate}` : null,
+      departureDate
+        ? `*Rencana Berangkat:* ${formatEditorialDate(departureDate, "long")}`
+        : null,
+      returnDate
+        ? `*Rencana Pulang:* ${formatEditorialDate(returnDate, "long")}`
+        : null,
       trimmedNotes ? `*Catatan Tambahan:* ${trimmedNotes}` : null,
       "",
       "Mohon info rekomendasi itinerary dan estimasi biayanya. Terima kasih!",
@@ -395,33 +409,41 @@ export default function BookingPlannerForm() {
                 </div>
                 <div>
                   <label
+                    id="reg-depart-label"
                     htmlFor="reg-depart"
-                    className="block text-[11px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5"
+                    className="block text-[11px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5 cursor-pointer"
                   >
                     Berangkat
                   </label>
-                  <input
+                  <EditorialDatePicker
                     id="reg-depart"
-                    type="date"
+                    ariaLabelledBy="reg-depart-label"
                     value={departureDate}
-                    onChange={(e) => setDepartureDate(e.target.value)}
-                    className="w-full h-12 rounded-full border border-hairline bg-paper px-4 text-[15px] font-medium text-ink focus:outline-none focus-editorial"
+                    onChange={handleDepartureChange}
+                    rangeStart={departureDate}
+                    rangeEnd={returnDate}
+                    placeholder="Pilih tanggal"
+                    disabled={isSubmitting}
                   />
                 </div>
                 <div>
                   <label
+                    id="reg-return-label"
                     htmlFor="reg-return"
-                    className="block text-[11px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5"
+                    className="block text-[11px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5 cursor-pointer"
                   >
                     Pulang
                   </label>
-                  <input
+                  <EditorialDatePicker
                     id="reg-return"
-                    type="date"
+                    ariaLabelledBy="reg-return-label"
                     value={returnDate}
-                    min={departureDate || undefined}
-                    onChange={(e) => setReturnDate(e.target.value)}
-                    className="w-full h-12 rounded-full border border-hairline bg-paper px-4 text-[15px] font-medium text-ink focus:outline-none focus-editorial"
+                    onChange={setReturnDate}
+                    minDate={departureDate || undefined}
+                    rangeStart={departureDate}
+                    rangeEnd={returnDate}
+                    placeholder="Pilih tanggal"
+                    disabled={isSubmitting}
                   />
                 </div>
               </div>
@@ -509,7 +531,13 @@ export default function BookingPlannerForm() {
                 <dt className="text-night-muted">Tanggal</dt>
                 <dd className="font-editorial text-xl text-cream text-right tabular-nums-editorial">
                   {departureDate
-                    ? `${departureDate}${returnDate ? ` – ${returnDate}` : ""}`
+                    ? `${formatEditorialDate(departureDate, "short")}${
+                        returnDate
+                          ? ` – ${formatEditorialDate(returnDate, "short")}`
+                          : ""
+                      }`
+                    : returnDate
+                    ? formatEditorialDate(returnDate, "short")
                     : "Fleksibel"}
                 </dd>
               </div>
