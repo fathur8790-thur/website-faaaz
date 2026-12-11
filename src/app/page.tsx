@@ -31,7 +31,7 @@ const MARQUEE_WORDS = [
   "Study Tour",
   "Religi Tour",
   "Family Gathering",
-  "Outbond",
+  "Outbound",
   "Honeymoon",
 ];
 
@@ -70,11 +70,11 @@ export default function HomePage() {
               <span>Faaz Tour &amp; Travel &bull; Wisata Nusantara</span>
             </div>
 
-            <h1 className="font-editorial text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.95] tracking-[-0.025em] text-cream drop-shadow-[0_14px_40px_rgba(15,28,26,0.45)]">
+            <h1 className="font-editorial text-[clamp(2.6rem,6vw,5.4rem)] leading-[1.06] tracking-[-0.025em] text-cream drop-shadow-[0_14px_40px_rgba(15,28,26,0.45)]">
               Jelajahi Indonesia dengan perjalanan yang tenang.
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg text-cream/90 leading-relaxed max-w-[46ch] drop-shadow-[0_2px_20px_rgba(15,28,26,0.5)]">
+            <p className="mt-5 text-base sm:text-lg text-cream/90 leading-relaxed max-w-[46ch] text-pretty-editorial drop-shadow-[0_2px_20px_rgba(15,28,26,0.5)]">
               Transportasi, akomodasi, konsumsi, dan pemandu berpengalaman
               disiapkan dalam satu koordinasi yang rapi.
             </p>
@@ -153,7 +153,7 @@ export default function HomePage() {
                   className="h-full rounded-[22px] bg-cream/80 backdrop-blur-sm p-6 sm:p-7 border border-hairline hover:border-terracotta/30 transition-colors shadow-[0_10px_30px_rgba(15,41,39,0.04)]"
                 >
                   <div className="flex items-start justify-between gap-3 min-h-[2.25rem]">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted leading-snug">
+                    <span className="text-xs font-bold uppercase tracking-[0.12em] text-muted leading-snug">
                       {service.subtitle}
                     </span>
                     <span className="text-xs font-bold uppercase tracking-[0.14em] text-terracotta tabular-nums-editorial shrink-0">
@@ -162,10 +162,10 @@ export default function HomePage() {
                   </div>
 
                   <div className="mt-5 pt-5 border-t border-hairline/70 flex-1 flex flex-col">
-                    <h3 className="font-editorial text-2xl sm:text-[26px] text-ink leading-[1.12] min-h-[3.5rem] flex items-start">
+                    <h3 className="font-editorial text-2xl sm:text-[26px] text-ink leading-[1.15] min-h-[3.5rem] flex items-start">
                       {service.title}
                     </h3>
-                    <p className="mt-3 text-[15px] text-muted leading-relaxed">
+                    <p className="mt-3 text-base text-muted leading-relaxed text-pretty-editorial">
                       {service.description}
                     </p>
                   </div>
@@ -236,10 +236,10 @@ export default function HomePage() {
                     <p className="font-editorial text-5xl sm:text-6xl text-terracotta-lit leading-[0.9] tabular-nums-editorial">
                       {step.number}
                     </p>
-                    <h3 className="mt-6 font-editorial text-2xl sm:text-3xl text-cream">
+                    <h3 className="mt-6 font-editorial text-2xl sm:text-3xl text-cream leading-[1.12]">
                       {step.title}
                     </h3>
-                    <p className="mt-3 text-[15px] text-night-muted leading-relaxed max-w-[36ch]">
+                    <p className="mt-3 text-base text-night-muted leading-relaxed max-w-[36ch] text-pretty-editorial">
                       {step.description}
                     </p>
                   </SpotlightCard>
@@ -278,7 +278,7 @@ export default function HomePage() {
                           {item.rating}.0 / 5
                         </span>
                       </div>
-                      <p className="text-[15px] sm:text-base text-ink leading-relaxed">
+                      <p className="text-base text-ink leading-relaxed text-pretty-editorial">
                         &ldquo;{item.quote}&rdquo;
                       </p>
                     </div>
@@ -303,10 +303,10 @@ export default function HomePage() {
                 <span className="text-terracotta">07</span>
                 <span className="text-ink">Tanya Jawab</span>
               </div>
-              <h2 className="font-editorial text-3xl sm:text-4xl text-ink leading-[1.02]">
+              <h2 className="font-editorial text-3xl sm:text-4xl text-ink leading-[1.1]">
                 Pertanyaan yang sering diajukan.
               </h2>
-              <p className="mt-3 text-[15px] text-muted leading-relaxed">
+              <p className="mt-3 text-base text-muted leading-relaxed text-pretty-editorial">
                 Belum menemukan jawaban yang Anda cari? Hubungi kami langsung.
               </p>
               <Link
@@ -334,10 +334,10 @@ export default function HomePage() {
                 <StarOrnament size={10} variant="light" />
                 <span>Siap Berangkat?</span>
               </div>
-              <h2 className="font-editorial text-3xl sm:text-5xl text-ink leading-[0.98] tracking-[-0.02em] max-w-[20ch]">
+              <h2 className="font-editorial text-3xl sm:text-5xl text-ink leading-[1.08] tracking-[-0.02em] max-w-[20ch]">
                 Susun rencana liburan atau gathering Anda hari ini.
               </h2>
-              <p className="mt-4 text-base text-muted leading-relaxed max-w-[46ch]">
+              <p className="mt-4 text-base text-muted leading-relaxed max-w-[46ch] text-pretty-editorial">
                 Konsultasikan destinasi, jumlah peserta, dan tanggal pilihan
                 Anda tanpa komitmen biaya di awal.
               </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { Loader2, RotateCcw } from "lucide-react";
 import { DESTINATIONS } from "@/data/destinations";
@@ -27,7 +27,7 @@ export default function BookingPlannerForm() {
   const searchParams = useSearchParams();
   const initialDestSlug = searchParams.get("destinasi") ?? "";
   const initialPkgSlug = searchParams.get("paket") ?? "";
-  const initialPax = searchParams.get("peserta") ?? "2-5 Orang";
+  const initialPax = searchParams.get("peserta") ?? "2–5 Orang";
 
   const matchedDest = DESTINATIONS.find((d) => d.slug === initialDestSlug);
   const matchedPkg = TOUR_PACKAGES.find((p) => p.slug === initialPkgSlug);
@@ -48,9 +48,28 @@ export default function BookingPlannerForm() {
   const [honeypot, setHoneypot] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [errorField, setErrorField] = useState<
+    "name" | "phone" | "email" | "destinations" | "returnDate" | null
+  >(null);
+  const errorBannerRef = useRef<HTMLDivElement | null>(null);
   const [submitResult, setSubmitResult] = useState<BookingSubmitResult | null>(
     null
   );
+
+  function reportValidationError(
+    message: string,
+    field: "name" | "phone" | "email" | "destinations" | "returnDate" | null = null
+  ) {
+    setErrorMsg(message);
+    setErrorField(field);
+    window.requestAnimationFrame(() => {
+      errorBannerRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      errorBannerRef.current?.focus({ preventScroll: true });
+    });
+  }
 
   function toggleDestination(name: string) {
     setSelectedDestinations((prev) =>
@@ -69,6 +88,7 @@ export default function BookingPlannerForm() {
     e.preventDefault();
     if (isSubmitting) return;
     setErrorMsg("");
+    setErrorField(null);
 
     const trimmedName = fullName.trim();
     const trimmedPhone = phone.trim();
@@ -77,23 +97,32 @@ export default function BookingPlannerForm() {
     const cleanPhone = trimmedPhone.replace(/[\s\-+()]/g, "");
 
     if (!trimmedName) {
-      setErrorMsg("Mohon lengkapi nama lengkap Anda.");
+      reportValidationError("Mohon lengkapi nama lengkap Anda.", "name");
       return;
     }
     if (!/^\d{9,15}$/.test(cleanPhone)) {
-      setErrorMsg("Nomor WhatsApp/HP harus terdiri dari 9–15 digit angka.");
+      reportValidationError(
+        "Nomor WhatsApp/HP harus terdiri dari 9–15 digit angka.",
+        "phone"
+      );
       return;
     }
     if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)) {
-      setErrorMsg("Format alamat email tidak valid.");
+      reportValidationError("Format alamat email tidak valid.", "email");
       return;
     }
     if (selectedDestinations.length === 0) {
-      setErrorMsg("Pilih minimal 1 destinasi wisata yang ingin dituju.");
+      reportValidationError(
+        "Pilih minimal 1 destinasi wisata yang ingin dituju.",
+        "destinations"
+      );
       return;
     }
     if (departureDate && returnDate && returnDate < departureDate) {
-      setErrorMsg("Tanggal kepulangan tidak boleh lebih awal dari keberangkatan.");
+      reportValidationError(
+        "Tanggal kepulangan tidak boleh lebih awal dari keberangkatan.",
+        "returnDate"
+      );
       return;
     }
 
@@ -144,7 +173,9 @@ export default function BookingPlannerForm() {
       };
 
       if (res.status === 400) {
-        setErrorMsg(data.error || "Mohon periksa kembali isian formulir Anda.");
+        reportValidationError(
+          data.error || "Mohon periksa kembali isian formulir Anda."
+        );
         return;
       }
 
@@ -249,8 +280,11 @@ export default function BookingPlannerForm() {
 
             {errorMsg && (
               <div
-                role="status"
-                className="rounded-full bg-paper border border-terracotta px-5 py-3 text-sm font-medium text-terracotta"
+                ref={errorBannerRef}
+                id="booking-error"
+                role="alert"
+                tabIndex={-1}
+                className="rounded-2xl bg-paper border border-terracotta px-5 py-3.5 text-sm font-semibold text-terracotta focus:outline-none focus-editorial"
               >
                 {errorMsg}
               </div>
@@ -275,10 +309,17 @@ export default function BookingPlannerForm() {
                     id="reg-name"
                     type="text"
                     required
+                    aria-invalid={errorField === "name" || undefined}
+                    aria-describedby={errorField === "name" ? "booking-error" : undefined}
                     value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
+                    onChange={(e) => {
+                      setFullName(e.target.value);
+                      if (errorField === "name") setErrorField(null);
+                    }}
                     placeholder="Contoh: Budi Santoso"
-                    className="w-full h-12 rounded-full border border-hairline bg-paper px-4 text-[15px] font-medium text-ink focus:outline-none focus-editorial"
+                    className={`w-full h-12 rounded-full border bg-paper px-4 text-base font-medium text-ink focus:outline-none focus-editorial ${
+                      errorField === "name" ? "border-terracotta" : "border-hairline"
+                    }`}
                   />
                 </div>
                 <div>
@@ -292,10 +333,17 @@ export default function BookingPlannerForm() {
                     id="reg-phone"
                     type="tel"
                     required
+                    aria-invalid={errorField === "phone" || undefined}
+                    aria-describedby={errorField === "phone" ? "booking-error" : undefined}
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      if (errorField === "phone") setErrorField(null);
+                    }}
                     placeholder="081234567890"
-                    className="w-full h-12 rounded-full border border-hairline bg-paper px-4 text-[15px] font-medium text-ink focus:outline-none focus-editorial"
+                    className={`w-full h-12 rounded-full border bg-paper px-4 text-base font-medium text-ink focus:outline-none focus-editorial ${
+                      errorField === "phone" ? "border-terracotta" : "border-hairline"
+                    }`}
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -308,10 +356,17 @@ export default function BookingPlannerForm() {
                   <input
                     id="reg-email"
                     type="email"
+                    aria-invalid={errorField === "email" || undefined}
+                    aria-describedby={errorField === "email" ? "booking-error" : undefined}
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errorField === "email") setErrorField(null);
+                    }}
                     placeholder="nama@email.com (untuk pengiriman penawaran)"
-                    className="w-full h-12 rounded-full border border-hairline bg-paper px-4 text-[15px] font-medium text-ink focus:outline-none focus-editorial"
+                    className={`w-full h-12 rounded-full border bg-paper px-4 text-base font-medium text-ink focus:outline-none focus-editorial ${
+                      errorField === "email" ? "border-terracotta" : "border-hairline"
+                    }`}
                   />
                 </div>
               </div>
@@ -496,9 +551,9 @@ export default function BookingPlannerForm() {
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta-lit">
                   Draft Perjalanan
                 </p>
-                <h3 className="mt-1 font-editorial text-2xl sm:text-3xl text-cream">
+                <h2 className="mt-1 font-editorial text-2xl sm:text-3xl text-cream">
                   Ringkasan Rencana Anda
-                </h3>
+                </h2>
               </div>
               <StarOrnament size={13} variant="dark" className="mt-1" />
             </div>

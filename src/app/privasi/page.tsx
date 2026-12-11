@@ -74,6 +74,7 @@ export default function PrivasiPage() {
     <div className="pt-28 pb-20 sm:pt-32 sm:pb-24">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHead
+          as="h1"
           number="01"
           label="Kebijakan Privasi"
           title="Privasi data Anda kami jaga dengan transparan."
@@ -98,11 +99,11 @@ export default function PrivasiPage() {
                   </span>
                 </div>
 
-                <h2 className="font-editorial text-2xl sm:text-3xl text-ink leading-[1.08]">
+                <h2 className="font-editorial text-2xl sm:text-3xl text-ink leading-[1.12]">
                   {section.title}
                 </h2>
 
-                <ul className="mt-4 space-y-3 text-[15px] text-muted leading-relaxed">
+                <ul className="mt-4 space-y-3 text-base text-muted leading-relaxed prose-editorial">
                   {section.points.map((point) => (
                     <li key={point} className="flex items-start gap-3">
                       <span
@@ -127,7 +128,7 @@ export default function PrivasiPage() {
                 <h2 className="mt-1.5 font-editorial text-2xl sm:text-3xl text-cream">
                   Komitmen {SITE_CONFIG.name}
                 </h2>
-                <p className="mt-3 text-sm text-night-muted leading-relaxed">
+                <p className="mt-3 text-[15px] text-night-muted leading-relaxed text-pretty-editorial">
                   Data kontak hanya dipakai untuk menanggapi permintaan
                   perjalanan Anda, bukan untuk iklan pihak ketiga. Situs ini
                   juga bebas cookie pelacak.
@@ -149,7 +150,7 @@ export default function PrivasiPage() {
                     <dd className="mt-1">
                       <a
                         href={`mailto:${SITE_CONFIG.email}`}
-                        className="font-medium text-cream hover:text-terracotta-lit transition-colors break-all"
+                        className="font-medium text-cream underline decoration-cream/35 underline-offset-4 hover:text-terracotta-lit hover:decoration-terracotta-lit transition-colors break-all focus-editorial"
                       >
                         {SITE_CONFIG.email}
                       </a>

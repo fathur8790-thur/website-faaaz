@@ -79,6 +79,7 @@ interface SectionHeadProps {
   actionLabel?: string;
   actionHref?: string;
   dark?: boolean;
+  as?: "h1" | "h2";
   rightSlot?: React.ReactNode;
 }
 
@@ -94,8 +95,11 @@ export function SectionHead({
   actionLabel,
   actionHref,
   dark = false,
+  as = "h2",
   rightSlot,
 }: SectionHeadProps) {
+  const HeadingTag = as;
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end mb-10 sm:mb-12">
       {/* Left: Label + Headline */}
@@ -108,20 +112,20 @@ export function SectionHead({
           <span className={dark ? "text-cream/90" : "text-ink/85"}>{label}</span>
         </div>
 
-        <h2
-          className={`font-editorial text-3xl sm:text-5xl lg:text-[54px] leading-[1.0] tracking-[-0.02em] max-w-[20ch] ${
+        <HeadingTag
+          className={`font-editorial text-3xl sm:text-5xl lg:text-[54px] leading-[1.08] tracking-[-0.02em] max-w-[20ch] ${
             dark ? "text-cream" : "text-ink"
           }`}
         >
           {title}
-        </h2>
+        </HeadingTag>
       </div>
 
       {/* Right: Side Note + Arrow Link or Custom Slot */}
       <div className="lg:col-span-4 flex flex-col items-start lg:items-end lg:text-right gap-4">
         {description && (
           <p
-            className={`text-sm sm:text-[15px] leading-relaxed max-w-[38ch] ${
+            className={`text-base leading-relaxed max-w-[40ch] text-pretty-editorial ${
               dark ? "text-night-muted" : "text-muted"
             }`}
           >
@@ -131,7 +135,7 @@ export function SectionHead({
         {actionLabel && actionHref && (
           <Link
             href={actionHref}
-            className={`group inline-flex items-center gap-2 text-sm font-semibold pb-0.5 border-b transition-all duration-200 focus-editorial ${
+            className={`group inline-flex items-center gap-2 text-[15px] font-semibold pb-0.5 border-b transition-all duration-200 focus-editorial ${
               dark
                 ? "text-cream border-cream/60 hover:border-cream"
                 : "text-ink border-ink/70 hover:border-ink"

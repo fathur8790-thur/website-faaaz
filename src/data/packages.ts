@@ -20,7 +20,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     badge: "Hemat & Seru",
     audience: "Solo traveler, teman, pasangan",
     minParticipants: "Mulai 1 orang",
-    durationRange: "1 – 4 Hari",
+    durationRange: "1–4 Hari",
     shortDescription:
       "Gabung perjalanan seru dengan peserta lain ke destinasi favorit dengan biaya lebih hemat dan jadwal keberangkatan teratur.",
     description:
@@ -39,7 +39,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     name: "Private Trip",
     badge: "Bebas & Eksklusif",
     audience: "Keluarga, sahabat, rombongan kecil",
-    minParticipants: "2 – 15+ orang",
+    minParticipants: "2–15+ orang",
     durationRange: "Fleksibel (Custom)",
     shortDescription:
       "Perjalanan khusus untuk rombongan Anda sendiri tanpa digabung peserta lain. Bebas pilih tanggal, armada, dan tempo liburan.",
@@ -59,8 +59,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
     name: "Corporate Trip",
     badge: "Favorit Perusahaan",
     audience: "Perusahaan, instansi, organisasi",
-    minParticipants: "20 – 200+ peserta",
-    durationRange: "2 – 5 Hari",
+    minParticipants: "20–200+ peserta",
+    durationRange: "2–5 Hari",
     shortDescription:
       "Solusi lengkap untuk employee gathering, outing kantor, rapat kerja (MICE), hingga reward trip yang terorganisir profesional.",
     description:
@@ -79,12 +79,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
     name: "Study Tour",
     badge: "Edukasi & Aman",
     audience: "Sekolah (SD/SMP/SMA), kampus",
-    minParticipants: "30 – 300+ peserta",
-    durationRange: "2 – 5 Hari",
+    minParticipants: "30–300+ peserta",
+    durationRange: "2–5 Hari",
     shortDescription:
       "Program kunjungan edukatif dan wisata sejarah bagi siswa maupun mahasiswa dengan prioritas keselamatan dan kenyamanan guru pendamping.",
     description:
-      "Kami memadukan destinasi edukasi seperti Candi Borobudur, Prambanan, Museum, Lawang Sewu, hingga Bali dengan armada bus pariwisata laik jalan, konsumsi bergizi tepat waktu, dan koordinasi guru pendamping di setiap bus.",
+      "Kami memadukan destinasi edukasi seperti Candi Borobudur, Prambanan, museum, Lawang Sewu, hingga Bali dengan armada bus pariwisata laik jalan, konsumsi bergizi tepat waktu, dan koordinasi guru pendamping di setiap bus.",
     highlights: [
       "Armada bus pariwisata terawat & kru berpengalaman",
       "Rute wisata edukasi, budaya, dan kampus/industri",
@@ -99,12 +99,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
     name: "Religi Tour",
     badge: "Khidmat & Nyaman",
     audience: "Majelis taklim, keluarga, komunitas",
-    minParticipants: "15 – 100+ jamaah",
-    durationRange: "1 – 4 Hari",
+    minParticipants: "15–100+ jemaah",
+    durationRange: "1–4 Hari",
     shortDescription:
       "Perjalanan ziarah dan wisata religi ke situs bersejarah Nusantara dengan jadwal ramah lansia dan waktu ibadah yang terjaga.",
     description:
-      "Kami memahami pentingnya ketenangan dan kenyamanan dalam perjalanan wisata religi. Jadwal perjalanan disusun dengan tempo santai, memperhatikan akses ramah lansia, jadwal sholat tepat waktu, serta menu makanan halal yang terjamin.",
+      "Kami memahami pentingnya ketenangan dan kenyamanan dalam perjalanan wisata religi. Jadwal perjalanan disusun dengan tempo santai, memperhatikan akses ramah lansia, jadwal salat tepat waktu, serta menu makanan halal yang terjamin.",
     highlights: [
       "Rute ziarah Wali Songo, Masjid Agung & situs bersejarah",
       "Jadwal perjalanan santai dan ramah peserta lansia",
@@ -119,8 +119,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
     name: "Family Gathering",
     badge: "Hangat & Seru",
     audience: "Keluarga besar, arisan, reuni",
-    minParticipants: "10 – 100+ orang",
-    durationRange: "2 – 4 Hari",
+    minParticipants: "10–100+ orang",
+    durationRange: "2–4 Hari",
     shortDescription:
       "Pererat kebersamaan keluarga besar atau reuni dengan pilihan villa/resort nyaman, games ringan, dan destinasi ramah anak hingga orang tua.",
     description:
@@ -136,11 +136,11 @@ export const TOUR_PACKAGES: TourPackage[] = [
   {
     slug: "outbond",
     number: "07",
-    name: "Outbond",
+    name: "Outbound",
     badge: "Team Building",
     audience: "Tim kerja, komunitas, pelajar",
-    minParticipants: "20 – 150+ peserta",
-    durationRange: "1 – 3 Hari",
+    minParticipants: "20–150+ peserta",
+    durationRange: "1–3 Hari",
     shortDescription:
       "Kegiatan luar ruang penuh energi untuk membangun kekompakan tim, komunikasi, dan penyegaran pikiran di alam terbuka.",
     description:
@@ -160,11 +160,11 @@ export const TOUR_PACKAGES: TourPackage[] = [
     badge: "Romantis & Privat",
     audience: "Pasangan pengantin baru",
     minParticipants: "2 orang (Privat)",
-    durationRange: "3 – 5 Hari",
+    durationRange: "3–5 Hari",
     shortDescription:
       "Momen bulan madu romantis nan privat di Bali, Yogyakarta, atau Bandung lengkap dengan resort pilihan dan makan malam spesial.",
     description:
-      "Rayakan awal perjalanan hidup bersama pasangan dengan liburan bulan madu yang tenang dan terkurasi. Mulai dari antar-jemput privat, dekorasi kamar romantis, romantic candle light dinner, hingga itinerary santai penuh privasi.",
+      "Rayakan awal perjalanan hidup bersama pasangan dengan liburan bulan madu yang tenang dan terkurasi. Mulai dari antar-jemput privat, dekorasi kamar romantis, candlelight dinner tepi pantai, hingga itinerary santai penuh privasi.",
     highlights: [
       "Transportasi privat dengan driver ramah & profesional",
       "Pilihan resort / villa estetik dengan dekorasi honeymoon",

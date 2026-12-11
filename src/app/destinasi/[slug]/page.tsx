@@ -99,10 +99,10 @@ export default async function DestinationDetailPage({ params }: PageProps) {
               <StarOrnament size={8} variant="dark" />
               <span>{destination.category}</span>
             </div>
-            <h1 className="font-editorial text-4xl sm:text-6xl leading-[0.95] tracking-[-0.02em]">
+            <h1 className="font-editorial text-4xl sm:text-6xl leading-[1.06] tracking-[-0.02em]">
               {destination.name}
             </h1>
-            <p className="mt-2.5 text-base sm:text-lg text-cream/85 max-w-[46ch]">
+            <p className="mt-2.5 text-base sm:text-lg text-cream/85 max-w-[46ch] text-pretty-editorial">
               {destination.tagline}
             </p>
           </div>
@@ -152,10 +152,10 @@ export default async function DestinationDetailPage({ params }: PageProps) {
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta mb-2">
                 Gambaran Destinasi
               </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl text-ink leading-[1.02]">
+              <h2 className="font-editorial text-3xl sm:text-4xl text-ink leading-[1.1]">
                 Tentang {destination.name}.
               </h2>
-              <p className="mt-4 text-base text-muted leading-relaxed">
+              <p className="mt-4 text-base text-muted leading-relaxed prose-editorial">
                 {destination.description}
               </p>
             </div>
@@ -168,7 +168,7 @@ export default async function DestinationDetailPage({ params }: PageProps) {
                 {destination.highlights.map((spot) => (
                   <li
                     key={spot}
-                    className="py-3.5 first:pt-1 last:pb-1 flex items-center gap-3 text-[15px] font-medium text-ink"
+                    className="py-3.5 first:pt-1 last:pb-1 flex items-center gap-3 text-base font-medium text-ink"
                   >
                     <CheckLine className="w-4 h-4 text-terracotta shrink-0" />
                     <span>{spot}</span>
@@ -195,7 +195,7 @@ export default async function DestinationDetailPage({ params }: PageProps) {
                 </span>
               </div>
 
-              <p className="mt-5 text-[15px] text-muted leading-relaxed">
+              <p className="mt-5 text-base text-muted leading-relaxed text-pretty-editorial">
                 Tersedia untuk Open Trip, Private Trip, Study Tour, maupun
                 rombongan kantor dengan pilihan armada dan hotel fleksibel.
               </p>
@@ -219,7 +219,7 @@ export default async function DestinationDetailPage({ params }: PageProps) {
               <div className="mt-7 pt-6 border-t border-hairline flex flex-col gap-3">
                 <Link
                   href={`/daftar?destinasi=${destination.slug}`}
-                  className="w-full inline-flex items-center justify-center gap-2 h-11 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] px-6 transition-colors focus-editorial"
+                  className="btn-press w-full inline-flex items-center justify-center gap-2 h-11 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-[15px] px-6 transition-colors focus-editorial"
                 >
                   <span>Buat Rencana Trip Ini</span>
                   <ArrowRightLine className="w-4 h-4" />
@@ -228,7 +228,7 @@ export default async function DestinationDetailPage({ params }: PageProps) {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 h-11 rounded-full border border-hairline bg-paper hover:bg-white text-ink font-semibold text-[15px] px-6 transition-colors focus-editorial"
+                  className="btn-press w-full inline-flex items-center justify-center gap-2 h-11 rounded-full border border-hairline bg-paper hover:bg-white text-ink font-semibold text-[15px] px-6 transition-colors focus-editorial"
                 >
                   <span>Tanya Harga via WhatsApp</span>
                   <ArrowUpRightLine className="w-4 h-4" />
@@ -245,7 +245,7 @@ export default async function DestinationDetailPage({ params }: PageProps) {
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta">
                 Eksplorasi Lainnya
               </p>
-              <h2 className="mt-1.5 font-editorial text-3xl sm:text-4xl text-ink">
+              <h2 className="mt-1.5 font-editorial text-3xl sm:text-4xl text-ink leading-[1.1]">
                 Destinasi menarik lainnya.
               </h2>
             </div>

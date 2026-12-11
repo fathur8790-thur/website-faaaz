@@ -9,24 +9,24 @@ export default function NotFound() {
           <StarOrnament size={10} variant="light" />
           <span>Error 404</span>
         </div>
-        <h1 className="mt-3 font-editorial text-4xl text-ink">
+        <h1 className="mt-3 font-editorial text-4xl text-ink leading-[1.1]">
           Halaman tidak ditemukan.
         </h1>
-        <p className="mt-3 text-[15px] text-muted leading-relaxed">
+        <p className="mt-3 text-base text-muted leading-relaxed text-pretty-editorial">
           Maaf, rute halaman yang Anda tuju tidak tersedia atau telah berpindah.
           Mari kembali ke beranda untuk menjelajahi destinasi Nusantara.
         </p>
         <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 h-11 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-sm px-6 transition-colors focus-editorial"
+            className="btn-press inline-flex items-center justify-center gap-2 h-11 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-sm px-6 transition-colors focus-editorial"
           >
             <ArrowRightLine className="w-4 h-4 rotate-180" />
             <span>Kembali ke Beranda</span>
           </Link>
           <Link
             href="/destinasi"
-            className="inline-flex items-center justify-center gap-2 h-11 rounded-full border border-hairline bg-paper hover:bg-white text-ink font-semibold text-sm px-6 transition-colors focus-editorial"
+            className="btn-press inline-flex items-center justify-center gap-2 h-11 rounded-full border border-hairline bg-paper hover:bg-white text-ink font-semibold text-sm px-6 transition-colors focus-editorial"
           >
             <span>Lihat Destinasi</span>
           </Link>

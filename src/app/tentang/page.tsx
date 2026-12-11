@@ -61,6 +61,7 @@ export default function TentangPage() {
       <section className="pt-28 pb-10 sm:pt-32 sm:pb-16">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <SectionHead
+            as="h1"
             number="01"
             label="Tentang Kami"
             title="Teman perjalanan terpercaya menjelajahi Indonesia."
@@ -71,7 +72,7 @@ export default function TentangPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="rounded-[24px] bg-cream/82 backdrop-blur-sm border border-hairline p-6 sm:p-8 space-y-4">
-                <p className="text-base sm:text-lg text-ink leading-relaxed">
+                <p className="text-base sm:text-lg text-ink leading-relaxed prose-editorial">
                   <strong className="font-semibold">
                     {SITE_CONFIG.legalName}
                   </strong>{" "}
@@ -79,7 +80,7 @@ export default function TentangPage() {
                   paket wisata lengkap mencakup transportasi, akomodasi,
                   konsumsi, serta panduan perjalanan.
                 </p>
-                <p className="text-[15px] text-muted leading-relaxed">
+                <p className="text-base text-muted leading-relaxed prose-editorial">
                   Kami berkomitmen menghadirkan pengalaman perjalanan yang
                   nyaman, terencana, dan berkesan, baik untuk peserta Open Trip
                   individu, liburan keluarga besar, study tour sekolah, maupun
@@ -163,11 +164,14 @@ export default function TentangPage() {
 
           {/* Values */}
           <div className="mt-16 sm:mt-20">
-            <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] mb-6">
+            <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] mb-3">
               <StarOrnament size={13} variant="light" />
               <span className="text-terracotta">02</span>
               <span className="text-ink">Komitmen Kami</span>
             </div>
+            <h2 className="font-editorial text-2xl sm:text-4xl text-ink leading-[1.1] mb-6 max-w-[24ch]">
+              Prinsip kerja di setiap keberangkatan.
+            </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {VALUES.map((val) => (
@@ -177,17 +181,17 @@ export default function TentangPage() {
                   as="article"
                   className="rounded-[22px] bg-cream/82 backdrop-blur-sm border border-hairline hover:border-terracotta/30 transition-colors p-6 min-h-[225px]"
                 >
-                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em]">
+                  <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em]">
                     <span className="text-muted">{val.tag}</span>
                     <span className="text-terracotta tabular-nums-editorial">
                       {val.number}
                     </span>
                   </div>
                   <div className="mt-auto pt-8">
-                    <h3 className="font-editorial text-2xl text-ink">
+                    <h3 className="font-editorial text-2xl text-ink leading-[1.15]">
                       {val.title}
                     </h3>
-                    <p className="mt-2 text-sm text-muted leading-relaxed">
+                    <p className="mt-2.5 text-base text-muted leading-relaxed text-pretty-editorial">
                       {val.description}
                     </p>
                   </div>

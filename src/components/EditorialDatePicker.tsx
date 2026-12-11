@@ -207,7 +207,7 @@ export default function EditorialDatePicker({
     const shouldFlipUp = spaceBelow < estimatedHeight && spaceAbove > spaceBelow;
     const placement: "bottom" | "top" = shouldFlipUp ? "top" : "bottom";
 
-    const width = Math.min(316, viewportWidth - margin * 2);
+    const width = Math.min(332, viewportWidth - margin * 2);
     let left = rect.left;
     if (left + width > viewportWidth - margin) {
       left = Math.max(margin, viewportWidth - margin - width);
@@ -392,7 +392,7 @@ export default function EditorialDatePicker({
                         ? stepMonth(-1)
                         : setViewYear((y) => y - 1)
                     }
-                    className="btn-press w-8 h-8 rounded-full border border-hairline bg-paper/80 hover:bg-paper hover:border-ink/30 text-ink flex items-center justify-center transition-colors cursor-pointer focus-editorial"
+                    className="btn-press w-9 h-9 rounded-full border border-hairline bg-paper/80 hover:bg-paper hover:border-ink/30 text-ink flex items-center justify-center transition-colors cursor-pointer focus-editorial"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -406,7 +406,7 @@ export default function EditorialDatePicker({
                         ? stepMonth(1)
                         : setViewYear((y) => y + 1)
                     }
-                    className="btn-press w-8 h-8 rounded-full border border-hairline bg-paper/80 hover:bg-paper hover:border-ink/30 text-ink flex items-center justify-center transition-colors cursor-pointer focus-editorial"
+                    className="btn-press w-9 h-9 rounded-full border border-hairline bg-paper/80 hover:bg-paper hover:border-ink/30 text-ink flex items-center justify-center transition-colors cursor-pointer focus-editorial"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -488,7 +488,7 @@ export default function EditorialDatePicker({
                             aria-label={formatEditorialDate(cell.iso, "long")}
                             aria-pressed={isSelected}
                             onClick={() => selectDate(cell.iso)}
-                            className={`relative w-9 h-9 rounded-full text-[13.5px] tabular-nums-editorial flex items-center justify-center transition-colors focus-editorial ${
+                            className={`relative w-10 h-10 rounded-full text-sm tabular-nums-editorial flex items-center justify-center transition-colors focus-editorial ${
                               isDisabled
                                 ? "text-muted/32 cursor-not-allowed"
                                 : isSelected

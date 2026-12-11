@@ -183,7 +183,7 @@ export default function PackageExplorer() {
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta">
                 Cocok Untuk &bull; {current.audience}
               </p>
-              <h3 className="mt-2 font-editorial text-3xl sm:text-5xl text-ink leading-[0.98] tracking-[-0.02em]">
+              <h3 className="mt-2 font-editorial text-3xl sm:text-5xl text-ink leading-[1.08] tracking-[-0.02em]">
                 {current.name}
               </h3>
 
@@ -207,7 +207,7 @@ export default function PackageExplorer() {
                 </div>
               </div>
 
-              <p className="mt-5 text-[15px] sm:text-base text-muted leading-relaxed max-w-[44ch]">
+              <p className="mt-5 text-base text-muted leading-relaxed max-w-[46ch] text-pretty-editorial">
                 {current.description}
               </p>
 
@@ -216,7 +216,7 @@ export default function PackageExplorer() {
                 {current.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 text-[15px] text-ink leading-snug"
+                    className="flex items-start gap-3 text-base text-ink leading-snug"
                   >
                     <CheckLine className="w-4 h-4 text-terracotta shrink-0 mt-1" />
                     <span>{item}</span>

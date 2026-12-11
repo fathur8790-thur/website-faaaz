@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -14,6 +14,11 @@ export default function GalleryGrid() {
   const [slideDir, setSlideDir] = useState<-1 | 0 | 1>(0);
   const [mounted, setMounted] = useState(false);
 
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const lastTriggerIdxRef = useRef<number | null>(null);
+
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -25,14 +30,21 @@ export default function GalleryGrid() {
   }, [pathname]);
 
   function openLightbox(idx: number) {
+    lastTriggerIdxRef.current = idx;
     setSlideDir(0);
     setSelectedIdx(idx);
   }
 
-  function closeLightbox() {
+  const closeLightbox = useCallback(() => {
     setSelectedIdx(null);
     setSlideDir(0);
-  }
+    const triggerIdx = lastTriggerIdxRef.current;
+    if (triggerIdx !== null) {
+      window.requestAnimationFrame(() => {
+        triggerRefs.current[triggerIdx]?.focus();
+      });
+    }
+  }, []);
 
   function stepPhoto(dir: -1 | 1) {
     setSlideDir(dir);
@@ -49,7 +61,16 @@ export default function GalleryGrid() {
     setSelectedIdx(dotIdx);
   }
 
-  // Lock body scroll & wire keyboard navigation while Lightbox is open
+  // Move focus into Lightbox when opened
+  useEffect(() => {
+    if (selectedIdx !== null) {
+      window.requestAnimationFrame(() => {
+        closeBtnRef.current?.focus();
+      });
+    }
+  }, [selectedIdx !== null]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Lock body scroll, trap focus, & wire keyboard navigation while Lightbox is open
   useEffect(() => {
     if (selectedIdx === null) return;
 
@@ -58,22 +79,44 @@ export default function GalleryGrid() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSelectedIdx(null);
-        setSlideDir(0);
+        e.preventDefault();
+        closeLightbox();
+        return;
       }
       if (e.key === "ArrowRight") {
+        e.preventDefault();
         setSlideDir(1);
         setSelectedIdx((i) =>
           i === null ? null : (i + 1) % GALLERY_ITEMS.length
         );
+        return;
       }
       if (e.key === "ArrowLeft") {
+        e.preventDefault();
         setSlideDir(-1);
         setSelectedIdx((i) =>
           i === null
             ? null
             : (i - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
         );
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.offsetParent !== null);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -82,7 +125,7 @@ export default function GalleryGrid() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [selectedIdx]);
+  }, [selectedIdx, closeLightbox]);
 
   const activeItem = selectedIdx !== null ? GALLERY_ITEMS[selectedIdx] : null;
   const slideAnimClass =
@@ -96,6 +139,7 @@ export default function GalleryGrid() {
     mounted && activeItem && selectedIdx !== null
       ? createPortal(
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.title}
@@ -118,10 +162,11 @@ export default function GalleryGrid() {
               </div>
 
               <button
+                ref={closeBtnRef}
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Tutup pratinjau foto"
-                className="btn-press inline-flex items-center gap-2 h-10 px-4 rounded-full bg-cream/14 hover:bg-cream text-cream hover:text-ink border border-cream/25 text-xs font-semibold transition-colors cursor-pointer focus-editorial"
+                className="btn-press inline-flex items-center gap-2 h-11 px-4 rounded-full bg-cream/14 hover:bg-cream text-cream hover:text-ink border border-cream/25 text-xs font-semibold transition-colors cursor-pointer focus-editorial"
               >
                 <X className="w-4 h-4" />
                 <span>Tutup</span>
@@ -187,19 +232,24 @@ export default function GalleryGrid() {
 
               {/* Dot indicators + Mobile Prev/Next */}
               <div className="flex items-center gap-3 self-end sm:self-auto">
-                <div className="flex items-center gap-1.5 mr-1">
+                <div className="flex items-center gap-0.5 mr-1">
                   {GALLERY_ITEMS.map((dotItem, dotIdx) => (
                     <button
                       key={dotItem.id}
                       type="button"
                       aria-label={`Lihat foto ${dotIdx + 1}`}
+                      aria-current={dotIdx === selectedIdx ? "true" : undefined}
                       onClick={() => jumpToPhoto(dotIdx)}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        dotIdx === selectedIdx
-                          ? "w-6 bg-terracotta-lit"
-                          : "w-2 bg-cream/30 hover:bg-cream/60"
-                      }`}
-                    />
+                      className="p-2 rounded-full inline-flex items-center justify-center cursor-pointer focus-editorial group"
+                    >
+                      <span
+                        className={`block h-2 rounded-full transition-all ${
+                          dotIdx === selectedIdx
+                            ? "w-6 bg-terracotta-lit"
+                            : "w-2 bg-cream/35 group-hover:bg-cream/70"
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
 
@@ -208,7 +258,7 @@ export default function GalleryGrid() {
                     type="button"
                     aria-label="Foto sebelumnya"
                     onClick={() => stepPhoto(-1)}
-                    className="btn-press w-10 h-10 rounded-full bg-cream/15 hover:bg-cream/25 flex items-center justify-center cursor-pointer focus-editorial"
+                    className="btn-press w-11 h-11 rounded-full bg-cream/15 hover:bg-cream/25 flex items-center justify-center cursor-pointer focus-editorial"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -216,7 +266,7 @@ export default function GalleryGrid() {
                     type="button"
                     aria-label="Foto berikutnya"
                     onClick={() => stepPhoto(1)}
-                    className="btn-press w-10 h-10 rounded-full bg-cream/15 hover:bg-cream/25 flex items-center justify-center cursor-pointer focus-editorial"
+                    className="btn-press w-11 h-11 rounded-full bg-cream/15 hover:bg-cream/25 flex items-center justify-center cursor-pointer focus-editorial"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -252,6 +302,9 @@ export default function GalleryGrid() {
                 className={`w-[78vw] max-w-[320px] lg:w-auto lg:max-w-none shrink-0 snap-start ${bentoClasses}`}
               >
                 <button
+                  ref={(el) => {
+                    triggerRefs.current[idx] = el;
+                  }}
                   type="button"
                   onClick={() => openLightbox(idx)}
                   className="group relative block w-full h-full overflow-hidden rounded-[14px] bg-night-card text-left cursor-pointer focus-editorial shadow-[0_12px_34px_rgba(15,41,39,0.1)]"

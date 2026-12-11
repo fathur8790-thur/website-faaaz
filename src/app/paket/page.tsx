@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Paket Tour",
   description:
-    "8 kategori paket wisata lengkap dari Faaz Wisata: Open Trip, Private Trip, Corporate Trip, Study Tour, Religi Tour, Family Gathering, Outbond, dan Honeymoon.",
+    "8 kategori paket wisata lengkap dari Faaz Wisata: Open Trip, Private Trip, Corporate Trip, Study Tour, Religi Tour, Family Gathering, Outbound, dan Honeymoon.",
 };
 
 export default function PaketPage() {
@@ -22,6 +22,7 @@ export default function PaketPage() {
     <div className="pt-28 pb-20 sm:pt-32 sm:pb-24">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHead
+          as="h1"
           number="01"
           label="Paket Tour"
           title="Delapan pilihan paket untuk setiap kebutuhan."
@@ -99,7 +100,7 @@ export default function PaketPage() {
                       </div>
                     </div>
 
-                    <p className="text-[15px] text-muted leading-relaxed">
+                    <p className="text-base text-muted leading-relaxed prose-editorial">
                       {pkg.description}
                     </p>
 
@@ -107,7 +108,7 @@ export default function PaketPage() {
                       {pkg.highlights.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm text-ink leading-snug"
+                          className="flex items-start gap-2.5 text-[15px] text-ink leading-snug"
                         >
                           <CheckLine className="w-4 h-4 text-terracotta shrink-0 mt-0.5" />
                           <span>{item}</span>
@@ -119,7 +120,7 @@ export default function PaketPage() {
                   <div className="mt-6 pt-5 border-t border-hairline flex flex-wrap items-center gap-5">
                     <Link
                       href={`/daftar?paket=${pkg.slug}`}
-                      className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-sm transition-colors focus-editorial"
+                      className="btn-press inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ink hover:bg-ink-strong text-cream font-semibold text-sm transition-colors focus-editorial"
                     >
                       <span>Pilih Paket Ini</span>
                       <ArrowRightLine className="w-4 h-4" />
@@ -147,18 +148,18 @@ export default function PaketPage() {
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-terracotta-lit mb-2">
                 Custom Itinerary
               </p>
-              <h2 className="font-editorial text-2xl sm:text-4xl leading-tight">
+              <h2 className="font-editorial text-2xl sm:text-4xl leading-[1.12]">
                 Butuh kombinasi paket atau agenda khusus?
               </h2>
-              <p className="mt-2.5 text-[15px] text-night-muted leading-relaxed">
-                Misalnya gabungan Study Tour + Outbond, atau Corporate Gathering
+              <p className="mt-2.5 text-base text-night-muted leading-relaxed prose-editorial">
+                Misalnya gabungan Study Tour + Outbound, atau Corporate Gathering
                 + Gala Dinner di Bali. Sampaikan kebutuhan Anda dan kami
                 susunkan penawarannya.
               </p>
             </div>
             <Link
               href="/daftar"
-              className="inline-flex items-center justify-center gap-2 h-11 rounded-full bg-cream hover:bg-white text-ink font-semibold text-sm px-7 shrink-0 transition-colors focus-editorial"
+              className="btn-press inline-flex items-center justify-center gap-2 h-11 rounded-full bg-cream hover:bg-white text-ink font-semibold text-sm px-7 shrink-0 transition-colors focus-editorial"
             >
               <span>Rancang Custom Trip</span>
               <ArrowRightLine className="w-4 h-4" />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -11,6 +11,8 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const mobilePanelRef = useRef<HTMLDivElement | null>(null);
 
   const isHome = pathname === "/";
 
@@ -26,6 +28,36 @@ export default function Navbar() {
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (
+        mobilePanelRef.current?.contains(target) ||
+        menuButtonRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setIsOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [isOpen]);
 
   const isOverHero = isHome && !scrolled && !isOpen;
 
@@ -97,11 +129,12 @@ export default function Navbar() {
           {/* Right Tools: Mobile Menu Trigger + Primary Pill */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setIsOpen((prev) => !prev)}
               aria-label={isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
               aria-expanded={isOpen}
-              className={`btn-press lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full transition-colors cursor-pointer focus-editorial ${
+              className={`btn-press lg:hidden inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full transition-colors cursor-pointer focus-editorial ${
                 isOverHero
                   ? "bg-cream/20 text-cream border border-cream/40 backdrop-blur-md hover:bg-cream/30"
                   : "bg-paper text-ink border border-hairline hover:bg-brand-50"
@@ -126,7 +159,7 @@ export default function Navbar() {
 
             <Link
               href="/daftar"
-              className={`btn-press inline-flex items-center justify-center gap-1.5 sm:gap-2 h-9 sm:h-11 px-3.5 sm:px-5 rounded-full text-xs sm:text-[15px] font-semibold whitespace-nowrap transition-all duration-200 hover:-translate-y-px focus-editorial ${
+              className={`btn-press inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-3.5 sm:px-5 rounded-full text-xs sm:text-[15px] font-semibold whitespace-nowrap transition-all duration-200 hover:-translate-y-px focus-editorial ${
                 isOverHero
                   ? "bg-cream text-ink hover:bg-white shadow-[0_12px_30px_rgba(15,28,26,0.22)]"
                   : "bg-ink text-cream hover:bg-ink-strong"
@@ -140,7 +173,10 @@ export default function Navbar() {
 
         {/* Mobile Cream Menu Panel (Wayfarer spec: cream 22px radius, 12px link rows) */}
         {isOpen && (
-          <div className="lg:hidden mt-3 ml-auto w-full sm:w-[280px] rounded-[22px] bg-cream border border-hairline p-2.5 shadow-[0_22px_60px_rgba(15,28,26,0.22)]">
+          <div
+            ref={mobilePanelRef}
+            className="lg:hidden mt-3 ml-auto w-full sm:w-[280px] rounded-[22px] bg-cream border border-hairline p-2.5 shadow-[0_22px_60px_rgba(15,28,26,0.22)] animate-dropdown-down origin-top"
+          >
             <nav aria-label="Navigasi Mobile" className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => {
                 const isActive =

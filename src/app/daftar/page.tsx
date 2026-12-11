@@ -14,6 +14,7 @@ export default function DaftarPage() {
     <div className="pt-28 pb-20 sm:pt-32 sm:pb-24">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHead
+          as="h1"
           number="01"
           label="Trip Planner"
           title="Rencanakan perjalanan Anda."

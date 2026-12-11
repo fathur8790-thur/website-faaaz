@@ -53,7 +53,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Budaya & Sejarah",
     rating: 4.9,
     duration: "2–4 Hari",
-    bestTime: "April – Oktober",
+    bestTime: "April–Oktober",
     tagline: "Harmoni warisan keraton, candi megah, dan kuliner autentik",
     shortDescription:
       "Gabungan memikat antara sejarah kerajaan, Candi Prambanan, Malioboro, pantai selatan, dan keramahan budaya Jawa.",
@@ -78,7 +78,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Alam & Gunung",
     rating: 5.0,
     duration: "1–3 Hari",
-    bestTime: "Mei – Oktober",
+    bestTime: "Mei–Oktober",
     tagline: "Keajaiban matahari terbit di atas lautan pasir vulkanik",
     shortDescription:
       "Panorama fajar legendaris di Taman Nasional Bromo Tengger Semeru dengan lautan pasir, Bukit Teletubbies, dan latar Gunung Semeru.",
@@ -90,7 +90,7 @@ export const DESTINATIONS: Destination[] = [
       "Kawah Gunung Bromo & Pura Luhur Poten",
       "Pasir Berbisik & Savana Bukit Teletubbies",
     ],
-    recommendedPackages: ["Open Trip", "Private Trip", "Corporate Trip", "Outbond"],
+    recommendedPackages: ["Open Trip", "Private Trip", "Corporate Trip", "Outbound"],
     image: "/images/destinations/bromo.webp",
     featured: true,
   },
@@ -102,7 +102,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Pantai & Bahari",
     rating: 5.0,
     duration: "3–5 Hari",
-    bestTime: "April – Oktober",
+    bestTime: "April–Oktober",
     tagline: "Pulau Dewata dengan pesona pantai, pura ikonik, dan budaya Ubud",
     shortDescription:
       "Perpaduan sempurna antara ketenangan Ubud, Pura Ulun Danu Bratan, pantai eksotis Melasti, dan ragam wisata budaya kelas dunia.",
@@ -126,7 +126,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Budaya & Sejarah",
     rating: 4.9,
     duration: "1–3 Hari",
-    bestTime: "April – Oktober",
+    bestTime: "April–Oktober",
     tagline: "Kemegahan Candi Borobudur dan pesona pedesaan kaki gunung",
     shortDescription:
       "Rumah bagi Candi Borobudur yang mendunia, dikelilingi keindahan alam perbukitan Menoreh, Nepal van Java, dan wisata VW Safari.",
@@ -150,7 +150,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Alam & Gunung",
     rating: 4.9,
     duration: "2–4 Hari",
-    bestTime: "Mei – Oktober",
+    bestTime: "Mei–Oktober",
     tagline: "Fenomena langka Api Biru Kawah Ijen dan surga ujung timur Jawa",
     shortDescription:
       "Keindahan danau kawah toska Kawah Ijen dengan fenomena Blue Fire, hutan magis De Djawatan, hingga Taman Nasional Baluran.",
@@ -162,7 +162,7 @@ export const DESTINATIONS: Destination[] = [
       "Taman Nasional Baluran (Little Africa)",
       "Pantai Pulau Merah & Pulau Tabuhan",
     ],
-    recommendedPackages: ["Open Trip", "Private Trip", "Outbond"],
+    recommendedPackages: ["Open Trip", "Private Trip", "Outbound"],
     image: "/images/destinations/banyuwangi.webp",
     featured: true,
   },
@@ -186,7 +186,7 @@ export const DESTINATIONS: Destination[] = [
       "Orchid Forest Cikole & Wisata Lembang",
       "Wisata Kuliner & Belanja Factory Outlet",
     ],
-    recommendedPackages: ["Corporate Trip", "Outbond", "Family Gathering", "Honeymoon"],
+    recommendedPackages: ["Corporate Trip", "Outbound", "Family Gathering", "Honeymoon"],
     image: "/images/destinations/bandung.webp",
     featured: true,
   },
@@ -198,7 +198,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Alam & Gunung",
     rating: 4.9,
     duration: "2–3 Hari",
-    bestTime: "Juni – September",
+    bestTime: "Juni–September",
     tagline: "Negeri di atas awan dengan telaga warna dan udara sejuk pegunungan",
     shortDescription:
       "Panorama golden sunrise Bukit Sikunir, Telaga Warna yang memikat, Kawah Sikidang, serta kekayaan budaya dataran tinggi Jawa Tengah.",
@@ -222,12 +222,12 @@ export const DESTINATIONS: Destination[] = [
     category: "Pantai & Bahari",
     rating: 4.8,
     duration: "2–3 Hari",
-    bestTime: "April – Oktober",
-    tagline: "Pesona Pantai Klayar, tebing karst megah, dan kota seribu goa",
+    bestTime: "April–Oktober",
+    tagline: "Pesona Pantai Klayar, tebing karst megah, dan kota seribu gua",
     shortDescription:
       "Hamparan pasir putih Pantai Klayar dengan fenomena Seruling Samudra, Sungai Maron yang jernih, hingga kemegahan Goa Gong.",
     description:
-      "Pacitan di pesisir selatan Jawa Timur menawarkan surga tersembunyi berupa jajaran pantai berpasir putih, tebing karst artistik, serta goa stalaktit terindah di Asia Tenggara. Pantai Klayar menjadi ikon utama dengan batu karang menyerupai Sphinx dan semburan air laut alami Seruling Samudra, dilengkapi wisata susur Sungai Maron yang rindang.",
+      "Pacitan di pesisir selatan Jawa Timur menawarkan surga tersembunyi berupa jajaran pantai berpasir putih, tebing karst artistik, serta gua stalaktit terindah di Asia Tenggara. Pantai Klayar menjadi ikon utama dengan batu karang menyerupai Sphinx dan semburan air laut alami Seruling Samudra, dilengkapi wisata susur Sungai Maron yang rindang.",
     highlights: [
       "Pantai Klayar & Seruling Samudra",
       "Susur Sungai Maron (Amazon-nya Jawa)",
@@ -251,10 +251,10 @@ export const DESTINATIONS: Destination[] = [
     shortDescription:
       "Kota pelabuhan bersejarah dengan kemegahan Lawang Sewu, Kota Lama bergaya Eropa klasik, Sam Poo Kong, hingga wisata religi Masjid Agung.",
     description:
-      "Semarang menyimpan perpaduan arsitektur kolonial, akulturasi budaya Tionghoa-Jawa, serta cita rasa kuliner khas pesisir utara. Ikon bersejarah Lawang Sewu dan kawasan Kota Lama menghadirkan suasana fotogenik penuh cerita masa lampau, sementara Klenteng Sam Poo Kong dan Masjid Agung Jawa Tengah menjadikan Semarang pilihan kuat untuk wisata edukasi dan religi.",
+      "Semarang menyimpan perpaduan arsitektur kolonial, akulturasi budaya Tionghoa-Jawa, serta cita rasa kuliner khas pesisir utara. Ikon bersejarah Lawang Sewu dan kawasan Kota Lama menghadirkan suasana fotogenik penuh cerita masa lampau, sementara Kelenteng Sam Poo Kong dan Masjid Agung Jawa Tengah menjadikan Semarang pilihan kuat untuk wisata edukasi dan religi.",
     highlights: [
       "Lawang Sewu & Kawasan Kota Lama",
-      "Klenteng Sam Poo Kong",
+      "Kelenteng Sam Poo Kong",
       "Masjid Agung Jawa Tengah (MAJT)",
       "Dusun Semilir & Kuliner Lumpia Semarang",
     ],
@@ -269,7 +269,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Budaya & Sejarah",
     rating: 4.8,
     duration: "1–2 Hari",
-    bestTime: "Mei – September",
+    bestTime: "Mei–September",
     tagline: "Kompleks Candi Arjuna yang sakral di tengah lanskap pegunungan",
     shortDescription:
       "Gerbang wisata sejarah Candi Arjuna peninggalan Hindu kuno abad ke-8 dengan latar perbukitan hijau yang tenang dan sejuk.",
@@ -315,7 +315,7 @@ export const DESTINATIONS: Destination[] = [
     category: "Pantai & Bahari",
     rating: 4.8,
     duration: "2–3 Hari",
-    bestTime: "April – Oktober",
+    bestTime: "April–Oktober",
     tagline: "Pantai pasir putih, cagar alam, dan petualangan Green Canyon",
     shortDescription:
       "Keindahan Pantai Timur & Barat Pangandaran untuk sunrise dan sunset sekaligus, Cagar Alam Pananjung, dan body rafting Green Canyon.",
@@ -327,7 +327,7 @@ export const DESTINATIONS: Destination[] = [
       "Body Rafting Green Canyon / Citumang",
       "Wisata Seafood Segar Pesisir Pangandaran",
     ],
-    recommendedPackages: ["Family Gathering", "Outbond", "Corporate Trip", "Private Trip"],
+    recommendedPackages: ["Family Gathering", "Outbound", "Corporate Trip", "Private Trip"],
     image: "/images/destinations/pangandaran.webp",
   },
 ];

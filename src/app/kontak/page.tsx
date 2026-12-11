@@ -18,6 +18,7 @@ export default function KontakPage() {
     <div className="pt-28 pb-20 sm:pt-32 sm:pb-24">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHead
+          as="h1"
           number="01"
           label="Hubungi Kami"
           title="Siap membantu rencana perjalanan Anda."
@@ -48,7 +49,7 @@ export default function KontakPage() {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-editorial text-2xl text-cream hover:text-terracotta-lit transition-colors"
+                        className="font-editorial text-2xl text-cream underline decoration-cream/35 underline-offset-4 hover:text-terracotta-lit hover:decoration-terracotta-lit transition-colors focus-editorial"
                       >
                         {SITE_CONFIG.whatsappDisplay}
                       </a>
@@ -67,7 +68,7 @@ export default function KontakPage() {
                     <dd className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
                       <a
                         href={`mailto:${SITE_CONFIG.email}`}
-                        className="text-base font-medium text-cream hover:text-terracotta-lit transition-colors break-all"
+                        className="text-base font-medium text-cream underline decoration-cream/35 underline-offset-4 hover:text-terracotta-lit hover:decoration-terracotta-lit transition-colors break-all focus-editorial"
                       >
                         {SITE_CONFIG.email}
                       </a>
@@ -103,18 +104,9 @@ export default function KontakPage() {
                     href={SITE_CONFIG.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-press inline-flex items-center gap-1.5 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink px-4 py-2 text-xs font-semibold border border-hairline-dark transition-colors"
+                    className="btn-press inline-flex items-center gap-1.5 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink px-4 py-2.5 text-xs font-semibold border border-hairline-dark transition-colors focus-editorial"
                   >
                     <span>Instagram {SITE_CONFIG.instagramHandle}</span>
-                    <ArrowUpRightLine className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href={SITE_CONFIG.tiktokUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-press inline-flex items-center gap-1.5 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink px-4 py-2 text-xs font-semibold border border-hairline-dark transition-colors"
-                  >
-                    <span>TikTok Resmi</span>
                     <ArrowUpRightLine className="w-3.5 h-3.5" />
                   </a>
                 </div>

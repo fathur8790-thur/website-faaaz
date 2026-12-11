@@ -25,7 +25,7 @@ export function AnimatedCounter({
   duration?: number;
   className?: string;
 }) {
-  const match = value.trim().match(/^(\d+)([+%]?)$/);
+  const match = value.trim().match(/^(\d+)([+%]?(?:\s+[A-Za-z]+)?)$/);
   const target = match ? Number.parseInt(match[1], 10) : null;
   const suffix = match ? match[2] : "";
 
@@ -178,7 +178,7 @@ export function CopyActionButton({
       onClick={handleCopy}
       aria-label={copied ? `${label} tersalin` : `Salin ${label}`}
       title={copied ? "Tersalin" : `Salin ${label}`}
-      className={`btn-press inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full border text-[11px] font-semibold tracking-[0.02em] cursor-pointer focus-editorial shrink-0 ${toneClasses} ${className}`}
+      className={`btn-press inline-flex items-center gap-1.5 h-8 px-3 rounded-full border text-xs font-semibold tracking-[0.02em] cursor-pointer focus-editorial shrink-0 ${toneClasses} ${className}`}
     >
       <span className="relative w-3.5 h-3.5 inline-flex items-center justify-center">
         {/* Copy icon */}
@@ -298,8 +298,8 @@ export function SlidingPillTabs<T extends string>({
 
   const sizeClasses =
     size === "sm"
-      ? "h-8 px-3.5 text-xs"
-      : "h-9 px-4 text-xs sm:text-sm";
+      ? "h-9 px-3.5 text-xs"
+      : "h-10 px-4 text-xs sm:text-sm";
 
   const railTone =
     surface === "paper"
@@ -412,5 +412,41 @@ export function SpotlightCard({
     >
       <div className="relative z-10 h-full flex flex-col">{children}</div>
     </article>
+  );
+}
+
+/**
+ * Clean Back-to-Top button that smooth-scrolls without polluting the URL with "#"
+ * and moves keyboard focus back to the main landmark.
+ */
+export function BackToTopButton({
+  className = "",
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  function handleClick() {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReduced ? "auto" : "smooth",
+    });
+    const main = document.getElementById("main-content");
+    if (main) {
+      main.focus({ preventScroll: true });
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      className={`btn-press cursor-pointer ${className}`}
+    >
+      {children}
+    </button>
   );
 }

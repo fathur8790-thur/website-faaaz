@@ -19,7 +19,7 @@ export default function FaqAccordion() {
                 onClick={() => setOpenIdx(isOpen ? null : idx)}
                 className="w-full flex items-center justify-between gap-4 py-5 sm:py-6 text-left cursor-pointer focus-editorial group"
               >
-                <span className="text-lg sm:text-[20px] font-medium text-ink leading-[1.3]">
+                <span className="text-lg sm:text-[20px] font-medium text-ink leading-[1.35] text-balance-editorial">
                   {faq.question}
                 </span>
                 <span
@@ -50,7 +50,7 @@ export default function FaqAccordion() {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="pb-6 text-base text-muted leading-relaxed max-w-[60ch]">
+                <p className="pb-6 text-base text-muted leading-relaxed max-w-[62ch] text-pretty-editorial">
                   {faq.answer}
                 </p>
               </div>

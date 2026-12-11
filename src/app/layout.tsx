@@ -9,7 +9,6 @@ import { SITE_CONFIG } from "@/data/site";
 
 const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-figtree",
   display: "swap",
 });
@@ -90,10 +89,18 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${figtree.variable} ${gloock.variable}`}>
       <body className="min-h-screen flex flex-col text-ink overflow-x-clip relative">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:inline-flex focus:items-center focus:h-11 focus:px-5 focus:rounded-full focus:bg-ink focus:text-cream focus:text-sm focus:font-semibold focus:shadow-lg focus-editorial"
+        >
+          Lewati ke konten utama
+        </a>
         {/* Seamless tactile grain overlay across the continuous page gradient */}
         <div aria-hidden="true" className="grain-canvas-overlay" />
         <Navbar />
-        <main className="flex-1 relative z-10">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 relative z-10 focus:outline-none">
+          {children}
+        </main>
         <Footer />
         <FloatingWhatsApp />
         <Analytics />

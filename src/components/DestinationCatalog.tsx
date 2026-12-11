@@ -53,14 +53,14 @@ export default function DestinationCatalog() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cari destinasi, provinsi, atau spot (mis. Bromo, Borobudur, Klayar)..."
-              className="w-full h-12 rounded-full border border-hairline bg-paper pl-11 pr-10 text-[15px] font-medium text-ink placeholder:text-muted/75 focus:outline-none focus-editorial"
+              className="w-full h-12 rounded-full border border-hairline bg-paper pl-11 pr-11 text-[15px] font-medium text-ink placeholder:text-muted focus:outline-none focus-editorial"
             />
             {query && (
               <button
                 type="button"
                 aria-label="Hapus pencarian"
                 onClick={() => setQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-muted hover:text-ink cursor-pointer"
+                className="btn-press absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded-full text-muted hover:text-ink hover:bg-cream cursor-pointer focus-editorial"
               >
                 <X className="w-4 h-4" />
               </button>

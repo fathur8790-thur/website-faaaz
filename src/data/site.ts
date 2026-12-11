@@ -4,15 +4,13 @@ export const SITE_CONFIG = {
   tagline: "Rencanakan Perjalanan Nusantara Anda Bersama Kami",
   description:
     "Faaz Tour & Travel adalah penyedia layanan perjalanan wisata di Indonesia yang menghadirkan paket Open Trip, Private Trip, Corporate Trip, Study Tour, hingga Honeymoon dengan layanan transportasi, akomodasi, konsumsi, dan pemandu berpengalaman.",
-  url: "https://faaz-wisata.vercel.app",
+  url: "https://website-faaaz.vercel.app",
   whatsappNumber: "6281510018096",
   whatsappDisplay: "+6281510018096",
   email: "faaztour.travel23@gmail.com",
   instagramUrl: "https://www.instagram.com/faazwisata_",
   instagramHandle: "@faazwisata_",
-  tiktokUrl: "https://www.tiktok.com/@412ghie",
-  tiktokHandle: "@faazwisata",
-  operatingHours: "Senin – Minggu, 08.00 – 21.00 WIB",
+  operatingHours: "Senin–Minggu, 08.00–21.00 WIB",
   baseLocation: "Jawa & Bali, Indonesia",
 } as const;
 
@@ -33,18 +31,18 @@ export const PARTICIPANT_OPTIONS: ParticipantOption[] = [
     description: "Cocok untuk Open Trip",
   },
   {
-    value: "2-5 Orang",
-    label: "2 - 5 Orang",
+    value: "2–5 Orang",
+    label: "2–5 Orang",
     description: "Pasangan, sahabat, atau keluarga inti",
   },
   {
-    value: "6-15 Orang",
-    label: "6 - 15 Orang",
+    value: "6–15 Orang",
+    label: "6–15 Orang",
     description: "Armada Hiace / rombongan kecil",
   },
   {
-    value: "16-40 Orang (Medium Bus)",
-    label: "16 - 40 Orang",
+    value: "16–40 Orang (Medium Bus)",
+    label: "16–40 Orang",
     description: "Armada Medium Bus",
   },
   {
@@ -119,7 +117,7 @@ export const STATS: StatItem[] = [
   { value: "12+", label: "Destinasi Favorit Nusantara" },
   { value: "8", label: "Kategori Paket Tour Fleksibel" },
   { value: "100%", label: "Itinerary Bisa Disesuaikan" },
-  { value: "24/7", label: "Konsultasi Cepat via WhatsApp" },
+  { value: "7 Hari", label: "Layanan Konsultasi (08.00–21.00 WIB)" },
 ];
 
 export interface BookingStep {
@@ -165,7 +163,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "Koordinator Gathering Kantor",
     trip: "Corporate Trip Bali 4H3M",
     quote:
-      "Perjalanan rombongan kami ke Pantai Melasti dan Bedugul berjalan sangat rapi. Bus bersih, jadwal tepat waktu, dan tour leadernya sabar banget mendampingi semua peserta.",
+      "Perjalanan rombongan kami ke Pantai Melasti dan Bedugul berjalan sangat rapi. Bus bersih, jadwal tepat waktu, dan tour leader-nya sabar banget mendampingi semua peserta.",
     rating: 5,
   },
   {

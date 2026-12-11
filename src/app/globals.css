@@ -18,7 +18,7 @@
   --color-brand-800: #0f2927;
   --color-brand-900: #111a19;
 
-  --color-terracotta: #b55228;
+  --color-terracotta: #a3451e;
   --color-terracotta-lit: #e59f71;
 
   --color-night: #101c1b;
@@ -109,6 +109,19 @@ body {
 
 .tabular-nums-editorial {
   font-variant-numeric: tabular-nums;
+}
+
+.prose-editorial {
+  text-wrap: pretty;
+  max-width: 65ch;
+}
+
+.text-pretty-editorial {
+  text-wrap: pretty;
+}
+
+.text-balance-editorial {
+  text-wrap: balance;
 }
 
 /* Four-point star clip-path ornament */

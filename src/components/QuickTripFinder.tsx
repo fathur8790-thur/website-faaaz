@@ -12,7 +12,7 @@ export default function QuickTripFinder() {
   const router = useRouter();
   const [destSlug, setDestSlug] = useState("");
   const [pkgSlug, setPkgSlug] = useState("");
-  const [pax, setPax] = useState("2-5 Orang");
+  const [pax, setPax] = useState("2–5 Orang");
 
   const destinationOptions = useMemo<SelectOption[]>(
     () => [
