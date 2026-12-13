@@ -109,6 +109,15 @@ export default function KontakPage() {
                     <span>Instagram {SITE_CONFIG.instagramHandle}</span>
                     <ArrowUpRightLine className="w-3.5 h-3.5" />
                   </a>
+                  <a
+                    href={SITE_CONFIG.tiktokUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-press inline-flex items-center gap-1.5 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink px-4 py-2.5 text-xs font-semibold border border-hairline-dark transition-colors focus-editorial"
+                  >
+                    <span>TikTok {SITE_CONFIG.tiktokHandle}</span>
+                    <ArrowUpRightLine className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
             </div>

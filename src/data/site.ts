@@ -10,6 +10,8 @@ export const SITE_CONFIG = {
   email: "faaztour.travel23@gmail.com",
   instagramUrl: "https://www.instagram.com/faazwisata_",
   instagramHandle: "@faazwisata_",
+  tiktokUrl: "https://www.tiktok.com/@faaz_wisata",
+  tiktokHandle: "@faaz_wisata",
   operatingHours: "Senin–Minggu, 08.00–21.00 WIB",
   baseLocation: "Jawa & Bali, Indonesia",
 } as const;

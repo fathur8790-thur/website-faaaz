@@ -65,6 +65,15 @@ export default function Footer() {
                 <span>Instagram</span>
                 <ArrowUpRightLine className="w-3.5 h-3.5" />
               </a>
+              <a
+                href={SITE_CONFIG.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press inline-flex items-center gap-1.5 h-11 px-4 rounded-full bg-cream/10 hover:bg-cream text-cream hover:text-ink text-xs font-semibold border border-hairline-dark transition-colors focus-editorial"
+              >
+                <span>TikTok</span>
+                <ArrowUpRightLine className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
 
