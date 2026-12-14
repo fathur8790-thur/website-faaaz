@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Gloock } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import JsonLd from "@/components/JsonLd";
 import { SITE_CONFIG } from "@/data/site";
 
 const figtree = Figtree({
@@ -81,6 +83,37 @@ export const metadata: Metadata = {
   },
 };
 
+const travelAgencySchema = {
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  name: SITE_CONFIG.name,
+  legalName: SITE_CONFIG.legalName,
+  url: siteOrigin,
+  logo: `${siteOrigin}/icons/icon-512.png`,
+  image: `${siteOrigin}/og-image.png`,
+  description: SITE_CONFIG.description,
+  telephone: SITE_CONFIG.whatsappDisplay,
+  email: SITE_CONFIG.email,
+  areaServed: ["Jawa", "Bali", "Indonesia"],
+  sameAs: [SITE_CONFIG.instagramUrl, SITE_CONFIG.tiktokUrl],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: "08:00",
+      closes: "21:00",
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -89,6 +122,7 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${figtree.variable} ${gloock.variable}`}>
       <body className="min-h-screen flex flex-col text-ink overflow-x-clip relative">
+        <JsonLd data={travelAgencySchema} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:inline-flex focus:items-center focus:h-11 focus:px-5 focus:rounded-full focus:bg-ink focus:text-cream focus:text-sm focus:font-semibold focus:shadow-lg focus-editorial"
@@ -104,6 +138,7 @@ export default function RootLayout({
         <Footer />
         <FloatingWhatsApp />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

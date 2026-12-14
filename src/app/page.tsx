@@ -5,9 +5,11 @@ import {
   STATS,
   BOOKING_STEPS,
   TESTIMONIALS,
+  FAQS,
   SITE_CONFIG,
   buildWhatsAppUrl,
 } from "@/data/site";
+import JsonLd from "@/components/JsonLd";
 import QuickTripFinder from "@/components/QuickTripFinder";
 import HomeDestinationsSection from "@/components/HomeDestinationsSection";
 import PackageExplorer from "@/components/PackageExplorer";
@@ -40,8 +42,22 @@ export default function HomePage() {
     "Halo Faaz Wisata! Saya ingin berkonsultasi mengenai rencana perjalanan wisata."
   );
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <>
+      <JsonLd data={faqSchema} />
       {/* HERO SECTION */}
       <section className="relative min-h-[94svh] flex flex-col justify-end pt-28 pb-10 sm:pb-14 overflow-hidden bg-night">
         <Image

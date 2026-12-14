@@ -5,6 +5,7 @@ import {
   renderNotificationHtml,
   sendNotificationEmail,
 } from "@/lib/mailer";
+import { guardFormRequest, parseJsonBodySafe } from "@/lib/requestGuard";
 
 interface ContactPayload {
   name?: unknown;
@@ -19,15 +20,12 @@ function asTrimmedString(value: unknown): string {
 }
 
 export async function POST(request: Request) {
-  let body: ContactPayload;
-  try {
-    body = (await request.json()) as ContactPayload;
-  } catch {
-    return NextResponse.json(
-      { ok: false, error: "Format data permintaan tidak valid." },
-      { status: 400 }
-    );
-  }
+  const guardError = guardFormRequest(request, "contact");
+  if (guardError) return guardError;
+
+  const parsed = await parseJsonBodySafe<ContactPayload>(request);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
 
   // Silently accept bot submissions caught by hidden honeypot field
   if (asTrimmedString(body.honeypot).length > 0) {

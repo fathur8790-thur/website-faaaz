@@ -3,8 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { DESTINATIONS, getDestinationBySlug } from "@/data/destinations";
-import { buildWhatsAppUrl } from "@/data/site";
+import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/site";
 import DestinationCard from "@/components/DestinationCard";
+import JsonLd from "@/components/JsonLd";
 import {
   ArrowRightLine,
   ArrowUpRightLine,
@@ -65,8 +66,33 @@ export default async function DestinationDetailPage({ params }: PageProps) {
     `Halo Faaz Wisata! Saya tertarik merencanakan perjalanan wisata ke *${destination.name} (${destination.province})*. Boleh dibantu rekomendasi itinerary dan harganya?`
   );
 
+  const siteOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : SITE_CONFIG.url;
+
+  const destinationSchema = {
+    "@context": "https://schema.org",
+    "@type": "TouristDestination",
+    name: destination.name,
+    description: destination.description,
+    url: `${siteOrigin}/destinasi/${destination.slug}`,
+    image: `${siteOrigin}${destination.image}`,
+    touristType: destination.recommendedPackages,
+    containedInPlace: {
+      "@type": "AdministrativeArea",
+      name: destination.province,
+    },
+    includesAttraction: destination.highlights.map((spot) => ({
+      "@type": "TouristAttraction",
+      name: spot,
+    })),
+  };
+
   return (
     <div className="pt-24 pb-20 sm:pt-28 sm:pb-24">
+      <JsonLd data={destinationSchema} />
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Back link */}
         <div className="py-4">
